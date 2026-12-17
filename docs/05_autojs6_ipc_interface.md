@@ -153,7 +153,7 @@ $adb -s emulator-5554 shell "am start -W -a com.habppygh.shuzhi.recognizer.ACTIO
   - `options.timeoutMs`：默认 `15000`；
   - `options.debugMode`：默认 `true`。
 - `extractClues(result)`：返回 `{rows, cols}`；优先使用结构化 `row_clues` / `col_clues`，缺失时从 `*_clues_text` 解析。
-- `captureScreenTo(path)`（可选）：`requestScreenCapture(false)` + `captureScreen()` + `images.save(...)` 保存 PNG；首次调用可能要求系统录屏授权，默认自测入口不调用它。
+- `captureScreenTo(path)`：`requestScreenCapture(false)` + `captureScreen()` + `images.save(...)` 保存 PNG；首次调用可能要求系统录屏授权。当前部署版本已设 `CAPTURE_FROM_SCREEN = true`，自测入口会先截屏覆盖 `TEST_IMAGE` 再调用 APK；需要固定图片测试时可改回 `false`（`scripts/run_autojs6_ipc.ps1` 会自动生成开关为 `false` 的测试副本）。
 
 在游戏脚本中的推荐用法：
 

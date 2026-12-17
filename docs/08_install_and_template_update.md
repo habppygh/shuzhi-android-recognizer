@@ -45,7 +45,7 @@ Auto.js 6 已安装在 MuMu（包名 `org.autojs.autojs6`，实测 6.8.1）。�
 & $adb -s $d shell "am start -W -a android.intent.action.VIEW -d file:///sdcard/autojs6/recognize_client.js -t application/x-javascript -n org.autojs.autojs6/org.autojs.autojs.external.open.RunIntentActivity"
 ```
 
-3. 脚本自测入口默认读取 `/sdcard/Download/shuzhi/input/auto_test.png`，结果汇总写到 `/sdcard/Download/shuzhi/out/autojs_test_result.json`。PC 端复验脚本：
+3. 当前部署脚本已设置 `CAPTURE_FROM_SCREEN = true`：自测入口会先用 Auto.js 6 截屏覆盖 `/sdcard/Download/shuzhi/input/auto_test.png`，再调用识别 APK；结果汇总写到 `/sdcard/Download/shuzhi/out/autojs_test_result.json`。需要固定图片测试时把开关改为 `false`。PC 端固定图片复验脚本（自动使用开关为 `false` 的测试副本）：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_autojs6_ipc.ps1 -ImagePath <本地截图.png>

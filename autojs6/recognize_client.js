@@ -18,7 +18,7 @@ let OUT_DIR = BASE + "/out";
 let TEST_IMAGE = BASE + "/input/auto_test.png";
 let TEST_OUTPUT = OUT_DIR + "/autojs_test_result.json";
 // 设为 true 时，自测入口先用 Auto.js 截屏覆盖 TEST_IMAGE 再识别（游戏内一键识别可开启）。
-let CAPTURE_FROM_SCREEN = false;
+let CAPTURE_FROM_SCREEN = true;
 let screenCaptureReady = false;
 
 function ensureDir(path) {

@@ -11,13 +11,20 @@ $adb = "C:\Program Files\Netease\MuMu\nx_main\adb.exe"
 $script = Join-Path $repoRoot "autojs6\recognize_client.js"
 if (-not (Test-Path -LiteralPath $ImagePath)) { throw "image not found: $ImagePath" }
 
-Write-Output "1) push Auto.js client and test image"
-& $adb -s $Device push $script /sdcard/autojs6/recognize_client.js 2>&1 | Out-Null
+# Fixed-image regression: repo script defaults CAPTURE_FROM_SCREEN=true for in-game capture.
+# Build a one-off test copy with CAPTURE_FROM_SCREEN=false so the pushed test image is not overwritten.
+$testScript = Join-Path $env:TEMP "shuzhi_recognize_client_test.js"
+$content = [System.IO.File]::ReadAllText($script, [System.Text.Encoding]::UTF8)
+$content = $content.Replace("let CAPTURE_FROM_SCREEN = true;", "let CAPTURE_FROM_SCREEN = false;")
+[System.IO.File]::WriteAllText($testScript, $content, (New-Object System.Text.UTF8Encoding($false)))
+
+Write-Output "1) push Auto.js test client and test image"
+& $adb -s $Device push $testScript /sdcard/autojs6/recognize_client_test.js 2>&1 | Out-Null
 & $adb -s $Device push $ImagePath /sdcard/Download/shuzhi/input/auto_test.png 2>&1 | Out-Null
 & $adb -s $Device shell "rm -f /sdcard/Download/shuzhi/out/autojs_test_result.json" 2>&1 | Out-Null
 
 Write-Output "2) run Auto.js 6 script via RunIntentActivity"
-& $adb -s $Device shell "am start -W -a android.intent.action.VIEW -d file:///sdcard/autojs6/recognize_client.js -t application/x-javascript -n org.autojs.autojs6/org.autojs.autojs.external.open.RunIntentActivity" 2>&1 | Out-Null
+& $adb -s $Device shell "am start -W -a android.intent.action.VIEW -d file:///sdcard/autojs6/recognize_client_test.js -t application/x-javascript -n org.autojs.autojs6/org.autojs.autojs.external.open.RunIntentActivity" 2>&1 | Out-Null
 
 $deadline = (Get-Date).AddSeconds(15)
 $text = ""
