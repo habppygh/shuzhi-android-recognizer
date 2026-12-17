@@ -231,6 +231,33 @@ try {
     template_version: result.template_version
   };
   writeText(TEST_OUTPUT, JSON.stringify(summary));
+  log("===== AutoJs6 识别结果 =====");
+  log("status=" + result.status + " N=" + result.board_size + " request_id=" + result.request_id);
+  log("行线索: " + JSON.stringify(clues.rows));
+  log("列线索: " + JSON.stringify(clues.cols));
+  if (result.warnings && result.warnings.length > 0) {
+    log("识别警告: " + JSON.stringify(result.warnings));
+  }
+  if (result.error) {
+    log("识别错误: " + result.error);
+  }
+  if (result.solver) {
+    let solverValidation = result.solver.validation;
+    log("求解状态: " + result.solver.status +
+      " validation=" + (solverValidation ? (solverValidation.row_clues_match + "/" + solverValidation.col_clues_match) : "-") +
+      " elapsed_ms=" + (result.solver.stats ? result.solver.stats.elapsed_ms : "-"));
+    if (result.solver.solution) {
+      log("答案矩阵(1=填黑,0=留白):");
+      for (let r = 0; r < result.solver.solution.length; r++) {
+        log(result.solver.solution[r]);
+      }
+    }
+    if (result.solver.error) {
+      log("求解错误: " + JSON.stringify(result.solver.error));
+    }
+  } else {
+    log("求解结果: 未请求(solve=false)");
+  }
   toast("识别完成 N=" + result.board_size + " status=" + result.status +
     " solver=" + (result.solver ? result.solver.status : "-"));
 } catch (e) {
@@ -239,5 +266,6 @@ try {
     writeText(TEST_OUTPUT, JSON.stringify({ client: "autojs6", status: "client_error", error: err }));
   } catch (ignore) {
   }
+  log("识别脚本异常: " + err);
   toast("识别失败: " + err);
 }
