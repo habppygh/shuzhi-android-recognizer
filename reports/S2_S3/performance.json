@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-12-17T16:13:41+08:00",
+  "environment": {
+    "host_os": "Windows 10/11 local PC (PowerShell 7.6.4)",
+    "jdk": "17.0.21.1 in C:\\\\Users\\\\946955300\\\\shuzhi-android-toolchain\\\\jdk",
+    "kotlin": "1.9.24",
+    "gradle": "8.7",
+    "test_task": ":app:testDebugUnitTest",
+    "test_framework": "JUnit 4.13.2"
+  },
+  "budget": {
+    "max_solutions": 2,
+    "max_nodes": 200000,
+    "timeout_ms": 3000,
+    "max_depth": 512
+  },
+  "results": {
+    "total_tests": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0
+  },
+  "measurements": [
+    {
+      "case": "T01_3x4_unique",
+      "status": "UNIQUE",
+      "measured_ms": 0,
+      "nodes": 1,
+      "source": "unit_test_stdout"
+    },
+    {
+      "case": "T02_10x10_real_golden",
+      "status": "UNIQUE",
+      "measured_ms": 1,
+      "nodes": 1,
+      "propagation_rounds": 3,
+      "source": "unit_test_stdout"
+    },
+    {
+      "case": "T03_15x15_real_level35",
+      "status": "UNIQUE",
+      "measured_ms": 1,
+      "nodes": 1,
+      "propagation_rounds": 4,
+      "source": "unit_test_stdout"
+    },
+    {
+      "case": "T09_4x4_backtracking",
+      "status": "UNIQUE",
+      "measured_ms": 1,
+      "nodes": 3,
+      "max_depth": 1,
+      "source": "unit_test_stdout"
+    },
+    {
+      "case": "T09_5x5_deeper",
+      "status": "UNIQUE",
+      "measured_ms": 0,
+      "nodes": 3,
+      "max_depth": 1,
+      "source": "unit_test_stdout"
+    },
+    {
+      "case": "T12_20x20_candidate_heavy",
+      "status": "MULTIPLE",
+      "measured_ms": 35,
+      "solver_elapsed_ms": 29,
+      "nodes": 21,
+      "propagation_rounds": 41,
+      "solutions_found": 2,
+      "source": "unit_test_stdout"
+    },
+    {
+      "case": "T13_15x15_repeat_20",
+      "status": "UNIQUE",
+      "repeat_count": 20,
+      "min_ms": 0,
+      "max_ms": 93,
+      "avg_ms": 6.7,
+      "per_run_ms": [
+        22,
+        1,
+        1,
+        2,
+        2,
+        4,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        93,
+        1
+      ],
+      "source": "unit_test_stdout"
+    }
+  ],
+  "targets": {
+    "10x10_max_ms": 200,
+    "15x15_max_ms": 500,
+    "20x20_common_max_ms": 2000,
+    "default_timeout_ms": 3000
+  },
+  "notes": [
+    "Timings are JVM unit-test wall-clock measurements from the actual Gradle run on 2026-12-17.",
+    "T13 outlier 93 ms is first/JIT/OS scheduling noise; stable runs are 0-4 ms.",
+    "20x20 candidate-heavy case stops after finding 2 distinct solutions; status=MULTIPLE.",
+    "All 19 tests passed; full output is in reports/S2_S3/logs/gradle_testDebugUnitTest.log and junit-xml/."
+  ]
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-17T08:12:48" hostname="PC-20250512EWYJ" time="0.38">
+  <properties/>
+  <testcase name="T12 line solver handles high candidate count hint pattern" classname="com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest" time="0.007"/>
+  <testcase name="T12 depth limit exhaustion never returns unique" classname="com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest" time="0.209"/>
+  <testcase name="T12 candidate heavy 20x20 all ones finds two solutions within budget" classname="com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest" time="0.078"/>
+  <testcase name="T09 4x4 backtracking unique puzzle handles branch contradiction" classname="com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest" time="0.012"/>
+  <testcase name="T11 fake clock timeout after first solution returns error not unique" classname="com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest" time="0.036"/>
+  <testcase name="T04 unsolvable 2x2 returns unsolvable not error" classname="com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest" time="0.001"/>
+  <testcase name="T11 node budget exhaustion never returns unique" classname="com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest" time="0.0"/>
+  <testcase name="T05 multiple 2x2 returns both distinct solutions with validation" classname="com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest" time="0.022"/>
+  <system-out><![CDATA[PERF T12 depthLimit status=ERROR errorCode=solver_limit_reached nodes=2 depth=1
+PERF T12 20x20 candidates status=MULTIPLE measuredMs=35 elapsedMs=29 nodes=21 rounds=41 solutionsFound=2
+PERF T09a 4x4 backtracking status=UNIQUE elapsedMs=1 nodes=3 depth=1
+PERF T09b 5x5 deeper status=UNIQUE elapsedMs=0 nodes=3 depth=1
+PERF T11 timeout status=ERROR errorCode=solver_limit_reached solutionsFound=1 limitReached=true
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
