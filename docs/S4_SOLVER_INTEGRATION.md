@@ -36,7 +36,7 @@ S4 已完成，范围限定为“识别成功后在 APK 内可选调用 Kotlin S
 | `android-recognizer/app/src/main/java/com/habppygh/shuzhi/recognizer/MainActivity.kt` | 读取 `solve`（Intent extra 优先，其次请求 JSON，默认 `false`）；在识别 try/catch 之后、写响应之前按需追加 `solver`；保留原 `status/error` |
 | `android-recognizer/app/src/main/java/com/habppygh/shuzhi/recognizer/solver/SearchSolver.kt` | 仅把 `solver_limit_reached` 的 `errorPath` 从 `null` 改为 `"budget"`，保证错误可定位；S2/S3 求解行为不变 |
 | `android-recognizer/app/build.gradle.kts` | 新增 `testImplementation("org.json:json:20240303")` 供 JVM 集成测试使用 |
-| `autojs6/recognize_client.js` | 新增 `SOLVE_ENABLED = true`；`recognizeImage` 支持 `options.solve`（默认 `false`），请求 JSON 增加 `solve` 字段；汇总结果增加 `solver`；自测入口用 `log()` 打印识别状态、行线索、列线索、求解状态和答案矩阵，异常写入日志；保留 `CAPTURE_FROM_SCREEN = true`、`START_DELAY_MS = 3000`、全部使用 `let` |
+| `autojs6/recognize_client.js` | 新增 `SOLVE_ENABLED = true`；`recognizeImage` 支持 `options.solve`（默认 `false`），请求 JSON 增加 `solve` 字段；汇总结果增加 `solver`；自测入口用 `log()` 按行打印行列线索文本（如 `5 2`）和答案矩阵，并打印识别状态、求解状态与错误；保留 `CAPTURE_FROM_SCREEN = true`、`START_DELAY_MS = 3000`、全部使用 `let` |
 | `scripts/run_autojs6_ipc.ps1` | 新增 `-NoSolve` 开关；测试副本固定图片模式且可按需关闭求解；输出打印 `solver` 状态；未加 `-NoSolve` 时要求 `solver.status == UNIQUE` |
 | `android-recognizer/app/src/test/java/com/habppygh/shuzhi/recognizer/solver/SolverIntegrationTest.kt` | 新增：11 个 S4 集成测试 |
 | `testdata/screenshots/level35_real_20261217_1509.png` | 新增：真实第 35 关截图（与设备 `/sdcard/Download/shuzhi/input/auto_test.png` 同源，供 S4 实测复现；不改变 17 张 golden 基线） |
@@ -255,4 +255,4 @@ gradle.bat -p android-recognizer :app:testDebugUnitTest --console=plain
 - 真机证据：`android_results/s4/`（完整请求、完整响应、Auto.js 汇总、实时截屏、`file_ipc_summary.json`、`autojs_summary.json`、`live_autojs_summary_meta.json`、`s4_evidence_index.json`）。
 - 识别回归：`android_results/compare_report.json`、`android_results/case_01..17.json`、`reports/S4/logs/17_golden_regression.log`。
 - 新 APK：`dist/shuzhi-recognizer-0.6.0-s4-x86_64-debug.apk`（SHA256 `9d43b023103de68b9694dd1846031626e04fca91d6bac6e8c2e8252add974ea2`）；校验和：`dist/SHA256SUMS.txt`。
-- Auto.js 示例：`autojs6/recognize_client.js`（当前 SHA256 `6e6a4224daf420b3e48bfee95639e135763d166c1e674993a624b1b748bc103b`；自测入口会把行列线索和答案矩阵打印到 Auto.js 日志）；复验脚本：`scripts/run_autojs6_ipc.ps1`。
+- Auto.js 示例：`autojs6/recognize_client.js`（当前 SHA256 `44b7f72c298e65efd944084979deb29e0e224f4d9051dfcda97319d233aac991`；自测入口按“标题 + 每行一条线索/每行一条答案”打印到 Auto.js 日志）；复验脚本：`scripts/run_autojs6_ipc.ps1`。

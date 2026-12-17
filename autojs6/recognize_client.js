@@ -233,8 +233,20 @@ try {
   writeText(TEST_OUTPUT, JSON.stringify(summary));
   log("===== AutoJs6 识别结果 =====");
   log("status=" + result.status + " N=" + result.board_size + " request_id=" + result.request_id);
-  log("行线索: " + JSON.stringify(clues.rows));
-  log("列线索: " + JSON.stringify(clues.cols));
+  let rowClueLines = (result.row_clues_text && result.row_clues_text.length > 0)
+    ? result.row_clues_text
+    : clues.rows.map(function (nums) { return nums.join(" "); });
+  let colClueLines = (result.col_clues_text && result.col_clues_text.length > 0)
+    ? result.col_clues_text
+    : clues.cols.map(function (nums) { return nums.join(" "); });
+  log("行线索:");
+  for (let ri = 0; ri < rowClueLines.length; ri++) {
+    log(rowClueLines[ri]);
+  }
+  log("列线索:");
+  for (let ci = 0; ci < colClueLines.length; ci++) {
+    log(colClueLines[ci]);
+  }
   if (result.warnings && result.warnings.length > 0) {
     log("识别警告: " + JSON.stringify(result.warnings));
   }
