@@ -1,0 +1,894 @@
+﻿{
+    "template_version":  "digits-117-f03ffb4",
+    "scheme":  "N1_h24_center",
+    "canvas":  32,
+    "target":  24,
+    "template_count":  117,
+    "classes":  [
+                    {
+                        "digit":  0,
+                        "count":  1
+                    },
+                    {
+                        "digit":  1,
+                        "count":  43
+                    },
+                    {
+                        "digit":  2,
+                        "count":  16
+                    },
+                    {
+                        "digit":  3,
+                        "count":  15
+                    },
+                    {
+                        "digit":  4,
+                        "count":  12
+                    },
+                    {
+                        "digit":  5,
+                        "count":  4
+                    },
+                    {
+                        "digit":  6,
+                        "count":  7
+                    },
+                    {
+                        "digit":  7,
+                        "count":  7
+                    },
+                    {
+                        "digit":  8,
+                        "count":  2
+                    },
+                    {
+                        "digit":  9,
+                        "count":  2
+                    },
+                    {
+                        "digit":  10,
+                        "count":  2
+                    },
+                    {
+                        "digit":  11,
+                        "count":  2
+                    },
+                    {
+                        "digit":  12,
+                        "count":  1
+                    },
+                    {
+                        "digit":  13,
+                        "count":  1
+                    },
+                    {
+                        "digit":  14,
+                        "count":  1
+                    },
+                    {
+                        "digit":  15,
+                        "count":  1
+                    }
+                ],
+    "files":  [
+                  {
+                      "digit":  0,
+                      "name":  "11-035706-099_R08_SPLIT0_norm.png",
+                      "path":  "templates/digits/0/11-035706-099_R08_SPLIT0_norm.png",
+                      "sha256":  "f9e1dcd507218c77c83285ef1faa114953a10c20843c25dce53a364b4d587fa6",
+                      "bytes":  208
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C00_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C00_0_norm.png",
+                      "sha256":  "889e887a5080ee345c757aef468c70a42a1e0582aabc79698fabc815c39a9a8f",
+                      "bytes":  178
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C00_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C00_1_norm.png",
+                      "sha256":  "889e887a5080ee345c757aef468c70a42a1e0582aabc79698fabc815c39a9a8f",
+                      "bytes":  178
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C01_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C01_1_norm.png",
+                      "sha256":  "889e887a5080ee345c757aef468c70a42a1e0582aabc79698fabc815c39a9a8f",
+                      "bytes":  178
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C02_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C02_1_norm.png",
+                      "sha256":  "67de840315f6e4dd5f7338377d2807ac70b637b1c4386a224588067db871a037",
+                      "bytes":  177
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C03_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C03_0_norm.png",
+                      "sha256":  "db0e74596371c4238db8938abade6a8a9d2efd465b5566e8ede5bc3c65dd5595",
+                      "bytes":  178
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C04_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C04_0_norm.png",
+                      "sha256":  "db0e74596371c4238db8938abade6a8a9d2efd465b5566e8ede5bc3c65dd5595",
+                      "bytes":  178
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C05_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C05_0_norm.png",
+                      "sha256":  "3eb258cb41de12480f31dd8d532433d488023cf0ae746b9cc4f561f4d9731f33",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C06_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C06_0_norm.png",
+                      "sha256":  "3eb258cb41de12480f31dd8d532433d488023cf0ae746b9cc4f561f4d9731f33",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C06_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C06_1_norm.png",
+                      "sha256":  "3eb258cb41de12480f31dd8d532433d488023cf0ae746b9cc4f561f4d9731f33",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C06_3_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C06_3_norm.png",
+                      "sha256":  "3eb258cb41de12480f31dd8d532433d488023cf0ae746b9cc4f561f4d9731f33",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C06_4_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C06_4_norm.png",
+                      "sha256":  "3eb258cb41de12480f31dd8d532433d488023cf0ae746b9cc4f561f4d9731f33",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C07_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C07_0_norm.png",
+                      "sha256":  "e5c20e99920a0e63b14a7702d3abf81bbdd4e2f2b9054a82c8688a0350db38f4",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C07_3_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C07_3_norm.png",
+                      "sha256":  "e5c20e99920a0e63b14a7702d3abf81bbdd4e2f2b9054a82c8688a0350db38f4",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C07_4_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C07_4_norm.png",
+                      "sha256":  "e5c20e99920a0e63b14a7702d3abf81bbdd4e2f2b9054a82c8688a0350db38f4",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C08_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C08_1_norm.png",
+                      "sha256":  "e5c20e99920a0e63b14a7702d3abf81bbdd4e2f2b9054a82c8688a0350db38f4",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C08_3_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C08_3_norm.png",
+                      "sha256":  "e5c20e99920a0e63b14a7702d3abf81bbdd4e2f2b9054a82c8688a0350db38f4",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C08_4_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C08_4_norm.png",
+                      "sha256":  "e5c20e99920a0e63b14a7702d3abf81bbdd4e2f2b9054a82c8688a0350db38f4",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C10_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C10_1_norm.png",
+                      "sha256":  "97a5f92ecd41e77520e07f7c69587b5490d7d0e311b65523ea62fa0b0c559b1e",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C10_3_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C10_3_norm.png",
+                      "sha256":  "97a5f92ecd41e77520e07f7c69587b5490d7d0e311b65523ea62fa0b0c559b1e",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C10_4_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C10_4_norm.png",
+                      "sha256":  "97a5f92ecd41e77520e07f7c69587b5490d7d0e311b65523ea62fa0b0c559b1e",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C11_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C11_1_norm.png",
+                      "sha256":  "97a5f92ecd41e77520e07f7c69587b5490d7d0e311b65523ea62fa0b0c559b1e",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C11_2_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C11_2_norm.png",
+                      "sha256":  "97a5f92ecd41e77520e07f7c69587b5490d7d0e311b65523ea62fa0b0c559b1e",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C12_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C12_0_norm.png",
+                      "sha256":  "97a5f92ecd41e77520e07f7c69587b5490d7d0e311b65523ea62fa0b0c559b1e",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C12_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C12_1_norm.png",
+                      "sha256":  "97a5f92ecd41e77520e07f7c69587b5490d7d0e311b65523ea62fa0b0c559b1e",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C12_2_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C12_2_norm.png",
+                      "sha256":  "97a5f92ecd41e77520e07f7c69587b5490d7d0e311b65523ea62fa0b0c559b1e",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C12_3_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C12_3_norm.png",
+                      "sha256":  "97a5f92ecd41e77520e07f7c69587b5490d7d0e311b65523ea62fa0b0c559b1e",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C12_4_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C12_4_norm.png",
+                      "sha256":  "97a5f92ecd41e77520e07f7c69587b5490d7d0e311b65523ea62fa0b0c559b1e",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C13_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C13_0_norm.png",
+                      "sha256":  "e0314703567e0e4b999b93d78e62ddc1e51c55f906862bfec3cc07bbf925d6d7",
+                      "bytes":  184
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C13_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C13_1_norm.png",
+                      "sha256":  "e0314703567e0e4b999b93d78e62ddc1e51c55f906862bfec3cc07bbf925d6d7",
+                      "bytes":  184
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C14_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C14_0_norm.png",
+                      "sha256":  "e0314703567e0e4b999b93d78e62ddc1e51c55f906862bfec3cc07bbf925d6d7",
+                      "bytes":  184
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C14_2_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C14_2_norm.png",
+                      "sha256":  "e0314703567e0e4b999b93d78e62ddc1e51c55f906862bfec3cc07bbf925d6d7",
+                      "bytes":  184
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_C14_3_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_C14_3_norm.png",
+                      "sha256":  "e0314703567e0e4b999b93d78e62ddc1e51c55f906862bfec3cc07bbf925d6d7",
+                      "bytes":  184
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_R02_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_R02_0_norm.png",
+                      "sha256":  "e8cc741ecbd60a19d1f4c2b3ecf06e665ec2bacbe45235dc84927f92743a0dfd",
+                      "bytes":  181
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_R03_3_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_R03_3_norm.png",
+                      "sha256":  "3a9535c2dd9a973fb803c3c78bb74c7fabcee58d9b8f105a6f69a048d168daa2",
+                      "bytes":  181
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_R04_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_R04_1_norm.png",
+                      "sha256":  "5ca60434e38c54bfd413019b19ecb50359dc68417a133df544d260084445a856",
+                      "bytes":  177
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_R05_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_R05_0_norm.png",
+                      "sha256":  "40fad7df5295053bff451e597b45f69a471880db050233d24a3b365b299ae582",
+                      "bytes":  176
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_R07_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_R07_0_norm.png",
+                      "sha256":  "169267e31de128ea9e24e919c4c95242c52f843e03265c62dcd74e45e2584aa9",
+                      "bytes":  178
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_R07_3_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_R07_3_norm.png",
+                      "sha256":  "2baf418985e1db61095253092ee25d571c0ddf3b94b320dbe32995f54456a90b",
+                      "bytes":  175
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_R08_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_R08_1_norm.png",
+                      "sha256":  "421c2e2813d9c76b81f5cb618bc89bbc1420d42b1ffce829b2e2e4dc9a69413c",
+                      "bytes":  176
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_R10_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_R10_0_norm.png",
+                      "sha256":  "f4779277fab4fc8fb8d00587e2f56a9dbea7a4704ea550fe3c64990102b6042c",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_R13_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_R13_1_norm.png",
+                      "sha256":  "55cb3a4aca05abf10739510c2d76d0bb5c07d34b6d9c9cfaf26e2d76787a1de7",
+                      "bytes":  179
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_R14_0_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_R14_0_norm.png",
+                      "sha256":  "c99cf618fcd18325aba3f217ffb885dcd203247a423428ec85ee7b66df4d9fac",
+                      "bytes":  178
+                  },
+                  {
+                      "digit":  1,
+                      "name":  "11-035706-099_R14_1_norm.png",
+                      "path":  "templates/digits/1/11-035706-099_R14_1_norm.png",
+                      "sha256":  "c99cf618fcd18325aba3f217ffb885dcd203247a423428ec85ee7b66df4d9fac",
+                      "bytes":  178
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_C01_0_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_C01_0_norm.png",
+                      "sha256":  "864c74bd1fa13aeaf1e003b9732c031c54120465b07ee0bd880bf167a929c5f8",
+                      "bytes":  192
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_C04_1_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_C04_1_norm.png",
+                      "sha256":  "416005eb8c261fb2509f145a3bb3b8e647c2c6a049199e94f4bc857072bbc552",
+                      "bytes":  193
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_C05_1_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_C05_1_norm.png",
+                      "sha256":  "e96ea28bf507921fc37ef7738dbaa4041dc3ea0fa69fa370b69c6d4a2fc7b0e5",
+                      "bytes":  193
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_C05_3_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_C05_3_norm.png",
+                      "sha256":  "e96ea28bf507921fc37ef7738dbaa4041dc3ea0fa69fa370b69c6d4a2fc7b0e5",
+                      "bytes":  193
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_C09_2_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_C09_2_norm.png",
+                      "sha256":  "222384d93d4b79c8552c99c98d6c4dad999e9acc7def93448ad6735aed052dae",
+                      "bytes":  194
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_C10_0_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_C10_0_norm.png",
+                      "sha256":  "222384d93d4b79c8552c99c98d6c4dad999e9acc7def93448ad6735aed052dae",
+                      "bytes":  194
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_C13_2_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_C13_2_norm.png",
+                      "sha256":  "0497f26b54d90b8610e2b7ecc72b4d4d6c604f53c0b8db5fad4b9a4fc6f3cb9e",
+                      "bytes":  194
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_C14_1_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_C14_1_norm.png",
+                      "sha256":  "cdffad2cd4a1d498f3ffc1c662c1b8180347ea1c5850790328aafeb573611fbe",
+                      "bytes":  192
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_R00_0_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_R00_0_norm.png",
+                      "sha256":  "ad35d2c50e0afca1735e4c13f0b8d613baff56b9553cc86ca642abe8fc500c4c",
+                      "bytes":  192
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_R00_2_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_R00_2_norm.png",
+                      "sha256":  "7a503a4cebd8ff0c3e78c72fefd6509ad155093b21acf4ab67ac5f1284647990",
+                      "bytes":  193
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_R02_1_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_R02_1_norm.png",
+                      "sha256":  "b0de6c3a53cd424ab19220e6dd8a6f192f0034f513633571d28cc9a6e8c2ac40",
+                      "bytes":  192
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_R03_0_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_R03_0_norm.png",
+                      "sha256":  "7d1408409eb365937175d379f3dbd78d6ca98612d76135aba78a6411061db1d4",
+                      "bytes":  192
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_R03_1_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_R03_1_norm.png",
+                      "sha256":  "51e3c2c8a93b8114b770063343fcf818772e537ee1343644532d2a39f57830b0",
+                      "bytes":  192
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_R03_2_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_R03_2_norm.png",
+                      "sha256":  "476632267dc191174ff91827b4a67c7a520163cc8a139d744ca9c72a53f3282c",
+                      "bytes":  192
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_R04_0_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_R04_0_norm.png",
+                      "sha256":  "bf794292658f927569fa7feb93df06092b4863a536ff739091acc58dee886c9f",
+                      "bytes":  192
+                  },
+                  {
+                      "digit":  2,
+                      "name":  "11-035706-099_R06_2_norm.png",
+                      "path":  "templates/digits/2/11-035706-099_R06_2_norm.png",
+                      "sha256":  "226916e7eafb74a1b48f975b04ccd8d3a9d42f5a62d2e81dd292d6e7f56a8240",
+                      "bytes":  193
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_C03_1_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_C03_1_norm.png",
+                      "sha256":  "9f7c6ebc9b2aae721bd953d0095e863ef76bb754d32ac5390ba91d2f5ed8d6c9",
+                      "bytes":  192
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_C04_3_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_C04_3_norm.png",
+                      "sha256":  "c3411722a4c20699220ceb18e2a35d2624338fe3397d80e346f38125a466b905",
+                      "bytes":  192
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_C07_1_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_C07_1_norm.png",
+                      "sha256":  "2c612cd8383869a988205c3d8b6e8a544a0a942da77d52e604219ba2ea3974f9",
+                      "bytes":  191
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_C07_2_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_C07_2_norm.png",
+                      "sha256":  "2c612cd8383869a988205c3d8b6e8a544a0a942da77d52e604219ba2ea3974f9",
+                      "bytes":  191
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_C08_0_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_C08_0_norm.png",
+                      "sha256":  "9552ba54432c68ea7b946fe1e2fc5c30d7c6af34c432cf3ce0794c513e0b9028",
+                      "bytes":  190
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_C08_2_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_C08_2_norm.png",
+                      "sha256":  "9552ba54432c68ea7b946fe1e2fc5c30d7c6af34c432cf3ce0794c513e0b9028",
+                      "bytes":  190
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_C09_0_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_C09_0_norm.png",
+                      "sha256":  "263a4b92378a790f2b2f4b7c485413de05665aa611ee954b0e0d4b6a5f21d194",
+                      "bytes":  190
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_R01_0_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_R01_0_norm.png",
+                      "sha256":  "7be244a7d69637f4654fb84637189304dddc0c56600df36cecbaada949878b66",
+                      "bytes":  195
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_R01_1_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_R01_1_norm.png",
+                      "sha256":  "2ee3498bcf6bb7133cab0f74bd4c3e6c149843a8ba2efde440029c83ec6e92e4",
+                      "bytes":  196
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_R01_2_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_R01_2_norm.png",
+                      "sha256":  "44cdb5e84bf700ae087ebbba36cb9b0a410f31554a45545f6c49e622c88a0532",
+                      "bytes":  195
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_R02_2_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_R02_2_norm.png",
+                      "sha256":  "4782f5c151e57fc9fd1dea7619227c630df47b3f6f4a3e311526d00b2d9874de",
+                      "bytes":  195
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_R03_4_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_R03_4_norm.png",
+                      "sha256":  "0356341dd47b279b24d2d9c4f2eda1bba00cc07b669e6045ae3347fcff429925",
+                      "bytes":  193
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_R07_2_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_R07_2_norm.png",
+                      "sha256":  "2b63401969b178348a478a6d5d2187d52251423feba513e29f0ac1753578401d",
+                      "bytes":  195
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_R12_1_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_R12_1_norm.png",
+                      "sha256":  "f4ce06b80b0016061266b8f648847ae546978d9b28939276d9a15ec3dfd3cccb",
+                      "bytes":  195
+                  },
+                  {
+                      "digit":  3,
+                      "name":  "11-035706-099_R12_2_norm.png",
+                      "path":  "templates/digits/3/11-035706-099_R12_2_norm.png",
+                      "sha256":  "d8d86a47c7d3a0d24f3bf7a399f5c8f4377bbc2bff1c5c40eb967af59639721c",
+                      "bytes":  193
+                  },
+                  {
+                      "digit":  4,
+                      "name":  "11-035706-099_C01_2_norm.png",
+                      "path":  "templates/digits/4/11-035706-099_C01_2_norm.png",
+                      "sha256":  "73ae843c5e03c293ccb72f97d3e6c114c3799b9de3a0e8cd002468ada1b9e045",
+                      "bytes":  189
+                  },
+                  {
+                      "digit":  4,
+                      "name":  "11-035706-099_C02_0_norm.png",
+                      "path":  "templates/digits/4/11-035706-099_C02_0_norm.png",
+                      "sha256":  "a5b141269599433d0af8a4b37c4a878d73f38b2dd9231b20980b730787148a02",
+                      "bytes":  189
+                  },
+                  {
+                      "digit":  4,
+                      "name":  "11-035706-099_C02_2_norm.png",
+                      "path":  "templates/digits/4/11-035706-099_C02_2_norm.png",
+                      "sha256":  "a5b141269599433d0af8a4b37c4a878d73f38b2dd9231b20980b730787148a02",
+                      "bytes":  189
+                  },
+                  {
+                      "digit":  4,
+                      "name":  "11-035706-099_C03_2_norm.png",
+                      "path":  "templates/digits/4/11-035706-099_C03_2_norm.png",
+                      "sha256":  "fcfb021e3ad6d7f75ee97ab8e090959aee4e3dc4821e4787f60ed70feee98ff5",
+                      "bytes":  190
+                  },
+                  {
+                      "digit":  4,
+                      "name":  "11-035706-099_C04_2_norm.png",
+                      "path":  "templates/digits/4/11-035706-099_C04_2_norm.png",
+                      "sha256":  "fcfb021e3ad6d7f75ee97ab8e090959aee4e3dc4821e4787f60ed70feee98ff5",
+                      "bytes":  190
+                  },
+                  {
+                      "digit":  4,
+                      "name":  "11-035706-099_C06_2_norm.png",
+                      "path":  "templates/digits/4/11-035706-099_C06_2_norm.png",
+                      "sha256":  "acd70804de25df2d5ea7216b5715b39bee47bc72dbb4835a9d1e98e94715082e",
+                      "bytes":  188
+                  },
+                  {
+                      "digit":  4,
+                      "name":  "11-035706-099_R00_1_norm.png",
+                      "path":  "templates/digits/4/11-035706-099_R00_1_norm.png",
+                      "sha256":  "e94192637aef8a3a7991626b7fb139fabf6f21274df233c28cba590236a84b2a",
+                      "bytes":  191
+                  },
+                  {
+                      "digit":  4,
+                      "name":  "11-035706-099_R06_0_norm.png",
+                      "path":  "templates/digits/4/11-035706-099_R06_0_norm.png",
+                      "sha256":  "2bf779ae5dc34261f080845465505d0f66c8fb1717abf6dc2160f921aeb707fa",
+                      "bytes":  191
+                  },
+                  {
+                      "digit":  4,
+                      "name":  "11-035706-099_R06_1_norm.png",
+                      "path":  "templates/digits/4/11-035706-099_R06_1_norm.png",
+                      "sha256":  "51eca8b9301261226d9f7d6efeb472e7272e18e2446ae1397eb7084e0bd2290a",
+                      "bytes":  192
+                  },
+                  {
+                      "digit":  4,
+                      "name":  "11-035706-099_R07_1_norm.png",
+                      "path":  "templates/digits/4/11-035706-099_R07_1_norm.png",
+                      "sha256":  "e2de0666c91c128af61bc4064f3f4d6cb1256b455f59745f6c84da21fdedc65c",
+                      "bytes":  191
+                  },
+                  {
+                      "digit":  4,
+                      "name":  "11-035706-099_R11_0_norm.png",
+                      "path":  "templates/digits/4/11-035706-099_R11_0_norm.png",
+                      "sha256":  "e6a11d9d12bdb5024a8aaa1fb77d50854d01beba1ae89b4bbe91b04b0edb05c8",
+                      "bytes":  190
+                  },
+                  {
+                      "digit":  4,
+                      "name":  "11-035706-099_R12_0_norm.png",
+                      "path":  "templates/digits/4/11-035706-099_R12_0_norm.png",
+                      "sha256":  "8eea0650e42861c8b1856d3f2be5ae33bb65e7595a9ec40b3ce4de9851325ab1",
+                      "bytes":  189
+                  },
+                  {
+                      "digit":  5,
+                      "name":  "11-035706-099_C05_2_norm.png",
+                      "path":  "templates/digits/5/11-035706-099_C05_2_norm.png",
+                      "sha256":  "49ce58d4d4ab21b36aa68d2597b9872d19e57399134385c9c6e0ad7c6f4b9edc",
+                      "bytes":  193
+                  },
+                  {
+                      "digit":  5,
+                      "name":  "11-035706-099_C09_1_norm.png",
+                      "path":  "templates/digits/5/11-035706-099_C09_1_norm.png",
+                      "sha256":  "dd11ef7840781b28dc2a24db7e15569ee2dd9412f4f2e1812e9f3befa377c17d",
+                      "bytes":  194
+                  },
+                  {
+                      "digit":  5,
+                      "name":  "11-035706-099_C11_0_norm.png",
+                      "path":  "templates/digits/5/11-035706-099_C11_0_norm.png",
+                      "sha256":  "f81a755979dba9bf170243f924ac94ae0a3b2032bc9d7ff069e93fb960f09610",
+                      "bytes":  194
+                  },
+                  {
+                      "digit":  5,
+                      "name":  "11-035706-099_R13_0_norm.png",
+                      "path":  "templates/digits/5/11-035706-099_R13_0_norm.png",
+                      "sha256":  "e8ec9953b6a2a5c3c1f6e0b687a5173cddde32c9b83b36b74147c2f9308d9576",
+                      "bytes":  193
+                  },
+                  {
+                      "digit":  6,
+                      "name":  "11-035706-099_C10_2_norm.png",
+                      "path":  "templates/digits/6/11-035706-099_C10_2_norm.png",
+                      "sha256":  "aab450935687028c5ae91138e74edba13bd6c949cbc1bf1f27c610f0f065c559",
+                      "bytes":  198
+                  },
+                  {
+                      "digit":  6,
+                      "name":  "16-083354-224_C01_0_norm.png",
+                      "path":  "templates/digits/6/16-083354-224_C01_0_norm.png",
+                      "sha256":  "ceb1d9748e34a9816215212389db69891196b3d0f0108fd77a1132847658502d",
+                      "bytes":  199
+                  },
+                  {
+                      "digit":  6,
+                      "name":  "16-094514-750_C06_0_norm.png",
+                      "path":  "templates/digits/6/16-094514-750_C06_0_norm.png",
+                      "sha256":  "01ba97a88b00a6638c06aad08d05c4151dbc768ec066afa75e2d5a4863d06c31",
+                      "bytes":  200
+                  },
+                  {
+                      "digit":  6,
+                      "name":  "16-094826-532_C08_2_norm.png",
+                      "path":  "templates/digits/6/16-094826-532_C08_2_norm.png",
+                      "sha256":  "4be6f6fc1f0a58261d857ee36284dae762979f5238e27ca53860b2892786d74a",
+                      "bytes":  199
+                  },
+                  {
+                      "digit":  6,
+                      "name":  "16-141952-905_C07_0_norm.png",
+                      "path":  "templates/digits/6/16-141952-905_C07_0_norm.png",
+                      "sha256":  "c0759cba2f070f4ea62c69227d670db71e41c0e01fea4b71a1c2ef32704caa76",
+                      "bytes":  199
+                  },
+                  {
+                      "digit":  6,
+                      "name":  "16-141952-905_R04_0_norm.png",
+                      "path":  "templates/digits/6/16-141952-905_R04_0_norm.png",
+                      "sha256":  "7c73b156fcfec25d28525f49317f9e9de88d621c0a940a67f77494f62a5702bd",
+                      "bytes":  199
+                  },
+                  {
+                      "digit":  6,
+                      "name":  "16-141952-905_R11_1_norm.png",
+                      "path":  "templates/digits/6/16-141952-905_R11_1_norm.png",
+                      "sha256":  "97fd26279373a08b450619c64c1a87e3dff5c0f6e74329aacfbd7668a7664dca",
+                      "bytes":  198
+                  },
+                  {
+                      "digit":  7,
+                      "name":  "11-035706-099_R10_1_norm.png",
+                      "path":  "templates/digits/7/11-035706-099_R10_1_norm.png",
+                      "sha256":  "b2b7ef5ff998fe89e5c1d1d9a6571fb5968737b346ad84cd7d5d65b7e62fc656",
+                      "bytes":  187
+                  },
+                  {
+                      "digit":  7,
+                      "name":  "16-083354-224_R06_0_norm.png",
+                      "path":  "templates/digits/7/16-083354-224_R06_0_norm.png",
+                      "sha256":  "cea24eb09d1b9fae04ff63591a52a4684642b718c35dbaa8cd36f7bfaf424d1b",
+                      "bytes":  187
+                  },
+                  {
+                      "digit":  7,
+                      "name":  "16-094514-750_R06_0_norm.png",
+                      "path":  "templates/digits/7/16-094514-750_R06_0_norm.png",
+                      "sha256":  "2f43f89ae25bf7f483536368d718eedbf8a7aa3c0e2d9bcff9269cb3b918b3a7",
+                      "bytes":  188
+                  },
+                  {
+                      "digit":  7,
+                      "name":  "16-095555-032_C00_1_norm.png",
+                      "path":  "templates/digits/7/16-095555-032_C00_1_norm.png",
+                      "sha256":  "18f198e61be4323327db18fc27fdde7654bd3575ac27a14c557086147faf40a0",
+                      "bytes":  188
+                  },
+                  {
+                      "digit":  7,
+                      "name":  "16-141952-905_C08_1_norm.png",
+                      "path":  "templates/digits/7/16-141952-905_C08_1_norm.png",
+                      "sha256":  "261ec9bdf7fdb67e7c618217c8b6f9f0426b90e04550ed82c5b02f26405e8101",
+                      "bytes":  188
+                  },
+                  {
+                      "digit":  7,
+                      "name":  "16-141952-905_R00_1_norm.png",
+                      "path":  "templates/digits/7/16-141952-905_R00_1_norm.png",
+                      "sha256":  "fb1c365fa8d684e6b194dd24a4602506936395db0c0fe8e70405ce2d99b5cfe8",
+                      "bytes":  188
+                  },
+                  {
+                      "digit":  7,
+                      "name":  "16-141952-905_R03_0_norm.png",
+                      "path":  "templates/digits/7/16-141952-905_R03_0_norm.png",
+                      "sha256":  "f00497669fe9d3dbefd2a2dfc8a8d50b0e443bc113cef76b69fee77854a40638",
+                      "bytes":  187
+                  },
+                  {
+                      "digit":  8,
+                      "name":  "16-094826-532_C04_0_norm.png",
+                      "path":  "templates/digits/8/16-094826-532_C04_0_norm.png",
+                      "sha256":  "c6cf5bcf4b514b983c3288cd2354ad8a80700f3741f8dd5200a379f23bb92a03",
+                      "bytes":  201
+                  },
+                  {
+                      "digit":  8,
+                      "name":  "16-141952-905_C04_0_norm.png",
+                      "path":  "templates/digits/8/16-141952-905_C04_0_norm.png",
+                      "sha256":  "cb92fea06859f5c0bd3d698903ff17a8757b369a8d5465300ca1c4d4e66b8b0a",
+                      "bytes":  198
+                  },
+                  {
+                      "digit":  9,
+                      "name":  "16-141952-905_C05_0_norm.png",
+                      "path":  "templates/digits/9/16-141952-905_C05_0_norm.png",
+                      "sha256":  "2be16ea8c170b4908c6f058eff4fef8b60b1e4a317bc9453c1ffbf2178f85bc3",
+                      "bytes":  198
+                  },
+                  {
+                      "digit":  9,
+                      "name":  "16-141952-905_R06_0_norm.png",
+                      "path":  "templates/digits/9/16-141952-905_R06_0_norm.png",
+                      "sha256":  "0f667c302ec33e041982197741b9fa646d3314361fa2921292ac9e1c643dd8e6",
+                      "bytes":  202
+                  },
+                  {
+                      "digit":  10,
+                      "name":  "16-094514-750_R08_0_norm.png",
+                      "path":  "templates/digits/10/16-094514-750_R08_0_norm.png",
+                      "sha256":  "a6afedc8dd9a1a4668d6b1f1f64769e893817f2fc24ef6d032f1b35ede378c53",
+                      "bytes":  219
+                  },
+                  {
+                      "digit":  10,
+                      "name":  "16-094826-532_R09_0_norm.png",
+                      "path":  "templates/digits/10/16-094826-532_R09_0_norm.png",
+                      "sha256":  "838ddad2546c8af6eb91871c82aecee7306f5d81330a2331e17346f8499ac1a3",
+                      "bytes":  212
+                  },
+                  {
+                      "digit":  11,
+                      "name":  "16-205449-181_C02_0_norm.png",
+                      "path":  "templates/digits/11/16-205449-181_C02_0_norm.png",
+                      "sha256":  "d5c973f6ae5b9a523a8b744a1518b97bee2e622533e6b6bab99aa8a801cf4896",
+                      "bytes":  230
+                  },
+                  {
+                      "digit":  11,
+                      "name":  "16-205449-181_C14_0_norm.png",
+                      "path":  "templates/digits/11/16-205449-181_C14_0_norm.png",
+                      "sha256":  "cb5aa3c710e9f090343f6db250422629c46641bf79eee92dac1c5f476f8a0941",
+                      "bytes":  226
+                  },
+                  {
+                      "digit":  12,
+                      "name":  "17-084800-271_C04_0_norm.png",
+                      "path":  "templates/digits/12/17-084800-271_C04_0_norm.png",
+                      "sha256":  "c4dba60943b67ad283f0e98ae40e9b3f528b81c5b0e313f87adee35a1533848a",
+                      "bytes":  203
+                  },
+                  {
+                      "digit":  13,
+                      "name":  "16-205449-181_C06_0_norm.png",
+                      "path":  "templates/digits/13/16-205449-181_C06_0_norm.png",
+                      "sha256":  "e387ccd4f82e850c414a1c5630f71b391f2bd839d8d29938893c799392cb25ca",
+                      "bytes":  213
+                  },
+                  {
+                      "digit":  14,
+                      "name":  "16-231028-790_C01_0_norm.png",
+                      "path":  "templates/digits/14/16-231028-790_C01_0_norm.png",
+                      "sha256":  "9953d5af2b279d9368ebc0f5a5be8459058f1dd45fbc3443eb7de9c5e017f27a",
+                      "bytes":  210
+                  },
+                  {
+                      "digit":  15,
+                      "name":  "16-212229-513_C06_0_norm.png",
+                      "path":  "templates/digits/15/16-212229-513_C06_0_norm.png",
+                      "sha256":  "6d1616f70ee5080cb3dde3e94b43faf3a90f0089afe6e602a01ad35bff0c0eff",
+                      "bytes":  206
+                  }
+              ]
+}
