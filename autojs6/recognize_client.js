@@ -41,6 +41,12 @@ let CLICK_PRESS_MS = 30;
 
 // 在 Auto.js 6 点击“运行”后留出切换到游戏画面的时间；设为 0 可关闭。
 let START_DELAY_MS = 3000;
+// 悬浮控制台配置：存在时覆盖上面的点击参数。固定图回归测试副本会把它设为 false。
+let LOAD_CONFIG_FILE = true;
+let CONFIG_PATH = "/sdcard/Download/shuzhi/config/click_config.json";
+let PANEL_FLAG_PATH = "/sdcard/Download/shuzhi/config/from_panel.flag";
+let PANEL_SCRIPT_PATH = "/sdcard/autojs6/control_panel.js";
+let launchedFromPanel = false;
 let screenCaptureReady = false;
 
 function ensureDir(path) {
@@ -78,6 +84,62 @@ function writeText(path, text) {
     parent.mkdirs();
   }
   files.write(path, text);
+}
+
+function clampInt(value, min, max, fallback) {
+  let n = Number(value);
+  if (!isFinite(n)) return fallback;
+  n = Math.round(n);
+  if (n < min) return min;
+  if (n > max) return max;
+  return n;
+}
+
+// 悬浮控制台参数覆盖：JSON 里的 click_* 字段覆盖顶部默认值；非法字段回退默认值。
+// 由控制台启动时，会留下 from_panel.flag（本次删除），跳过 3 秒切屏等待，结束后自动重新打开控制台。
+let clickConfigLoaded = false;
+if (LOAD_CONFIG_FILE) {
+  try {
+    if (fileExists(PANEL_FLAG_PATH)) {
+      launchedFromPanel = true;
+      removeIfExists(PANEL_FLAG_PATH);
+      START_DELAY_MS = 0;
+    }
+    if (fileExists(CONFIG_PATH)) {
+      let cfg = JSON.parse(readText(CONFIG_PATH));
+      if (cfg && typeof cfg === "object") {
+        if (typeof cfg.click_enabled === "boolean") {
+          CLICK_ENABLED = cfg.click_enabled;
+        }
+        CLICK_JITTER_PX = clampInt(cfg.click_jitter_px, 0, 50, CLICK_JITTER_PX);
+        CLICK_INTERVAL_MS = clampInt(cfg.click_interval_ms, 0, 10000, CLICK_INTERVAL_MS);
+        CLICK_START_DELAY_MS = clampInt(cfg.click_start_delay_ms, 0, 30000, CLICK_START_DELAY_MS);
+        CLICK_PRESS_MS = clampInt(cfg.click_press_ms, 1, 2000, CLICK_PRESS_MS);
+        clickConfigLoaded = true;
+      }
+    }
+  } catch (e) {
+    log("加载悬浮窗配置失败，使用脚本默认值: " + String(e && e.message ? e.message : e));
+  }
+  try {
+    ensureDir(OUT_DIR);
+    writeText(OUT_DIR + "/last_effective_config.json", JSON.stringify({
+      config_loaded: clickConfigLoaded,
+      launched_from_panel: launchedFromPanel,
+      click_enabled: CLICK_ENABLED,
+      click_jitter_px: CLICK_JITTER_PX,
+      click_interval_ms: CLICK_INTERVAL_MS,
+      click_start_delay_ms: CLICK_START_DELAY_MS,
+      click_press_ms: CLICK_PRESS_MS,
+      start_delay_ms: START_DELAY_MS
+    }));
+  } catch (ignore) {
+  }
+  if (clickConfigLoaded) {
+    log("已加载悬浮窗配置: 点击=" + CLICK_ENABLED + " 偏移=±" + CLICK_JITTER_PX + "px 间隔=" +
+      CLICK_INTERVAL_MS + "ms 点击前等待=" + CLICK_START_DELAY_MS + "ms 按住=" + CLICK_PRESS_MS + "ms" +
+      (launchedFromPanel ? " (悬浮窗启动)" : ""));
+  }
 }
 
 /**
@@ -360,7 +422,9 @@ function clickSolution(result) {
     auto.waitFor();
   }
   if (CLICK_START_DELAY_MS > 0) {
-    toast("即将点击 " + targets.length + " 格，" + Math.round(CLICK_START_DELAY_MS / 100) / 10 + "秒后开始，请勿触摸屏幕");
+    if (typeof launchedFromPanel === "undefined" || !launchedFromPanel) {
+      toast("即将点击 " + targets.length + " 格，" + Math.round(CLICK_START_DELAY_MS / 100) / 10 + "秒后开始，请勿触摸屏幕");
+    }
     log("点击准备: " + targets.length + " 格，等待 " + CLICK_START_DELAY_MS + "ms 后开始");
     sleep(CLICK_START_DELAY_MS);
   }
@@ -415,6 +479,20 @@ function extractClues(result) {
   return { rows: rows || [], cols: cols || [] };
 }
 
+/** 悬浮控制台启动的本次运行结束后，重新打开控制台显示结果（避免面板留在截屏里）。 */
+function reopenPanelIfLaunched() {
+  if (!launchedFromPanel) return;
+  try {
+    if (fileExists(PANEL_SCRIPT_PATH)) {
+      engines.execScriptFile(PANEL_SCRIPT_PATH);
+    } else {
+      log("未找到悬浮控制台脚本: " + PANEL_SCRIPT_PATH);
+    }
+  } catch (e) {
+    log("重新打开悬浮控制台失败: " + String(e && e.message ? e.message : e));
+  }
+}
+
 // ---------- 直接运行时的自测入口 ----------
 try {
   ensureDir(OUT_DIR);
@@ -433,7 +511,7 @@ try {
   if (CLICK_ENABLED && OVERLAY_ENABLED) {
     log("提示: CLICK_ENABLED=true，本次不请求悬浮层（请先设 CLICK_ENABLED=false 再开启 OVERLAY_ENABLED 验证坐标）");
   }
-  if (CLICK_ENABLED) {
+  if (CLICK_ENABLED && !launchedFromPanel) {
     toast("识别+求解+坐标后执行点击：随机±" + CLICK_JITTER_PX + "px，间隔" + CLICK_INTERVAL_MS + "ms");
   }
   let result = recognizeImage(TEST_IMAGE, {
@@ -533,27 +611,30 @@ try {
       summary.click = clickReport;
       if (clickReport.aborted) {
         log("点击结束: 已点 " + clickReport.clicked + "/" + clickReport.total + "，失败 " + clickReport.failed + "，中止原因: " + clickReport.aborted);
-        toast("点击中止: " + clickReport.aborted);
+        if (!launchedFromPanel) toast("点击中止: " + clickReport.aborted);
       } else {
         log("点击完成: " + clickReport.clicked + "/" + clickReport.total +
           " 格，随机±" + clickReport.jitter_px + "px，间隔" + clickReport.interval_ms + "ms");
-        toast("点击完成 " + clickReport.clicked + "/" + clickReport.total);
+        if (!launchedFromPanel) toast("点击完成 " + clickReport.clicked + "/" + clickReport.total);
       }
     } catch (e) {
       let clickErr = String(e && e.message ? e.message : e);
       summary.click = { enabled: true, executed: false, total: 0, clicked: 0, failed: 0, aborted: clickErr };
       log("点击中止(未开始): " + clickErr);
-      toast("点击中止: " + clickErr);
+      if (!launchedFromPanel) toast("点击中止: " + clickErr);
     }
   } else if (result.coordinates && result.coordinates.status === "OK") {
     log("点击执行: 未启用(CLICK_ENABLED=false)");
   }
   writeText(TEST_OUTPUT, JSON.stringify(summary));
 
-  toast("识别完成 N=" + result.board_size + " status=" + result.status +
-    " solver=" + (result.solver ? result.solver.status : "-") +
-    " coords=" + (result.coordinates ? result.coordinates.status : "-") +
-    " click=" + (summary.click && summary.click.clicked ? summary.click.clicked : (CLICK_ENABLED ? "0" : "-")));
+  if (!launchedFromPanel) {
+    toast("识别完成 N=" + result.board_size + " status=" + result.status +
+      " solver=" + (result.solver ? result.solver.status : "-") +
+      " coords=" + (result.coordinates ? result.coordinates.status : "-") +
+      " click=" + (summary.click && summary.click.clicked ? summary.click.clicked : (CLICK_ENABLED ? "0" : "-")));
+  }
+  reopenPanelIfLaunched();
 } catch (e) {
   let err = String(e && e.message ? e.message : e);
   try {
@@ -561,5 +642,6 @@ try {
   } catch (ignore) {
   }
   log("识别脚本异常: " + err);
-  toast("识别失败: " + err);
+  if (!launchedFromPanel) toast("识别失败: " + err);
+  reopenPanelIfLaunched();
 }

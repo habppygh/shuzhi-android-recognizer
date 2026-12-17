@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-12-17T20:46:41",
+  "feature": "S7 Auto.js floating control panel for S6 click parameters and start from game screen",
+  "scripts": {
+    "control_panel_sha256": "75b09ac2fea4108c63c2c157a33058573e2d332b45ab3755255c645efae54f79",
+    "recognize_client_sha256": "e375ff7bf7cf3e63b5070933e146b8ac2a419561c092f5919df7656a8d507a6f",
+    "device_paths": [
+      "/sdcard/autojs6/recognize_client.js",
+      "/sdcard/脚本/recognize_client.js",
+      "/sdcard/autojs6/control_panel.js",
+      "/sdcard/脚本/数织控制台.js"
+    ]
+  },
+  "evidence": {
+    "last_effective_config_test": "reports/S7_PANEL/last_effective_config_test.json",
+    "panel_dragged": "reports/S7_PANEL/panel_dragged.png",
+    "panel_auto_reopened_after_run": "reports/S7_PANEL/panel_auto_reopened_after_run.png",
+    "panel_ui_defaults": "reports/S7_PANEL/panel_ui_defaults.png",
+    "panel_config_node_log": "reports/S7_PANEL/logs/panel_config_node.log",
+    "panel_saved_config_test": "reports/S7_PANEL/panel_saved_config_test.json",
+    "s6_click_logic_node_log": "reports/S6/logs/s6_click_logic_node.log",
+    "panel_steppers_changed": "reports/S7_PANEL/panel_steppers_changed.png",
+    "panel_collapsed": "reports/S7_PANEL/panel_collapsed.png",
+    "capture_without_panel": "reports/S7_PANEL/capture_without_panel.png",
+    "fixed15_result_after_script_change": "reports/S7_PANEL/fixed15_result_after_script_change.json"
+  },
+  "verified": [
+    "node syntax check",
+    "panel config Node unit tests 6/6",
+    "S6 click logic tests",
+    "fixed 15x15 Auto.js regression",
+    "MuMu panel render/steppers/collapse/expand/drag",
+    "start flow: hide -> launch -> config override -> capture without panel -> auto reopen (click_enabled=false)"
+  ],
+  "not_verified": [
+    "real in-game start button run with click_enabled=true (requires user in level; not performed to avoid game interaction)"
+  ]
+}

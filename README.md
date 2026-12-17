@@ -71,3 +71,7 @@ if (res.status === "success") {
 - `docs/S2_S3_IMPLEMENTATION_TEST_REPORT.md` — S2/S3 独立 Kotlin 求解器实现与测试报告
 
 GitHub：https://github.com/habppygh/shuzhi-android-recognizer
+## S7 悬浮控制台（游戏画面内调参启动）
+
+- 把 `autojs6/control_panel.js` 推到 `/sdcard/脚本/数织控制台.js`（同时保留 `/sdcard/autojs6/control_panel.js`，识别脚本结束后自动重开用）。
+- 在 Auto.js 中运行“数织控制台”，切到关卡画面：悬浮窗可拖动/收起，参数步进调整（默认 点击开 / ±3px / 100ms / 100ms / 30ms），点“开始识别 / 执行点击”后控制台先隐藏再截屏，结束后自动回来显示结果。详见 `docs/S7_CONTROL_PANEL.md`。

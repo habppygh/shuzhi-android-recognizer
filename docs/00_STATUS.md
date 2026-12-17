@@ -58,3 +58,8 @@
   - 点击前强制校验识别 success / solver UNIQUE / validation 全 true / coordinates OK / cells 与 solution+filled_cells 一致 / 屏幕内；`press` 失败或异常立即中止不重试。
   - Node 模拟测试全部通过（15×15 115 击、10×10 62 击、20000 次偏移范围 ±3、14 种非法输入 0 点击），日志 `reports/S6/logs/s6_click_logic_node.log`；**未在游戏关卡内执行真实点击**（等待用户实测）。
 - 修复（2026-12-17）：10×10 第37关识别 warning `grid-unconfirmed`。根因是 Auto.js 在截屏前弹 `toast("AutoJs6 识别调用开始")`，气泡盖住棋盘底部横线，导致 grid 检测 `nx=11, ny=10`；已在 `autojs6/recognize_client.js` 中把截屏前 toast 改为 `log`（不改识别算法/APK），重新部署两处设备脚本，SHA256 `598d537c2eac767a9a55993e90d99bc3b704db727979aa956c3398d4d26b646f`。无遮挡合成图复测：`status=success, grid.ok=true n=10, solver=UNIQUE, coordinates=OK cells=100`；详见 `docs/S6_10X10_TOAST_FIX.md`。
+- S7 悬浮控制台（2026-12-17）：新增 `autojs6/control_panel.js`（设备 `/sdcard/脚本/数织控制台.js`、`/sdcard/autojs6/control_panel.js`），游戏画面上可悬浮调参并启动识别/点击，报告 `docs/S7_CONTROL_PANEL.md`。
+  - 面板默认即用户常用参数：执行点击开、偏移 ±3px、间隔 100ms、点击前等待 100ms、按住 30ms（按钮步进调参，避免 Auto.js 悬浮窗弹不出软键盘的问题）；保存到 `/sdcard/Download/shuzhi/config/click_config.json`。
+  - 点“开始”后面板先彻底关闭并延迟 450ms，再 `engines.execScriptFile("/sdcard/autojs6/recognize_client.js")`；识别脚本读取配置覆盖参数、看到 `from_panel.flag` 跳过 3 秒切屏等待、面板模式下不弹截屏前后 toast，结束后自动重开控制台显示上次结果。`LOAD_CONFIG_FILE=false` 供固定图回归测试禁用配置。
+  - 验证：`node --check` 双脚本通过；`scripts/test_panel_config.js` 6 组配置逻辑全 PASS（日志 `reports/S7_PANEL/logs/panel_config_node.log`）；S6 点击逻辑全 PASS；固定 15×15 图 Auto.js 回归 `status=success N=15 solver=UNIQUE`；MuMu 真机悬浮窗渲染/步进/收起展开/拖动及“开始→隐藏面板→截屏无面板→配置生效→自动重开”链路全部实测通过（`click_enabled=false`，不点击；证据 `reports/S7_PANEL/`）。**未在真实游戏关卡内点“开始”执行真机点击**，等用户实测。
+  - 最终版控制台已部署设备两处路径并在 MuMu 的 Auto.js 上打开（默认参数、干净状态）；设备控制台 SHA256 `75b09ac2fea4108c63c2c157a33058573e2d332b45ab3755255c645efae54f79`，识别客户端 SHA256 `e375ff7bf7cf3e63b5070933e146b8ac2a419561c092f5919df7656a8d507a6f`。

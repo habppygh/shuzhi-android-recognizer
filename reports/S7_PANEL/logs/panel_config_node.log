@@ -1,0 +1,7 @@
+PASS defaults: click=true jitter=3 interval=300 startDelay=1500 press=30 start_delay_ms=3000
+PASS panel config override: click=false jitter=9 interval=160 startDelay=200 press=35 start_delay_ms=0 (flag consumed)
+PASS clamp/invalid types: jitter=0 interval=10000 startDelay=0 press=1 click_enabled stays true
+PASS bad JSON: fallback to defaults and logged
+PASS partial config: interval=123 press=45, other defaults kept
+PASS LOAD_CONFIG_FILE=false: ignores panel config/flag (safe for fixed-image regression)
+ALL PANEL CONFIG TESTS PASSED

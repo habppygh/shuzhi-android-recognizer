@@ -21,6 +21,8 @@ $content = $content.Replace("let COORDINATES_ENABLED = true;", "let COORDINATES_
 $content = $content.Replace("let OVERLAY_ENABLED = true;", "let OVERLAY_ENABLED = false;")
 # S6: fixed-image regression must never click the device; force click off in the test copy.
 $content = $content.Replace("let CLICK_ENABLED = true;", "let CLICK_ENABLED = false;")
+# Never load panel config in fixed-image regression (config may have click_enabled=true).
+$content = $content.Replace("let LOAD_CONFIG_FILE = true;", "let LOAD_CONFIG_FILE = false;")
 if ($NoSolve) {
   $content = $content.Replace("let SOLVE_ENABLED = true;", "let SOLVE_ENABLED = false;")
 }
