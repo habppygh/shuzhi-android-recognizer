@@ -1,0 +1,12 @@
+{
+  "request_id": "rec-1797488890675",
+  "debug_mode": false,
+  "algorithm_version": "android-0.5.0",
+  "request_path": "\/sdcard\/Download\/shuzhi\/requests\/notexist.json",
+  "status": "error",
+  "error": "IllegalStateException: request file not found: \/sdcard\/Download\/shuzhi\/requests\/notexist.json",
+  "is_external_storage_manager": true,
+  "output_path": "\/sdcard\/Download\/shuzhi\/out\/neg_request_missing.json",
+  "atomic_rename_ok": true,
+  "elapsed_ms": 4
+}

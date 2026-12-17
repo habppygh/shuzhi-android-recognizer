@@ -1,6 +1,6 @@
 # 项目状态（上下文入口）
 
-- 当前阶段：**阶段 5 完成**（模板进程内缓存、冷/热启动/内存实测、Auto.js 直接截屏验证）；下一步阶段 6：全量回归验收与最终交付包。
+- 当前阶段：**阶段 6 完成**（最终回归验收、交付文档与最终 zip 打包完成）。
 - 文档：
   - `docs/01_audit_and_plan.md`（阶段 0 审计/分步计划）
   - `docs/02_golden_baseline.md`（阶段 1 golden baseline + 动态 N 参考）
@@ -8,27 +8,32 @@
   - `docs/04_parity_step3.md`（阶段 3 完整引擎移植与逐步骤对照报告）
   - `docs/05_autojs6_ipc_interface.md`（阶段 4 文件 IPC 接口与 Auto.js 6 实测）
   - `docs/06_performance_robustness.md`（阶段 5 性能优化与鲁棒性实测）
+  - `docs/07_final_regression.md`（阶段 6 最终回归验收报告）
+  - `docs/08_install_and_template_update.md`（安装、MuMu 配置与模板更新说明）
+  - `docs/09_delivery_manifest.md`（交付清单与校验）
 - 新 GitHub 仓库：https://github.com/habppygh/shuzhi-android-recognizer （public）
 - Python 基准：`C:\Users\946955300\Doubao\chats\2026-12-16\new-chat\shuzhi-hint-recognition-v2` @ `f03ffb4`（保持冻结，未修改；`git status` 干净）
 - 便携工具链：`C:\Users\946955300\shuzhi-android-toolchain`（JDK 17.0.21.1 / Gradle 8.7 / Android SDK platform-tools + android-34 + build-tools 34.0.0 / OpenCV Android 5.1.0）
 - MuMu ADB 固定设备：`emulator-5554`；ADB 路径 `C:\Program Files\Netease\MuMu\nx_main\adb.exe`
 - MuMu 环境：Android 12 API 32，x86_64，720×1280@320dpi，约 4GB 内存；Auto.js 6 实测版本 6.8.1；MCP 端点 401，采用 ADB 启动 Auto.js 脚本（`RunIntentActivity`）。
-- Android 工程：`android-recognizer/`，包名 `com.habppygh.shuzhi.recognizer`，compileSdk 34 / minSdk 24 / targetSdk 32，`abiFilters=x86_64`；debug APK 约 73.66MB；算法版本 `android-0.5.0`；模板版本 `digits-117-f03ffb4`。
+- Android 工程：`android-recognizer/`，包名 `com.habppygh.shuzhi.recognizer`，compileSdk 34 / minSdk 24 / targetSdk 32，`abiFilters=x86_64`；debug APK 73.66MB（77,243,102 字节），SHA256 `5900c80ec158876a50e196ee3d2b404592435e01bfbb36ba723568475a11c6ce`；算法版本 `android-0.5.0`；模板版本 `digits-117-f03ffb4`。
+- 阶段 3 实测结果（2026-12-17）：
+  - 移植动态 N 布局/掩膜/字符切分/模板 1-NN/advance 分组；与阶段 1 golden 逐字段对照 17/17 PASS；
+  - 关键参数保持：BGR 阈值、INSET=2、INK_THRESHOLD=12、N1_h24_center（32 画布/目标高 24/INTER_LINEAR/阈值 128）、Hamming 1024、并列按 (distance,digit,index)、ADV_MERGE_MAX=16.0；10~15 整块模板不拆；关键链路无硬编码 15。
 - 阶段 4 实测结果（2026-12-17）：
-  - APK 新增 `request_path` JSON 文件请求入口（保留 Intent extras 兼容；extras 优先）；结果仍 `.tmp` + 原子重命名写入；
+  - APK 新增 `request_path` JSON 文件请求入口（保留 Intent extras 兼容；extras 优先）；结果 `.tmp` + 原子重命名写入；
   - `autojs6/recognize_client.js`：Auto.js 6 写请求 → 启动识别 Activity → 轮询读取结果 → 校验 `request_id` → 解析线索；使用 `let`，无 `const`；
-  - 真机端到端（ADB 启动 Auto.js 6 脚本）：10×10 `status=success N=10 warnings=0`、行列线索与 golden 完全一致（APK 505ms / 客户端 757ms）；15×15 `status=success N=15 warnings=0`、线索与 golden 完全一致（APK 529ms / 客户端 657ms）；
-  - 复验脚本 `scripts/run_autojs6_ipc.ps1` 实测通过（10×10：N=10，client_ms=677，apk_ms=356）；
-  - 用 `android-0.4.0` APK 重跑阶段 3 全量回归：`scripts/run_android_batch.ps1 -Compare` → **17/17 PASS, fail=0**；
-  - 证据：`android_results/autojs6_ipc_10x10.json`、`android_results/autojs6_ipc_15x15.json`、`android_results/autojs6_request_sample.json`、`android_results/compare_report.json`。
+  - 真机端到端 Auto.js 6：10×10 / 15×15 均 `status=success warnings=[]`，线索与 golden 完全一致。
 - 阶段 5 实测结果（2026-12-17）：
   - 模板缓存：`TemplateLoader.getOrLoad` 进程内只解码一次 117 模板；热启动 `template_cache_hit=true`、`template_load_ms=0`、`template_decode_ms=0`、`template_load_count=1`；
   - 10×10：冷启动 wall 1662ms / APK 964ms / 模板解码 190ms（首次冷启动含 OpenCV 初始化）；热启动 wall 400–594ms / APK 195–286ms；
   - 15×15：冷启动 wall 1601ms / APK 802ms / 模板解码 54ms；热启动 wall 532–620ms / APK 313–380ms；
   - 内存：VmHWM 约 179–184MB（183148–187964kB），热态 TOTAL PSS 约 79–87MB，冷态约 103–107MB；
   - Auto.js 6 直接截屏探针：`requestScreenCapture(false)=true`、`captureScreen()` 720×1280、`images.save` 成功（874596 字节）；截屏→IPC 桌面非棋盘返回结构化 error `board-not-plausible`；
-  - 回归：`android-0.5.0` 17/17 PASS；Auto.js 0.5.0 端到端 10×10/15×15 线索与 golden 完全一致；
-  - 证据：`android_results/perf_benchmark.json`、`android_results/autojs6_ipc_10x10.json`、`android_results/autojs6_ipc_15x15.json`、`android_results/autojs6_capture_screen_launcher_error.json`。
-- 阶段 6 待办：全量回归验收，整理最终 APK、Auto.js 示例、安装/MuMu 配置说明、模板更新说明、JSON 接口文档、Python/Android 对照与性能报告，并打包最终交付 zip。
-- 关键移植约束（已保持）：BGR 阈值、INSET=2、INK_THRESHOLD=12、残渣清理、投影切分、N1_h24_center（32 画布/目标高 24/INTER_LINEAR/阈值 128）、Hamming 1024、并列按 (distance,digit,index)、ADV_MERGE_MAX=16.0；10~15 整块模板不拆；银行家舍入 `Math.rint`；关键链路无硬编码 15。
-- 最近测试：阶段 5 模板缓存/性能实测与 Auto.js 截屏验证完成，17/17 回归 PASS（2026-12-17）。
+  - `android-0.5.0` 17/17 回归 PASS；Auto.js 0.5.0 端到端 10×10/15×15 线索与 golden 完全一致。
+- 阶段 6 最终验收（2026-12-17）：
+  - 17 张截图（4 张 10×10 + 13 张 15×15）逐步骤对照 **17/17 PASS, fail=0**，模板 `expected=117 loaded=117 bad=0`；
+  - 负例实测：非棋盘图 `board-not-plausible`；缺失图片、缺失请求文件、坏请求 JSON 均结构化 `status=error`；
+  - 最终 APK 已复制到交付 zip 的 `dist/shuzhi-recognizer-0.5.0-x86_64-debug.apk`；
+  - 证据：`android_results/compare_report.json`、`case_01..17.json`、`perf_benchmark.json`、`autojs6_ipc_10x10.json`、`autojs6_ipc_15x15.json`、`autojs6_request_sample.json`、`autojs6_capture_screen_launcher_error.json`、`neg_*.json`。
+- 已知边界：同源测试集（非独立盲测）；未在实际游戏关卡画面做 Auto.js 实时截屏正例；仅 x86_64 debug APK；未做 release 压缩/多 ABI/长时间泄漏测试；未测并发请求。

@@ -1,0 +1,12 @@
+{
+  "request_id": "rec-1797488892543",
+  "debug_mode": false,
+  "algorithm_version": "android-0.5.0",
+  "request_path": "\/sdcard\/Download\/shuzhi\/requests\/bad.json",
+  "status": "error",
+  "error": "IllegalStateException: invalid request json: Expected ':' after bad at character 4 of {bad",
+  "is_external_storage_manager": true,
+  "output_path": "\/sdcard\/Download\/shuzhi\/out\/neg_request_badjson.json",
+  "atomic_rename_ok": true,
+  "elapsed_ms": 97
+}

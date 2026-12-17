@@ -1,9 +1,66 @@
 # shuzhi-android-recognizer
 
-数织提示识别 Android 轻量模块（Kotlin + OpenCV Android SDK，复用 Python 项目的 117 份 32×32 模板 1-NN）。
+数织（Nonogram）提示识别 Android 轻量模块：Kotlin + OpenCV Android SDK，复用 Python 基准项目的 117 份 32×32 模板 1-NN，不引入 OCR、大型模型、网络或服务器。
 
-- 原 Python 基准：`habppygh/shuzhi-hint-recognition-v2` @ `f03ffb4`（保持冻结，不修改）
-- 目标：APK 负责图像读取、棋盘/提示板定位、字符切分、模板 1-NN、分组与 JSON 输出；Auto.js 6 负责游戏操作、流程与异常处理
-- 当前阶段：阶段 5 完成（模板进程内缓存、冷/热启动与内存实测、Auto.js 直接截屏验证；17/17 golden 回归 PASS），详见 `docs/05_autojs6_ipc_interface.md` 与 `docs/06_performance_robustness.md`
-- 状态入口：`docs/00_STATUS.md`
-- 调用示例：`autojs6/recognize_client.js`；复验：`scripts\run_autojs6_ipc.ps1`
+- 原 Python 基准：`habppygh/shuzhi-hint-recognition-v2` @ `f03ffb4`（保持冻结，未修改）
+- 架构：Auto.js 6 截屏/请求 → 文件 IPC → Android 识别 APK（OpenCV 处理 + 模板 1-NN + 动态 N×N 布局）→ 原子写 JSON → Auto.js 6 读取
+- 当前阶段：**阶段 6 完成**（最终回归验收 + 交付文档 + 最终 zip）
+- 算法版本：`android-0.5.0`；模板版本：`digits-117-f03ffb4`
+- 离线回归：17 张截图（4 张 10×10 + 13 张 15×15）逐步骤对照 **17/17 PASS, fail=0**
+
+## 交付物（最终 zip 内）
+
+| 交付物 | 路径 |
+|---|---|
+| 可安装 APK（x86_64 debug，适配本机 MuMu） | `dist/shuzhi-recognizer-0.5.0-x86_64-debug.apk` |
+| Auto.js 6 调用示例（含截屏 + 文件 IPC） | `autojs6/recognize_client.js` |
+| 状态与文档索引 | `docs/00_STATUS.md` |
+| JSON/文件 IPC 接口文档 | `docs/05_autojs6_ipc_interface.md` |
+| 性能与鲁棒性报告 | `docs/06_performance_robustness.md` |
+| 最终回归验收报告 | `docs/07_final_regression.md` |
+| 安装、MuMu 配置与模板更新说明 | `docs/08_install_and_template_update.md` |
+| 交付清单与校验 | `docs/09_delivery_manifest.md` |
+| 全量源码（Gradle 工程 + Kotlin + 117 模板） | `android-recognizer/` |
+| 基准/证据/复验脚本 | `baseline/`、`testdata/`、`android_results/`、`reference_py/`、`scripts/` |
+
+## 快速使用
+
+```powershell
+# 1) 安装 APK 并授权（详见 docs/08）
+adb -s emulator-5554 install -r dist\shuzhi-recognizer-0.5.0-x86_64-debug.apk
+
+# 2) 推送 Auto.js 6 示例脚本
+adb -s emulator-5554 push autojs6\recognize_client.js /sdcard/autojs6/recognize_client.js
+
+# 3) PC 端复验一键流程（推图 -> 启动 Auto.js 6 -> 读取结果）
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_autojs6_ipc.ps1 -ImagePath <本地截图.png>
+
+# 4) 17 张 golden 全量对照
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_android_batch.ps1 -Compare
+```
+
+Auto.js 6 游戏脚本内调用：
+
+```javascript
+let res = recognizeImage("/sdcard/Download/shuzhi/input/shot.png", { timeoutMs: 15000 });
+// 或：let res = recognizeScreen({ timeoutMs: 15000 });
+if (res.status === "success") {
+  let clues = extractClues(res);
+  // clues.rows 从上到下 N 条；clues.cols 从左到右 N 条；每条是数字数组
+}
+```
+
+## 文档索引
+
+- `docs/00_STATUS.md` — 上下文入口/当前状态
+- `docs/01_audit_and_plan.md` — 阶段 0 审计与分步计划
+- `docs/02_golden_baseline.md` — 阶段 1 golden baseline 与动态 N 参考
+- `docs/03_android_smoke.md` — 阶段 2 工具链与最小冒烟 APK
+- `docs/04_parity_step3.md` — 阶段 3 完整引擎移植与逐步骤对照
+- `docs/05_autojs6_ipc_interface.md` — 阶段 4 Auto.js 6 文件 IPC 与接口
+- `docs/06_performance_robustness.md` — 阶段 5 模板缓存/性能/截屏实测
+- `docs/07_final_regression.md` — 阶段 6 最终回归验收
+- `docs/08_install_and_template_update.md` — 安装、MuMu 配置、模板更新
+- `docs/09_delivery_manifest.md` — 交付清单与校验
+
+GitHub：https://github.com/habppygh/shuzhi-android-recognizer

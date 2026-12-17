@@ -1,0 +1,1 @@
+5900c80ec158876a50e196ee3d2b404592435e01bfbb36ba723568475a11c6ce  shuzhi-recognizer-0.5.0-x86_64-debug.apk

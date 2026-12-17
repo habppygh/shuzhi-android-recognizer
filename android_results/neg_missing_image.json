@@ -1,0 +1,41 @@
+{
+  "request_id": "neg-missing-image",
+  "debug_mode": false,
+  "algorithm_version": "android-0.5.0",
+  "opencv_loaded": true,
+  "opencv_version": "5.1.0",
+  "template_version": "digits-117-f03ffb4",
+  "template_info": {
+    "expected": 117,
+    "loaded": 117,
+    "bad": 0,
+    "classes": {
+      "0": 1,
+      "1": 43,
+      "2": 16,
+      "3": 15,
+      "4": 12,
+      "5": 4,
+      "6": 7,
+      "7": 7,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 2,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "15": 1
+    }
+  },
+  "template_cache_hit": true,
+  "template_load_ms": 0,
+  "template_decode_ms": 0,
+  "template_load_count": 1,
+  "status": "error",
+  "error": "IllegalStateException: input image not found: \/sdcard\/Download\/shuzhi\/input\/notexist.png",
+  "is_external_storage_manager": true,
+  "output_path": "\/sdcard\/Download\/shuzhi\/out\/neg_missing_image.json",
+  "atomic_rename_ok": true,
+  "elapsed_ms": 24
+}
