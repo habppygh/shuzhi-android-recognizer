@@ -1,0 +1,19 @@
+[PASS] case_01 10MuMu-20261216-094514-750.png  N=10 row=10 col=10 elapsed_ms=450
+[PASS] case_02 10MuMu-20261216-094826-532.png  N=10 row=10 col=10 elapsed_ms=337
+[PASS] case_03 10MuMu-20261216-095133-758.png  N=10 row=10 col=10 elapsed_ms=194
+[PASS] case_04 10MuMu-20261217-002335-083.png  N=10 row=10 col=10 elapsed_ms=196
+[PASS] case_05 MuMu-20261216-083354-224.png  N=15 row=15 col=15 elapsed_ms=217
+[PASS] case_06 MuMu-20261216-095555-032.png  N=15 row=15 col=15 elapsed_ms=224
+[PASS] case_07 MuMu-20261216-141952-905.png  N=15 row=15 col=15 elapsed_ms=232
+[PASS] case_08 MuMu-20261216-205449-181.png  N=15 row=15 col=15 elapsed_ms=195
+[PASS] case_09 MuMu-20261216-210216-372.png  N=15 row=15 col=15 elapsed_ms=222
+[PASS] case_10 MuMu-20261216-212229-513.png  N=15 row=15 col=15 elapsed_ms=279
+[PASS] case_11 MuMu-20261216-231028-790 - 副本.png  N=15 row=15 col=15 elapsed_ms=246
+[PASS] case_12 MuMu-20261216-231028-790.png  N=15 row=15 col=15 elapsed_ms=335
+[PASS] case_13 MuMu-20261217-060025-494.png  N=15 row=15 col=15 elapsed_ms=251
+[PASS] case_14 MuMu-20261217-084800-271.png  N=15 row=15 col=15 elapsed_ms=218
+[PASS] case_15 MuMu-20261217-090246-819.png  N=15 row=15 col=15 elapsed_ms=177
+[PASS] case_16 MuMu-20261217-095107-517.png  N=15 row=15 col=15 elapsed_ms=211
+[PASS] case_17 repo_level18_crop.png  N=15 row=15 col=15 elapsed_ms=144
+SUMMARY: pass=17/17 fail=0
+saved: C:\Users\946955300\Doubao\chats\2026-12-16\new-chat-3\shuzhi-android-recognizer\reports\S5\android_results_golden\compare_report.json

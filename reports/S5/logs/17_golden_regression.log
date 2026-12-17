@@ -1,0 +1,19 @@
+1) install APK
+Success
+[1] case_01 10MuMu-20261216-094514-750.png status=success N=10 elapsed=450ms
+[2] case_02 10MuMu-20261216-094826-532.png status=success N=10 elapsed=337ms
+[3] case_03 10MuMu-20261216-095133-758.png status=success N=10 elapsed=194ms
+[4] case_04 10MuMu-20261217-002335-083.png status=success N=10 elapsed=196ms
+[5] case_05 MuMu-20261216-083354-224.png status=success N=15 elapsed=217ms
+[6] case_06 MuMu-20261216-095555-032.png status=success N=15 elapsed=224ms
+[7] case_07 MuMu-20261216-141952-905.png status=success N=15 elapsed=232ms
+[8] case_08 MuMu-20261216-205449-181.png status=success N=15 elapsed=195ms
+[9] case_09 MuMu-20261216-210216-372.png status=success N=15 elapsed=222ms
+[10] case_10 MuMu-20261216-212229-513.png status=success N=15 elapsed=279ms
+[11] case_11 MuMu-20261216-231028-790 - 副本.png status=success N=15 elapsed=246ms
+[12] case_12 MuMu-20261216-231028-790.png status=success N=15 elapsed=335ms
+[13] case_13 MuMu-20261217-060025-494.png status=success N=15 elapsed=251ms
+[14] case_14 MuMu-20261217-084800-271.png status=success N=15 elapsed=218ms
+[15] case_15 MuMu-20261217-090246-819.png status=success N=15 elapsed=177ms
+[16] case_16 MuMu-20261217-095107-517.png status=success N=15 elapsed=211ms
+[17] case_17 repo_level18_crop.png status=success N=15 elapsed=144ms

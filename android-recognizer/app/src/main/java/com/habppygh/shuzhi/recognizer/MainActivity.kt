@@ -1,11 +1,15 @@
 package com.habppygh.shuzhi.recognizer
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.os.SystemClock
+import android.provider.Settings
 import android.util.Log
+import android.widget.Toast
 import org.json.JSONObject
 import org.opencv.android.OpenCVLoader
 import org.opencv.core.Core
@@ -14,12 +18,16 @@ import org.opencv.imgcodecs.Imgcodecs
 import java.io.File
 import java.io.FileOutputStream
 import com.habppygh.shuzhi.recognizer.solver.SolverIntegration
+import com.habppygh.shuzhi.recognizer.coordinate.CoordinateIntegration
+import com.habppygh.shuzhi.recognizer.coordinate.CoordinateOverlayService
 
 /**
  * 阶段 3 完整识别 Activity：ACTION_RECOGNIZE 文件 IPC 入口。
  * 输入 extras：request_id / image_path / output_path / debug_mode / solve（可选）
+ * S5 可选 extras：coordinates（计算格子中心坐标）/ overlay（显示中心点与分隔线验证层）
  * 输出：原子写 JSON（status / board_size / board_bbox / row_clues / col_clues / warnings / error 等）
  * S4：仅当请求 solve=true 时，额外输出独立的 solver 字段；缺省/false 保持旧行为不变。
+ * S5：仅当 coordinates=true 时输出独立 coordinates 字段；overlay=true 仅用于可视化验证，不执行点击。
  */
 class MainActivity : Activity() {
     companion object {
@@ -71,6 +79,16 @@ class MainActivity : Activity() {
             intent.getBooleanExtra("solve", false)
         } else {
             reqJson?.optBoolean("solve", false) ?: false
+        }
+        val coordinatesRequested = if (intent?.hasExtra("coordinates") == true) {
+            intent.getBooleanExtra("coordinates", false)
+        } else {
+            reqJson?.optBoolean("coordinates", false) ?: false
+        }
+        val overlayRequested = if (intent?.hasExtra("overlay") == true) {
+            intent.getBooleanExtra("overlay", false)
+        } else {
+            reqJson?.optBoolean("overlay", false) ?: false
         }
 
         response.put("request_id", requestId)
@@ -140,6 +158,15 @@ class MainActivity : Activity() {
             Log.i(TAG, "solver requested: status=" + response.optJSONObject("solver")?.optString("status"))
         }
 
+        if (coordinatesRequested) {
+            // S5：仅在识别成功、Solver 唯一解且独立校验通过时计算坐标；不改变 solver/识别字段。
+            CoordinateIntegration.attachIfRequested(response, true)
+            val coordinatesJson = response.optJSONObject("coordinates")
+            Log.i(TAG, "coordinates requested: status=" + coordinatesJson?.optString("status") +
+                " source=" + coordinatesJson?.optString("source") +
+                " cells=" + coordinatesJson?.optJSONArray("cells")?.length())
+        }
+
         response.put("is_external_storage_manager",
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) Environment.isExternalStorageManager() else false)
         response.put("output_path", outputPath)
@@ -167,6 +194,30 @@ class MainActivity : Activity() {
                 Log.i(TAG, "fallback result written: ${fallback.absolutePath}")
             } catch (t: Throwable) {
                 Log.e(TAG, "fallback write failed", t)
+            }
+        }
+        // S5：验证用系统悬浮层（仅显示中心点和分隔线，不发送任何点击；不暂停游戏）；点击/返回键可关闭。
+        if (overlayRequested && coordinatesRequested && wrote) {
+            val coordinatesJson = response.optJSONObject("coordinates")
+            if (coordinatesJson?.optString("status") == "OK") {
+                val actualPath = response.optString("output_path", outputPath)
+                if (Settings.canDrawOverlays(this)) {
+                    val overlayIntent = Intent(this, CoordinateOverlayService::class.java)
+                    overlayIntent.putExtra(CoordinateOverlayService.EXTRA_RESPONSE_PATH, actualPath)
+                    startService(overlayIntent)
+                    Log.i(TAG, "coordinate overlay service started: $actualPath")
+                } else {
+                    Log.w(TAG, "coordinate overlay skipped: SYSTEM_ALERT_WINDOW not granted")
+                    Toast.makeText(this, "S5 悬浮层需要“显示在其他应用上层”权限", Toast.LENGTH_LONG).show()
+                    try {
+                        startActivity(Intent(
+                            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            Uri.parse("package:$packageName")
+                        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "open overlay permission settings failed", t)
+                    }
+                }
             }
         }
         finish()

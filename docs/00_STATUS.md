@@ -46,3 +46,14 @@
   - MuMu 真机：文件 IPC 与 Auto.js 6 实测 10×10、15×15 第 35 关均 `solver.status=UNIQUE` 且答案校验通过；Auto.js 实时截屏当前第 35 关正例成功（`android_results/s4/live_autojs_screen.png`，SHA256 `f235854fdb9c1b32528007cd25e411258a905077110be74dfaaf48fbaa9779ab`）；旧请求/`solve=false`/Auto.js `-NoSolve` 兼容通过；识别失败时 `solver.status=ERROR` 且不覆盖顶层 `status`。
   - 新 APK：`dist/shuzhi-recognizer-0.6.0-s4-x86_64-debug.apk`（SHA256 `9d43b023103de68b9694dd1846031626e04fca91d6bac6e8c2e8252add974ea2`）。
   - 边界：S4 不实现坐标转换或点击（S5/S6 待开始）；真机未构造多解/无解截图，相关场景由 JVM 集成单测覆盖。
+- S5 完成（2026-12-17）：坐标计算 + `coordinates` JSON + 系统悬浮验证层，报告 `docs/S5_COORDINATE_OVERLAY.md`。
+  - 请求新增可选 `coordinates`（需 `solve=true` 且求解 `UNIQUE` + validation 全部通过）和 `overlay`（调试悬浮层）；旧请求默认不输出新字段，17/17 golden 回归通过。
+  - 坐标优先使用识别 `grid.xs/ys`，缺失/非法时回退 `board_bbox` 均匀切分并带 warning；`cells` 为全部格子中心（0 基 row/col、左上原点像素坐标），`separator_lines` 为每 5 格边界及末边界。
+  - JVM 单测 **42/42 PASS**（原 30 + `CoordinateCalculatorTest` 12），日志 `reports/S5/`。
+  - MuMu 真机实测 10×10（100 格/62 填黑）与 15×15 第35关（225 格/115 填黑）均 `coordinates.status=OK, source=detected_grid`，坐标与 solution 完全一致（`reports/S5/coordinate_checks.json`）。
+  - 悬浮验证层改为 `TYPE_APPLICATION_OVERLAY` Service（不暂停游戏、不发送点击；点击/返回只关闭）；需要用户授予 `SYSTEM_ALERT_WINDOW`（MuMu 已授权）。截图证据 `android_results/s5/s5_overlay_15x15_over_game.png`、`s5_overlay_15x15_service_autojs.png`、`s5_overlay_10x10_service_autojs.png`。
+  - 新 APK：`dist/shuzhi-recognizer-0.7.0-s5-x86_64-debug.apk`；Auto.js 脚本更新 `COORDINATES_ENABLED/OVERLAY_ENABLED` 与坐标日志，已部署到设备两处路径。
+- S6 进行中（2026-12-17）：Auto.js 点击脚本配置与离线测试完成，真机点击待用户验证，报告 `docs/S6_CLICK_EXECUTION.md`。
+  - 脚本顶部配置：`CLICK_ENABLED=true`、`CLICK_JITTER_PX=3`（x/y 独立随机 ±3px）、`CLICK_INTERVAL_MS=300`、`CLICK_START_DELAY_MS=1500`、`CLICK_PRESS_MS=30`；`CLICK_ENABLED=true` 时自动不请求悬浮层。
+  - 点击前强制校验识别 success / solver UNIQUE / validation 全 true / coordinates OK / cells 与 solution+filled_cells 一致 / 屏幕内；`press` 失败或异常立即中止不重试。
+  - Node 模拟测试全部通过（15×15 115 击、10×10 62 击、20000 次偏移范围 ±3、14 种非法输入 0 点击），日志 `reports/S6/logs/s6_click_logic_node.log`；**未在游戏关卡内执行真实点击**（等待用户实测）。

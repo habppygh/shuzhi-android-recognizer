@@ -17,6 +17,10 @@ if (-not (Test-Path -LiteralPath $ImagePath)) { throw "image not found: $ImagePa
 $testScript = Join-Path $env:TEMP "shuzhi_recognize_client_test.js"
 $content = [System.IO.File]::ReadAllText($script, [System.Text.Encoding]::UTF8)
 $content = $content.Replace("let CAPTURE_FROM_SCREEN = true;", "let CAPTURE_FROM_SCREEN = false;")
+$content = $content.Replace("let COORDINATES_ENABLED = true;", "let COORDINATES_ENABLED = false;")
+$content = $content.Replace("let OVERLAY_ENABLED = true;", "let OVERLAY_ENABLED = false;")
+# S6: fixed-image regression must never click the device; force click off in the test copy.
+$content = $content.Replace("let CLICK_ENABLED = true;", "let CLICK_ENABLED = false;")
 if ($NoSolve) {
   $content = $content.Replace("let SOLVE_ENABLED = true;", "let SOLVE_ENABLED = false;")
 }

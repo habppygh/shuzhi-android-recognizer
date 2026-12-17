@@ -1,0 +1,10 @@
+PASS defaults: jitter=3px interval=300ms press=30ms startDelay=1500ms
+PASS targets: 15x15=115, 10x10=62
+PASS jitter: range dx[-3,3] dy[-3,3] over 20000 samples
+PASS jitter0 exact
+PASS clickSolution dry-run 15x15: clicked=115, sleeps=115 (start 1500 + 114*300)
+PASS clickSolution dry-run 10x10: clicked=62, sleeps=62
+PASS guards: 14 invalid inputs rejected with zero clicks
+PASS abort on press=false: clicked=1 aborted=第 1 次点击返回 false，已中止
+PASS abort on press exception: failed=1
+ALL S6 CLICK LOGIC TESTS PASSED

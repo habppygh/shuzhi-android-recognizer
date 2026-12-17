@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-12-17T19:17:44",
+  "s5_15x15": {
+    "response": "response_s5_overlay_15x15.json",
+    "recognition_status": "success",
+    "board_size": 15,
+    "solver_status": "UNIQUE",
+    "validation_checked": true,
+    "row_clues_match": true,
+    "col_clues_match": true,
+    "coordinates_status": "OK",
+    "source": "detected_grid",
+    "rows": 15,
+    "cols": 15,
+    "cells": 225,
+    "unique_row_col_pairs": 225,
+    "filled_cells": 115,
+    "expected_filled": 115,
+    "all_cells_inside_grid": true,
+    "coordinates_match_solution": true,
+    "first_cell": {
+      "row": 0,
+      "col": 0,
+      "x": 131.25,
+      "y": 522,
+      "filled": false
+    },
+    "row0_col1": {
+      "row": 0,
+      "col": 1,
+      "x": 171,
+      "y": 522,
+      "filled": true
+    },
+    "separator_lines_x": [
+      111,
+      309,
+      506,
+      703.5
+    ],
+    "separator_lines_y": [
+      502.5,
+      699,
+      896,
+      1093.5
+    ],
+    "board": {
+      "x": 111,
+      "y": 502.5,
+      "x1": 703.5,
+      "y1": 1093.5,
+      "w": 592.5,
+      "h": 591,
+      "cell_w": 39.5,
+      "cell_h": 39.4
+    },
+    "warnings": []
+  },
+  "s5_10x10": {
+    "response": "response_s5_overlay_10x10.json",
+    "recognition_status": "success",
+    "board_size": 10,
+    "solver_status": "UNIQUE",
+    "validation_checked": true,
+    "row_clues_match": true,
+    "col_clues_match": true,
+    "coordinates_status": "OK",
+    "source": "detected_grid",
+    "rows": 10,
+    "cols": 10,
+    "cells": 100,
+    "unique_row_col_pairs": 100,
+    "filled_cells": 62,
+    "expected_filled": 62,
+    "all_cells_inside_grid": true,
+    "coordinates_match_solution": true,
+    "first_cell": {
+      "row": 0,
+      "col": 0,
+      "x": 143.75,
+      "y": 562.75,
+      "filled": false
+    },
+    "row0_col1": {
+      "row": 0,
+      "col": 1,
+      "x": 202.75,
+      "y": 562.75,
+      "filled": false
+    },
+    "separator_lines_x": [
+      114,
+      407.5,
+      701.92
+    ],
+    "separator_lines_y": [
+      533,
+      826.5,
+      1120
+    ],
+    "board": {
+      "x": 114,
+      "y": 533,
+      "x1": 701.92,
+      "y1": 1120,
+      "w": 587.92,
+      "h": 587,
+      "cell_w": 58.792,
+      "cell_h": 58.7
+    },
+    "warnings": []
+  }
+}

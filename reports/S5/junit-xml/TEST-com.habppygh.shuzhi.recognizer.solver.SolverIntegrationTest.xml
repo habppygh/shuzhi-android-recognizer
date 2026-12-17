@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-17T11:13:30" hostname="PC-20250512EWYJ" time="0.099">
+  <properties/>
+  <testcase name="real 10x10 recognition json attaches unique solver with validated answer" classname="com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest" time="0.032"/>
+  <testcase name="recognition error does not call solver and preserves top status and error" classname="com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest" time="0.001"/>
+  <testcase name="multiple recognition clues serialize multiple with two sample solutions" classname="com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest" time="0.01"/>
+  <testcase name="invalid clues return structured solver error without overwriting recognition success" classname="com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest" time="0.007"/>
+  <testcase name="clue count mismatch is passed to solver validator as invalid input error" classname="com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest" time="0.0"/>
+  <testcase name="missing or malformed clues and board size return structured errors" classname="com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest" time="0.031"/>
+  <testcase name="unsolvable recognition clues serialize unsolvable not error" classname="com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest" time="0.001"/>
+  <testcase name="budget exhaustion serializes error not unique" classname="com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest" time="0.006"/>
+  <testcase name="solve false or missing solve keeps response unchanged and does not invoke solver" classname="com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest" time="0.002"/>
+  <testcase name="recognition warning is not silently treated as success" classname="com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest" time="0.001"/>
+  <testcase name="real 15x15 level35 recognition json keeps two-digit clue 10 and solves unique" classname="com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

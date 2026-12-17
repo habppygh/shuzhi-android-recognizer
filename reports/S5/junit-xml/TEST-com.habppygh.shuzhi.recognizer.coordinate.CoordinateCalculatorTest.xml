@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-17T11:13:30" hostname="PC-20250512EWYJ" time="0.133">
+  <properties/>
+  <testcase name="invalidGridFallsBackToBboxWithWarning" classname="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" time="0.044"/>
+  <testcase name="real15x15Level35GridProduces225Centers" classname="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" time="0.02"/>
+  <testcase name="integrationDoesNotTouchResponseWhenNotRequested" classname="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" time="0.004"/>
+  <testcase name="integrationRejectsFailedValidationAndFailedRecognition" classname="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" time="0.009"/>
+  <testcase name="integrationAttachesCoordinatesForValidUniqueResponse" classname="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" time="0.001"/>
+  <testcase name="invalidBoardSizeReturnsStructuredErrorCodeAndPath" classname="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" time="0.014"/>
+  <testcase name="real10x10GridProducesExpectedCentersAndSeparators" classname="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" time="0.001"/>
+  <testcase name="missingGeometryReturnsStructuredError" classname="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" time="0.0"/>
+  <testcase name="separatorLinesIncludeFinalBoundaryForNonMultipleOfFive" classname="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" time="0.014"/>
+  <testcase name="integrationReturnsErrorsForMissingOrNonUniqueSolver" classname="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" time="0.0"/>
+  <testcase name="fallbackToBoardBboxUniformlySpacesCenters" classname="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" time="0.0"/>
+  <testcase name="invalidSolutionMatrixReturnsErrorCodeAndPath" classname="com.habppygh.shuzhi.recognizer.coordinate.CoordinateCalculatorTest" time="0.019"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

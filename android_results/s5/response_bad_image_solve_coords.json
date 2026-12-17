@@ -1,0 +1,165 @@
+{
+  "request_id": "s5-bad-image-solve-coords",
+  "debug_mode": true,
+  "algorithm_version": "android-0.5.0",
+  "request_path": "\/sdcard\/Download\/shuzhi\/requests\/s5-bad-image-solve-coords.json",
+  "opencv_loaded": true,
+  "opencv_version": "5.1.0",
+  "template_version": "digits-117-f03ffb4",
+  "template_info": {
+    "expected": 117,
+    "loaded": 117,
+    "bad": 0,
+    "classes": {
+      "0": 1,
+      "1": 43,
+      "2": 16,
+      "3": 15,
+      "4": 12,
+      "5": 4,
+      "6": 7,
+      "7": 7,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 2,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "15": 1
+    }
+  },
+  "template_cache_hit": true,
+  "template_load_ms": 0,
+  "template_decode_ms": 0,
+  "template_load_count": 1,
+  "image_path": "\/sdcard\/Download\/shuzhi\/input\/s5_bad.png",
+  "image_ok": true,
+  "image_size": [
+    400,
+    400
+  ],
+  "image_channels": 3,
+  "image_mean_bgr": [
+    255,
+    255,
+    255
+  ],
+  "layout": {
+    "ok": false,
+    "error": "board-not-plausible",
+    "n": null,
+    "board": null,
+    "cell": null,
+    "col_block": null,
+    "row_block": null,
+    "checks": {},
+    "offset_ok": false,
+    "position_check_relaxed": false,
+    "capacity": {
+      "col_lines": 0,
+      "row_digits": 0
+    },
+    "rejected_count": 0,
+    "plate_bboxes": {
+      "col": [],
+      "row": []
+    },
+    "n_detection": {
+      "method": null,
+      "n": null,
+      "n_grid": null,
+      "n_plates": null,
+      "grid_lines": [
+        0,
+        0
+      ],
+      "col_plates": 0,
+      "row_plates": 0,
+      "warnings": [
+        "no-valid-board"
+      ]
+    },
+    "grid": null,
+    "trials": [],
+    "note": "棋盘太小\/不成方形\/超出画面"
+  },
+  "layout_ok": false,
+  "board_size": null,
+  "board_bbox": null,
+  "cell_size": null,
+  "n_detection": {
+    "method": null,
+    "n": null,
+    "n_grid": null,
+    "n_plates": null,
+    "grid_lines": [
+      0,
+      0
+    ],
+    "col_plates": 0,
+    "row_plates": 0,
+    "warnings": [
+      "no-valid-board"
+    ]
+  },
+  "grid": null,
+  "col_plates": [],
+  "row_plates": [],
+  "col_clues": [],
+  "row_clues": [],
+  "col_clues_text": [],
+  "row_clues_text": [],
+  "warnings": [
+    "no-valid-board"
+  ],
+  "error": "board-not-plausible",
+  "status": "error",
+  "solver": {
+    "status": "ERROR",
+    "rows": 0,
+    "cols": 0,
+    "solution": null,
+    "filled_cells": [],
+    "sample_solutions": [],
+    "validation": {
+      "checked": false,
+      "row_clues_match": null,
+      "col_clues_match": null,
+      "errors": [
+        "recognition status is 'error'; solver not invoked"
+      ]
+    },
+    "stats": {
+      "elapsed_ms": 0,
+      "nodes": 0,
+      "propagation_rounds": 0,
+      "solutions_found": 0,
+      "max_depth": 0,
+      "limit_reached": false
+    },
+    "error": {
+      "error_code": "recognition_not_success",
+      "error_message": "recognition status is 'error'; solver not invoked",
+      "error_path": "status"
+    }
+  },
+  "coordinates": {
+    "status": "ERROR",
+    "rows": 0,
+    "cols": 0,
+    "coordinate_space": "image_pixels",
+    "origin": "top_left",
+    "source": "none",
+    "cells": [],
+    "error": {
+      "error_code": "recognition_not_success",
+      "error_message": "recognition status is 'error'; coordinates not computed",
+      "error_path": "status"
+    }
+  },
+  "is_external_storage_manager": true,
+  "output_path": "\/sdcard\/Download\/shuzhi\/out\/s5-bad-image-solve-coords.json",
+  "atomic_rename_ok": true,
+  "elapsed_ms": 42
+}

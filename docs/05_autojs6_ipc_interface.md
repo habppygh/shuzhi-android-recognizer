@@ -234,3 +234,27 @@ S4 在保持旧接口完全兼容的前提下，增加可选的本地 Kotlin 求
 
 - 识别失败（`status=warning/error`）时即使 `solve=true` 也不调用 Solver：顶层识别字段保持原值，`solver.status=ERROR`，`error.error_code=recognition_not_success`，`error.error_path=status`。
 - 真机实测、完整请求/响应证据和耗时见 `docs/S4_SOLVER_INTEGRATION.md` 与 `android_results/s4/`。S4 未实现坐标转换或点击。
+## 11. S5 坐标与悬浮验证扩展（`coordinates` / `overlay`）
+
+- 请求可选 `coordinates=true`（需 `solve=true`；仅识别 `success`、`solver.status=UNIQUE` 且 validation 通过时计算）和 `overlay=true`（悬浮验证层；仅坐标 OK 时显示）。
+- 响应新增独立顶层 `coordinates`：`status/rows/cols/coordinate_space/origin/source/board/grid_lines/separator_lines/cells/warnings`；`cells` 为全部格子中心坐标（0 基行列、图像像素、左上原点）；`separator_lines` 为每 5 格边界及末边界。
+- 缺省 `coordinates=false` 时响应不包含 `coordinates`，旧请求行为不变；`coordinates` 错误只写入自身 `status=ERROR` + `error{error_code,error_message,error_path}`，不覆盖识别 `status/error` 或 `solver`。
+- 悬浮层采用 `TYPE_APPLICATION_OVERLAY` Service（`SYSTEM_ALERT_WINDOW` 权限），透明显示：青色网格线、黄色 5 格分隔线、红色填黑中心点、蓝色留空中心点；点击/返回只关闭悬浮层，不向游戏发送点击。
+- 真机实测与截图证据见 `docs/S5_COORDINATE_OVERLAY.md`、`android_results/s5/`、`reports/S5/`。
+
+## 12. S6 Auto.js 点击配置与执行（`autojs6/recognize_client.js`）
+
+脚本顶部可改配置：
+
+```javascript
+let CLICK_ENABLED = true;        // false=只识别/求解/坐标
+let CLICK_JITTER_PX = 3;         // 点击坐标随机 ±3px（x/y 独立随机）
+let CLICK_INTERVAL_MS = 300;     // 每次点击间隔（ms）
+let CLICK_START_DELAY_MS = 1500; // 点击前等待（ms）
+let CLICK_PRESS_MS = 30;         // 每次按下时长（ms）
+```
+
+- 点击坐标：`Math.round(cell.x)+dx`、`Math.round(cell.y)+dy`，`dx/dy` 各自独立取 `[-CLICK_JITTER_PX, +CLICK_JITTER_PX]` 的均匀随机整数。
+- 仅对 `filled=true` 的格子按行优先执行 `press`；点击前强制校验识别 `success`、`solver=UNIQUE`、validation 三项 true、`coordinates=OK`、`cells` 与 `solution`/`filled_cells` 完全一致及屏幕边界；失败立即中止不重试。
+- `CLICK_ENABLED=true` 时脚本不请求悬浮层，避免拦截点击；只验证坐标时临时设 `CLICK_ENABLED=false; OVERLAY_ENABLED=true;`。
+- 本地 Node 模拟测试见 `reports/S6/logs/s6_click_logic_node.log`；**未在 MuMu 游戏关卡执行真实点击**，详见 `docs/S6_CLICK_EXECUTION.md`。
