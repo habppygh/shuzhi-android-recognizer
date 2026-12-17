@@ -154,6 +154,7 @@ $adb -s emulator-5554 shell "am start -W -a com.habppygh.shuzhi.recognizer.ACTIO
   - `options.debugMode`：默认 `true`。
 - `extractClues(result)`：返回 `{rows, cols}`；优先使用结构化 `row_clues` / `col_clues`，缺失时从 `*_clues_text` 解析。
 - `captureScreenTo(path)`：`requestScreenCapture(false)` + `captureScreen()` + `images.save(...)` 保存 PNG；首次调用可能要求系统录屏授权。当前部署版本已设 `CAPTURE_FROM_SCREEN = true`，自测入口会先截屏覆盖 `TEST_IMAGE` 再调用 APK；需要固定图片测试时可改回 `false`（`scripts/run_autojs6_ipc.ps1` 会自动生成开关为 `false` 的测试副本）。
+- 自测入口开头有 `START_DELAY_MS = 3000` 延迟：在 Auto.js 6 点“运行”后有 3 秒切换到游戏画面，再开始截屏；设为 `0` 可关闭延迟。
 
 在游戏脚本中的推荐用法：
 

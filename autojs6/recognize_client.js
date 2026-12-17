@@ -19,6 +19,8 @@ let TEST_IMAGE = BASE + "/input/auto_test.png";
 let TEST_OUTPUT = OUT_DIR + "/autojs_test_result.json";
 // 设为 true 时，自测入口先用 Auto.js 截屏覆盖 TEST_IMAGE 再识别（游戏内一键识别可开启）。
 let CAPTURE_FROM_SCREEN = true;
+// 在 Auto.js 6 点击“运行”后留出切换到游戏画面的时间；设为 0 可关闭。
+let START_DELAY_MS = 3000;
 let screenCaptureReady = false;
 
 function ensureDir(path) {
@@ -187,6 +189,10 @@ function extractClues(result) {
 // ---------- 直接运行时的自测入口 ----------
 try {
   ensureDir(OUT_DIR);
+  toast("请切换到游戏，" + Math.round(START_DELAY_MS / 1000) + "秒后截屏");
+  if (START_DELAY_MS > 0) {
+    sleep(START_DELAY_MS);
+  }
   toast("AutoJs6 识别调用开始");
   let clientStart = new Date().getTime();
   if (CAPTURE_FROM_SCREEN) {
