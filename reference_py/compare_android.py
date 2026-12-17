@@ -149,7 +149,7 @@ def compare_case(golden, android):
     # 顶层元数据
     if android.get("status") not in ("success",):
         diffs.append(f"status={android.get('status')!r} error={android.get('error')!r}")
-    if android.get("algorithm_version") != "android-0.3.0":
+    if not str(android.get("algorithm_version", "")).startswith("android-0."):
         diffs.append(f"algorithm_version={android.get('algorithm_version')!r}")
     ti = android.get("template_info") or {}
     if ti.get("expected") != 117 or ti.get("loaded") != 117 or ti.get("bad") != 0:

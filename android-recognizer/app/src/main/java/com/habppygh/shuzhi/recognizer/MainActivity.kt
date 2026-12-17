@@ -22,7 +22,7 @@ import java.io.FileOutputStream
 class MainActivity : Activity() {
     companion object {
         private const val TAG = "ShuzhiRecognizer"
-        private const val ALGORITHM_VERSION = "android-0.3.0"
+        private const val ALGORITHM_VERSION = "android-0.4.0"
         private const val ACTION_RECOGNIZE = "com.habppygh.shuzhi.recognizer.ACTION_RECOGNIZE"
     }
 
@@ -30,18 +30,49 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         val started = SystemClock.elapsedRealtime()
         val response = JSONObject()
-        val requestId = intent?.getStringExtra("request_id") ?: ("rec-" + System.currentTimeMillis())
-        val imagePath = intent?.getStringExtra("image_path")
-            ?: "/sdcard/Download/shuzhi/input/smoke.png"
-        val outputPath = intent?.getStringExtra("output_path")
-            ?: "/sdcard/Download/shuzhi/results/smoke.json"
-        val debugMode = intent?.getBooleanExtra("debug_mode", false) ?: false
+
+        // 两种请求方式：1) request_path 指向 JSON 请求文件（Auto.js 6 第一版文件 IPC）；
+        // 2) 兼容直接 Intent extras。显式 extras 优先于请求文件字段。
+        val requestPath = intent?.getStringExtra("request_path")
+        var reqJson: JSONObject? = null
+        var requestError: String? = null
+        if (!requestPath.isNullOrEmpty()) {
+            val rf = File(requestPath)
+            if (!rf.isFile) {
+                requestError = "request file not found: $requestPath"
+            } else {
+                try {
+                    reqJson = JSONObject(rf.readText(Charsets.UTF_8))
+                } catch (t: Throwable) {
+                    requestError = "invalid request json: " + (t.message ?: t.javaClass.simpleName)
+                }
+            }
+        }
+        fun pickStr(extraKey: String, jsonKey: String, def: String): String {
+            val ev = intent?.getStringExtra(extraKey)
+            if (!ev.isNullOrEmpty()) return ev
+            if (reqJson != null && reqJson!!.has(jsonKey) && !reqJson!!.isNull(jsonKey)) {
+                val sv = reqJson!!.optString(jsonKey, "")
+                if (sv.isNotEmpty()) return sv
+            }
+            return def
+        }
+        val requestId = pickStr("request_id", "request_id", "rec-" + System.currentTimeMillis())
+        val imagePath = pickStr("image_path", "image_path", "/sdcard/Download/shuzhi/input/smoke.png")
+        val outputPath = pickStr("output_path", "output_path", "/sdcard/Download/shuzhi/results/smoke.json")
+        val debugMode = if (intent?.hasExtra("debug_mode") == true) {
+            intent.getBooleanExtra("debug_mode", false)
+        } else {
+            reqJson?.optBoolean("debug_mode", false) ?: false
+        }
 
         response.put("request_id", requestId)
         response.put("debug_mode", debugMode)
         response.put("algorithm_version", ALGORITHM_VERSION)
+        if (!requestPath.isNullOrEmpty()) response.put("request_path", requestPath)
 
         try {
+            if (requestError != null) throw IllegalStateException(requestError)
             val loaded = OpenCVLoader.initLocal()
             if (!loaded) throw IllegalStateException("OpenCVLoader.initLocal() returned false")
             response.put("opencv_loaded", true)

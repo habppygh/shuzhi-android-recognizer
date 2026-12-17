@@ -1,7 +1,7 @@
 {
   "request_id": "case_17",
   "debug_mode": true,
-  "algorithm_version": "android-0.3.0",
+  "algorithm_version": "android-0.4.0",
   "opencv_loaded": true,
   "opencv_version": "5.1.0",
   "template_version": "digits-117-f03ffb4",
@@ -5502,5 +5502,5 @@
   "is_external_storage_manager": true,
   "output_path": "\/sdcard\/Download\/shuzhi\/out\/case_17.json",
   "atomic_rename_ok": true,
-  "elapsed_ms": 674
+  "elapsed_ms": 198
 }

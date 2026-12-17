@@ -1,0 +1,39 @@
+param(
+  [string]$Device = "emulator-5554",
+  [string]$ImagePath = "",
+  [string]$OutputJson = ""
+)
+$ErrorActionPreference = "Continue"
+$repoRoot = Split-Path -Parent $PSScriptRoot
+if (-not $ImagePath) { $ImagePath = Join-Path $repoRoot "testdata\screenshots\MuMu-20261216-083354-224.png" }
+if (-not $OutputJson) { $OutputJson = Join-Path $repoRoot "android_results\autojs6_ipc_latest.json" }
+$adb = "C:\Program Files\Netease\MuMu\nx_main\adb.exe"
+$script = Join-Path $repoRoot "autojs6\recognize_client.js"
+if (-not (Test-Path -LiteralPath $ImagePath)) { throw "image not found: $ImagePath" }
+
+Write-Output "1) push Auto.js client and test image"
+& $adb -s $Device push $script /sdcard/autojs6/recognize_client.js 2>&1 | Out-Null
+& $adb -s $Device push $ImagePath /sdcard/Download/shuzhi/input/auto_test.png 2>&1 | Out-Null
+& $adb -s $Device shell "rm -f /sdcard/Download/shuzhi/out/autojs_test_result.json" 2>&1 | Out-Null
+
+Write-Output "2) run Auto.js 6 script via RunIntentActivity"
+& $adb -s $Device shell "am start -W -a android.intent.action.VIEW -d file:///sdcard/autojs6/recognize_client.js -t application/x-javascript -n org.autojs.autojs6/org.autojs.autojs.external.open.RunIntentActivity" 2>&1 | Out-Null
+
+$deadline = (Get-Date).AddSeconds(15)
+$text = ""
+while ((Get-Date) -lt $deadline) {
+  Start-Sleep -Milliseconds 300
+  $text = ((& $adb -s $Device shell "cat /sdcard/Download/shuzhi/out/autojs_test_result.json 2>/dev/null") -join "`n").Trim()
+  if ($text -and $text.StartsWith("{")) { break }
+}
+if (-not $text -or -not $text.StartsWith("{")) {
+  throw "Auto.js client result not found: /sdcard/Download/shuzhi/out/autojs_test_result.json"
+}
+
+$outDir = Split-Path -Parent $OutputJson
+if ($outDir -and -not (Test-Path -LiteralPath $outDir)) { New-Item -ItemType Directory -Force -Path $outDir | Out-Null }
+[System.IO.File]::WriteAllText($OutputJson, $text, (New-Object System.Text.UTF8Encoding($false)))
+$j = $text | ConvertFrom-Json
+Write-Output ("result: status={0} N={1} client_ms={2} apk_ms={3} row0={4} col0={5} -> {6}" -f $j.status, $j.board_size, $j.client_elapsed_ms, $j.apk_elapsed_ms, $j.row_clues_text[0], $j.col_clues_text[0], $OutputJson)
+if ($j.status -ne "success") { exit 1 }
+exit 0
