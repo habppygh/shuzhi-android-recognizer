@@ -418,11 +418,12 @@ function extractClues(result) {
 // ---------- 直接运行时的自测入口 ----------
 try {
   ensureDir(OUT_DIR);
-  toast("请切换到游戏，" + Math.round(START_DELAY_MS / 1000) + "秒后截屏");
+  // 截屏前只写日志，不弹 toast：toast 会盖住棋盘底部一行，导致 grid 检测少一条横线（10×10 第37关实测 grid-unconfirmed）。
+  log("请切换到游戏，" + Math.round(START_DELAY_MS / 1000) + "秒后截屏");
   if (START_DELAY_MS > 0) {
     sleep(START_DELAY_MS);
   }
-  toast("AutoJs6 识别调用开始");
+  log("AutoJs6 识别调用开始");
   let clientStart = new Date().getTime();
   if (CAPTURE_FROM_SCREEN) {
     captureScreenTo(TEST_IMAGE);

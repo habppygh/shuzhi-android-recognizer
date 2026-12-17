@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-17T19:30:43",
+  "issue": "10x10 level37 recognition warning grid-unconfirmed due to pre-capture toast covering bottom board line",
+  "original_response": "android_results/s5_10x10_issue/latest_ajs_response.json",
+  "original": {
+    "warning": "grid-unconfirmed: fall back to plate-consensus",
+    "grid_error": "line-count-inconsistent",
+    "grid_ny": 10,
+    "board_size": 10,
+    "grid_nx": 11,
+    "status": "warning"
+  },
+  "clean_simulation": {
+    "image": "android_results/s5_10x10_issue/10x10_level37_toast_removed_sim.png",
+    "coordinates_status": "OK",
+    "response": "android_results/s5_10x10_issue/response_clean_sim.json",
+    "board_size": 10,
+    "solver_status": "UNIQUE",
+    "grid_ny": 11,
+    "status": "success",
+    "grid_ok": true,
+    "grid_nx": 11,
+    "cells": 100
+  },
+  "fix": {
+    "device_paths": [
+      "/sdcard/autojs6/recognize_client.js",
+      "/sdcard/脚本/recognize_client.js"
+    ],
+    "change": "replace pre-capture toast with log",
+    "apk_changed": false,
+    "file": "autojs6/recognize_client.js",
+    "script_sha256": "598d537c2eac767a9a55993e90d99bc3b704db727979aa956c3398d4d26b646f"
+  },
+  "fixed_autojs_regression": {
+    "status": "success",
+    "response": "android_results/s5_10x10_issue/autojs_fixed_10x10_after_fix.json",
+    "solver_status": "UNIQUE",
+    "board_size": 10
+  }
+}

@@ -57,3 +57,4 @@
   - 脚本顶部配置：`CLICK_ENABLED=true`、`CLICK_JITTER_PX=3`（x/y 独立随机 ±3px）、`CLICK_INTERVAL_MS=300`、`CLICK_START_DELAY_MS=1500`、`CLICK_PRESS_MS=30`；`CLICK_ENABLED=true` 时自动不请求悬浮层。
   - 点击前强制校验识别 success / solver UNIQUE / validation 全 true / coordinates OK / cells 与 solution+filled_cells 一致 / 屏幕内；`press` 失败或异常立即中止不重试。
   - Node 模拟测试全部通过（15×15 115 击、10×10 62 击、20000 次偏移范围 ±3、14 种非法输入 0 点击），日志 `reports/S6/logs/s6_click_logic_node.log`；**未在游戏关卡内执行真实点击**（等待用户实测）。
+- 修复（2026-12-17）：10×10 第37关识别 warning `grid-unconfirmed`。根因是 Auto.js 在截屏前弹 `toast("AutoJs6 识别调用开始")`，气泡盖住棋盘底部横线，导致 grid 检测 `nx=11, ny=10`；已在 `autojs6/recognize_client.js` 中把截屏前 toast 改为 `log`（不改识别算法/APK），重新部署两处设备脚本，SHA256 `598d537c2eac767a9a55993e90d99bc3b704db727979aa956c3398d4d26b646f`。无遮挡合成图复测：`status=success, grid.ok=true n=10, solver=UNIQUE, coordinates=OK cells=100`；详见 `docs/S6_10X10_TOAST_FIX.md`。
