@@ -17,6 +17,9 @@ let REQ_DIR = BASE + "/requests";
 let OUT_DIR = BASE + "/out";
 let TEST_IMAGE = BASE + "/input/auto_test.png";
 let TEST_OUTPUT = OUT_DIR + "/autojs_test_result.json";
+// 设为 true 时，自测入口先用 Auto.js 截屏覆盖 TEST_IMAGE 再识别（游戏内一键识别可开启）。
+let CAPTURE_FROM_SCREEN = false;
+let screenCaptureReady = false;
 
 function ensureDir(path) {
   let dir = new java.io.File(path);
@@ -60,10 +63,13 @@ function writeText(path, text) {
  * 首次调用可能弹出系统录屏授权框；游戏脚本中可复用已授权的 MediaProjection。
  */
 function captureScreenTo(path) {
-  if (!requestScreenCapture(false)) {
-    throw new Error("requestScreenCapture failed");
+  if (!screenCaptureReady) {
+    if (!requestScreenCapture(false)) {
+      throw new Error("requestScreenCapture failed");
+    }
+    screenCaptureReady = true;
   }
-  sleep(500);
+  sleep(300);
   let img = captureScreen();
   if (!img) {
     throw new Error("captureScreen returned null");
@@ -149,6 +155,18 @@ function recognizeImage(imagePath, options) {
     ", output=" + outputPath + (lastReadError ? ", lastReadError=" + lastReadError : ""));
 }
 
+/**
+ * 一键截屏并识别：Auto.js 6 截屏保存 → 文件 IPC 调用识别 APK → 返回结果对象。
+ * 游戏界面在前台时可直接使用；首次调用 requestScreenCapture 可能要求录屏授权。
+ */
+function recognizeScreen(options) {
+  let opts = options || {};
+  ensureDir(OUT_DIR);
+  let shotPath = opts.screenPath || (BASE + "/input/auto_screen.png");
+  captureScreenTo(shotPath);
+  return recognizeImage(shotPath, opts);
+}
+
 /** 从识别结果中提取行列线索（优先结构化数组，兼容文本字段）。 */
 function extractClues(result) {
   let rows = result.row_clues;
@@ -171,6 +189,9 @@ try {
   ensureDir(OUT_DIR);
   toast("AutoJs6 识别调用开始");
   let clientStart = new Date().getTime();
+  if (CAPTURE_FROM_SCREEN) {
+    captureScreenTo(TEST_IMAGE);
+  }
   let result = recognizeImage(TEST_IMAGE, {
     requestId: "ajs-" + new Date().getTime(),
     timeoutMs: 15000,

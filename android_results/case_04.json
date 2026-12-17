@@ -1,7 +1,7 @@
 {
   "request_id": "case_04",
   "debug_mode": true,
-  "algorithm_version": "android-0.4.0",
+  "algorithm_version": "android-0.5.0",
   "opencv_loaded": true,
   "opencv_version": "5.1.0",
   "template_version": "digits-117-f03ffb4",
@@ -28,6 +28,10 @@
       "15": 1
     }
   },
+  "template_cache_hit": true,
+  "template_load_ms": 0,
+  "template_decode_ms": 0,
+  "template_load_count": 1,
   "image_path": "\/sdcard\/Download\/shuzhi\/input\/case_04.png",
   "image_ok": true,
   "image_size": [
@@ -3244,5 +3248,5 @@
   "is_external_storage_manager": true,
   "output_path": "\/sdcard\/Download\/shuzhi\/out\/case_04.json",
   "atomic_rename_ok": true,
-  "elapsed_ms": 280
+  "elapsed_ms": 260
 }

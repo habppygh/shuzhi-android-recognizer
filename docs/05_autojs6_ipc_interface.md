@@ -5,7 +5,7 @@
 - 采用第一版最简单可靠的文件 IPC：
   **Auto.js 6 写请求 JSON → 启动识别 APK → APK 读取截图并识别 → 原子写结果 JSON → Auto.js 6 轮询读取并校验 `request_id`**。
 - Android 识别 Activity 保持独立：`com.habppygh.shuzhi.recognizer/.MainActivity`，不耦合任何游戏点击或流程逻辑。
-- 新增 `request_path` 请求文件入口（同时保留原 Intent extras 兼容入口）；APK 算法版本更新为 `android-0.4.0`。
+- 新增 `request_path` 请求文件入口（同时保留原 Intent extras 兼容入口）；阶段 4 算法版本为 `android-0.4.0`，阶段 5 加入模板缓存与计时字段后当前版本为 `android-0.5.0`（算法阈值不变）。
 - 已在 MuMu（Android 12 / x86_64）Auto.js 6.8.1 中完成真机端到端验证：
   - 10×10 截图：`status=success`，`N=10`，行列线索与阶段 1 golden 动态参考逐条一致；
   - 15×15 截图：`status=success`，`N=15`，行列线索与阶段 1 golden 动态参考逐条一致；
@@ -26,7 +26,7 @@
 | 请求文件目录 | `/sdcard/Download/shuzhi/requests/` |
 | 结果文件目录 | `/sdcard/Download/shuzhi/out/`（旧批量脚本使用 `/sdcard/Download/shuzhi/results/` 也兼容） |
 | Windows 镜像目录 | `D:\我的文档\MuMu共享文件夹\Download\shuzhi\` |
-| 算法版本 | `android-0.4.0` |
+| 算法版本 | `android-0.5.0`（阶段 4 为 `android-0.4.0`） |
 | 模板版本 | `digits-117-f03ffb4`（117 份 32×32 模板） |
 
 ## 3. 通信时序
@@ -93,8 +93,12 @@ $adb -s emulator-5554 shell "am start -W -a com.habppygh.shuzhi.recognizer.ACTIO
 |---|---|---|
 | `request_id` | string | 与请求一致 |
 | `debug_mode` | bool | 请求中的调试开关 |
-| `algorithm_version` | string | `android-0.4.0` |
+| `algorithm_version` | string | `android-0.5.0` |
 | `template_version` | string | `digits-117-f03ffb4` |
+| `template_cache_hit` | bool | 是否命中进程内模板缓存（阶段 5 新增） |
+| `template_load_ms` | int | 本次获取模板耗时；命中缓存约 0ms（阶段 5 新增） |
+| `template_decode_ms` | int | 实际解码模板耗时；命中缓存为 0（阶段 5 新增） |
+| `template_load_count` | int | 本进程模板加载次数，命中缓存时保持 1（阶段 5 新增） |
 | `request_path` | string | 仅文件请求模式出现，回显请求文件路径 |
 | `opencv_loaded` / `opencv_version` | bool / string | OpenCV 加载状态与版本（实测 `5.1.0`） |
 | `template_info` | object | `expected/loaded/bad/classes`，`loaded=117`、`bad=0` 表示模板完整 |
@@ -186,16 +190,16 @@ adb -s emulator-5554 shell "am start -W -a android.intent.action.VIEW -d file://
 
 ## 8. 真机实测记录（2026-12-17）
 
-测试环境：MuMu `emulator-5554`，Android 12 / API 32，x86_64，720×1280；Auto.js 6.8.1；APK `android-0.4.0`。
+测试环境：MuMu `emulator-5554`，Android 12 / API 32，x86_64，720×1280；Auto.js 6.8.1；阶段 4 首次实测用 APK `android-0.4.0`，阶段 5 加入模板缓存后用 `android-0.5.0` 复跑验证、线索仍与 golden 完全一致。
 
-| 用例 | 结果 | board_size | 线索与 golden | APK elapsed_ms | Auto.js 客户端总耗时 |
+| 用例 | 结果 | board_size | 线索与 golden | APK elapsed_ms（0.5.0 复跑） | Auto.js 客户端总耗时（0.5.0 复跑） |
 |---|---|---|---|---|---|
-| 10×10：`10MuMu-20261216-094514-750.png` | `status=success`，warnings=[] | 10 | 完全一致 | 505 | 757 |
-| 15×15：`MuMu-20261216-083354-224.png` | `status=success`，warnings=[] | 15 | 完全一致 | 529 | 657 |
+| 10×10：`10MuMu-20261216-094514-750.png` | `status=success`，warnings=[] | 10 | 完全一致 | 443 | 767 |
+| 15×15：`MuMu-20261216-083354-224.png` | `status=success`，warnings=[] | 15 | 完全一致 | 590 | 759 |
 
 说明：
 - Auto.js 端到端证据只保留客户端汇总 JSON（`autojs6_ipc_*.json`）；APK 完整响应仍在设备 `/sdcard/Download/shuzhi/out/ajs-*.json`，请求样例已存 `android_results/autojs6_request_sample.json`；
-- 回归：用 `android-0.4.0` 重新执行 `scripts\run_android_batch.ps1 -Compare`，4 张 10×10 + 13 张 15×15 共 **17/17 PASS, fail=0**，完整结果已更新到 `android_results/compare_report.json`；
+- 回归：用 `android-0.5.0` 重新执行 `scripts\run_android_batch.ps1 -Compare`，4 张 10×10 + 13 张 15×15 共 **17/17 PASS, fail=0**，完整结果已更新到 `android_results/compare_report.json`；阶段 5 性能数据见 `docs/06_performance_robustness.md`。
 - 上述耗时为单次观测，含 Activity 冷/热差异，不作为性能基准；阶段 5 再做模板缓存、冷/热启动和内存测量。
 
 ## 9. 已知限制与下一步

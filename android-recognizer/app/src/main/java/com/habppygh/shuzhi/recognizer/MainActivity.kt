@@ -22,7 +22,7 @@ import java.io.FileOutputStream
 class MainActivity : Activity() {
     companion object {
         private const val TAG = "ShuzhiRecognizer"
-        private const val ALGORITHM_VERSION = "android-0.4.0"
+        private const val ALGORITHM_VERSION = "android-0.5.0"
         private const val ACTION_RECOGNIZE = "com.habppygh.shuzhi.recognizer.ACTION_RECOGNIZE"
     }
 
@@ -79,9 +79,17 @@ class MainActivity : Activity() {
             response.put("opencv_version", Core.getVersionString())
             Log.i(TAG, "OpenCV loaded: " + Core.getVersionString())
 
-            val model = TemplateLoader.load(assets)
+            val tplStart = SystemClock.elapsedRealtime()
+            val tpl = TemplateLoader.getOrLoad(assets)
+            val tplElapsed = SystemClock.elapsedRealtime() - tplStart
+            val model = tpl.model
             response.put("template_version", model.templateVersion)
             response.put("template_info", model.info)
+            response.put("template_cache_hit", tpl.cacheHit)
+            response.put("template_load_ms", tplElapsed)
+            response.put("template_decode_ms", if (tpl.cacheHit) 0L else tpl.loadMs)
+            response.put("template_load_count", tpl.loadCount)
+            Log.i(TAG, "template: cacheHit=${tpl.cacheHit} load=${tplElapsed}ms decode=${if (tpl.cacheHit) 0L else tpl.loadMs}ms count=${tpl.loadCount}")
             if (!model.ok) {
                 throw IllegalStateException(
                     "template-load-incomplete: expected=${model.info.optInt("expected")} " +

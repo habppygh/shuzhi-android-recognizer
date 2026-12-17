@@ -159,6 +159,33 @@ class TemplateModel(
 }
 
 object TemplateLoader {
+    private var cache: TemplateModel? = null
+    private var cacheLoadMs: Long = 0
+    private var cacheLoads: Int = 0
+
+    data class LoadResult(
+        val model: TemplateModel,
+        val cacheHit: Boolean,
+        val loadMs: Long,
+        val loadCount: Int
+    )
+
+    /** 进程内缓存：首次调用解码 117 份模板，后续识别直接复用，避免重复解码。 */
+    @Synchronized
+    fun getOrLoad(assets: AssetManager): LoadResult {
+        val cached = cache
+        if (cached != null) {
+            return LoadResult(cached, true, cacheLoadMs, cacheLoads)
+        }
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        val model = load(assets)
+        val dt = android.os.SystemClock.elapsedRealtime() - t0
+        cache = model
+        cacheLoadMs = dt
+        cacheLoads += 1
+        return LoadResult(model, false, dt, cacheLoads)
+    }
+
     fun load(assets: AssetManager): TemplateModel {
         val manifestText = assets.open("templates/digits/manifest.json")
             .bufferedReader(Charsets.UTF_8).use { it.readText() }
