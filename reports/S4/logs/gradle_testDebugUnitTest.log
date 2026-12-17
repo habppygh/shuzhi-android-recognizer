@@ -1,0 +1,118 @@
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest > real 10x10 recognition json attaches unique solver with validated answer PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest > recognition error does not call solver and preserves top status and error PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest > multiple recognition clues serialize multiple with two sample solutions PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest > invalid clues return structured solver error without overwriting recognition success PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest > clue count mismatch is passed to solver validator as invalid input error PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest > missing or malformed clues and board size return structured errors PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest > unsolvable recognition clues serialize unsolvable not error PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest > budget exhaustion serializes error not unique PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest > solve false or missing solve keeps response unchanged and does not invoke solver PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest > recognition warning is not silently treated as success PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverIntegrationTest > real 15x15 level35 recognition json keeps two-digit clue 10 and solves unique PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest > T12 line solver handles high candidate count hint pattern PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest > T12 depth limit exhaustion never returns unique STANDARD_OUT
+    PERF T12 depthLimit status=ERROR errorCode=solver_limit_reached nodes=2 depth=1
+
+com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest > T12 depth limit exhaustion never returns unique PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest > T12 candidate heavy 20x20 all ones finds two solutions within budget STANDARD_OUT
+    PERF T12 20x20 candidates status=MULTIPLE measuredMs=25 elapsedMs=22 nodes=21 rounds=41 solutionsFound=2
+
+com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest > T12 candidate heavy 20x20 all ones finds two solutions within budget PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest > T09 4x4 backtracking unique puzzle handles branch contradiction STANDARD_OUT
+    PERF T09a 4x4 backtracking status=UNIQUE elapsedMs=0 nodes=3 depth=1
+    PERF T09b 5x5 deeper status=UNIQUE elapsedMs=0 nodes=3 depth=1
+
+com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest > T09 4x4 backtracking unique puzzle handles branch contradiction PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest > T11 fake clock timeout after first solution returns error not unique STANDARD_OUT
+    PERF T11 timeout status=ERROR errorCode=solver_limit_reached solutionsFound=1 limitReached=true
+
+com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest > T11 fake clock timeout after first solution returns error not unique PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest > T04 unsolvable 2x2 returns unsolvable not error PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest > T11 node budget exhaustion never returns unique PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverStatusAndBacktrackingTest > T05 multiple 2x2 returns both distinct solutions with validation PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest > T06 all empty 2x2 returns unique empty board PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest > T02 real 10x10 golden clues return unique expected solution STANDARD_OUT
+    PERF T02 10x10 status=UNIQUE elapsedMs=0 nodes=1 rounds=3
+
+com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest > T02 real 10x10 golden clues return unique expected solution PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest > T08 non square 3x5 unique and extreme 1x20 unique PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest > T01 3x4 example returns unique and validates clues STANDARD_OUT
+    PERF T01 status=UNIQUE elapsedMs=0 nodes=1
+
+com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest > T01 3x4 example returns unique and validates clues PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest > T07 all filled 2x2 returns unique full board PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest > T13 repeated solving of real 15x15 is stable STANDARD_OUT
+    PERF T13 repeat=20 minMs=0 maxMs=3 avgMs=0.75 allMs=[1, 1, 2, 1, 0, 3, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0]
+
+com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest > T13 repeated solving of real 15x15 is stable PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest > T03 real 15x15 level 35 clues return unique expected solution STANDARD_OUT
+    PERF T03 15x15 status=UNIQUE elapsedMs=0 nodes=1 rounds=4
+
+com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest > T03 real 15x15 level 35 clues return unique expected solution PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverValidationTest > T10 invalid inputs return error with locatable path PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverValidationTest > T10 invalid budget returns error PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverValidationTest > T10 clue length formula uses clueCount not board dimension PASSED
+
+com.habppygh.shuzhi.recognizer.solver.SolverValidationTest > T10 independent validator detects corrupted answer matrix PASSED
+
+BUILD SUCCESSFUL in 7s
+25 actionable tasks: 5 executed, 20 up-to-date

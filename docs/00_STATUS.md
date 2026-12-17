@@ -37,3 +37,12 @@
   - 最终 APK 已复制到交付 zip 的 `dist/shuzhi-recognizer-0.5.0-x86_64-debug.apk`；
   - 证据：`android_results/compare_report.json`、`case_01..17.json`、`perf_benchmark.json`、`autojs6_ipc_10x10.json`、`autojs6_ipc_15x15.json`、`autojs6_request_sample.json`、`autojs6_capture_screen_launcher_error.json`、`neg_*.json`。
 - 已知边界：同源测试集（非独立盲测）；未在实际游戏关卡画面做 Auto.js 实时截屏正例；仅 x86_64 debug APK；未做 release 压缩/多 ABI/长时间泄漏测试；未测并发请求。
+- S1 完成：开源算法选型与源码审计报告 `docs/S1_SOLVER_ALGORITHM_AUDIT.md`（提交 `24e0c1e`）。
+- S2/S3 完成：纯 Kotlin Solver 与 19/19 JVM 测试，报告 `docs/S2_S3_IMPLEMENTATION_TEST_REPORT.md`（提交 `27aa835`）。
+- S4 完成（2026-12-17）：识别与求解集成，报告 `docs/S4_SOLVER_INTEGRATION.md`。
+  - 请求新增可选 `solve`（默认 `false`）；仅 `solve=true` 且识别 `status=success` 时调用 `NonogramSolveFacade.solve`，响应新增独立 `solver` 字段；旧请求/`solve=false` 无 `solver` 字段，兼容旧行为。
+  - JVM 单元测试 **30/30 PASS**（原 19 + 新增 `SolverIntegrationTest` 11），日志 `reports/S4/`。
+  - 17 张 golden 识别回归 **17/17 PASS, fail=0**，原识别字段不变。
+  - MuMu 真机：文件 IPC 与 Auto.js 6 实测 10×10、15×15 第 35 关均 `solver.status=UNIQUE` 且答案校验通过；Auto.js 实时截屏当前第 35 关正例成功（`android_results/s4/live_autojs_screen.png`，SHA256 `f235854fdb9c1b32528007cd25e411258a905077110be74dfaaf48fbaa9779ab`）；旧请求/`solve=false`/Auto.js `-NoSolve` 兼容通过；识别失败时 `solver.status=ERROR` 且不覆盖顶层 `status`。
+  - 新 APK：`dist/shuzhi-recognizer-0.6.0-s4-x86_64-debug.apk`（SHA256 `9d43b023103de68b9694dd1846031626e04fca91d6bac6e8c2e8252add974ea2`）。
+  - 边界：S4 不实现坐标转换或点击（S5/S6 待开始）；真机未构造多解/无解截图，相关场景由 JVM 集成单测覆盖。

@@ -144,7 +144,7 @@ internal class SearchSolver(
                 errorCode = SolverErrorCodes.SOLVER_LIMIT_REACHED,
                 errorMessage = "search budget reached before uniqueness could be proven " +
                     "(nodes=$nodes, elapsedMs=$finalElapsedMs, solutionsFound=${solutions.size})",
-                errorPath = null,
+                errorPath = "budget",
             )
         }
 

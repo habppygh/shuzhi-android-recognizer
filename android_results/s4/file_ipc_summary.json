@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-12-17T16:34:17+08:00",
+  "device": "emulator-5554",
+  "tests": [
+    {
+      "name": "old_request_missing_solve",
+      "request": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\request_old_missing_solve_s4-163413-missing.json",
+      "response": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\response_old_missing_solve_s4-163413-missing.json",
+      "top_status": "success",
+      "board_size": 10,
+      "has_solver_field": false,
+      "elapsed_ms": 138
+    },
+    {
+      "name": "solve_false",
+      "request": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\request_solve_false_s4-163413-false.json",
+      "response": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\response_solve_false_s4-163413-false.json",
+      "top_status": "success",
+      "board_size": 10,
+      "has_solver_field": false,
+      "elapsed_ms": 195
+    },
+    {
+      "name": "solve_true_10x10",
+      "request": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\request_solve_true_10x10_s4-163413-10x10.json",
+      "response": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\response_solve_true_10x10_s4-163413-10x10.json",
+      "top_status": "success",
+      "board_size": 10,
+      "solver_status": "UNIQUE",
+      "validation": {
+        "checked": true,
+        "row_clues_match": true,
+        "col_clues_match": true,
+        "errors": []
+      },
+      "solution_matches_expected": true,
+      "solver_elapsed_ms": 8,
+      "apk_elapsed_ms": 193,
+      "filled_cells_count": 62
+    },
+    {
+      "name": "solve_true_15x15_level35",
+      "request": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\request_solve_true_15x15_level35_s4-163413-15x15.json",
+      "response": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\response_solve_true_15x15_level35_s4-163413-15x15.json",
+      "top_status": "success",
+      "board_size": 15,
+      "solver_status": "UNIQUE",
+      "validation": {
+        "checked": true,
+        "row_clues_match": true,
+        "col_clues_match": true,
+        "errors": []
+      },
+      "solution_matches_expected": true,
+      "solver_elapsed_ms": 4,
+      "apk_elapsed_ms": 256,
+      "filled_cells_count": 115
+    },
+    {
+      "name": "recognition_error_solve_true",
+      "request": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\request_recognition_error_solve_true_s4-163413-missingimg.json",
+      "response": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\response_recognition_error_solve_true_s4-163413-missingimg.json",
+      "top_status": "error",
+      "top_error": "IllegalStateException: input image not found: /sdcard/Download/shuzhi/input/does_not_exist_s4.png",
+      "solver_status": "ERROR",
+      "solver_error_code": "recognition_not_success",
+      "solver_error_path": "status",
+      "solution_is_null": true
+    }
+  ]
+}

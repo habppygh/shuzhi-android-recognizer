@@ -19,6 +19,8 @@ let TEST_IMAGE = BASE + "/input/auto_test.png";
 let TEST_OUTPUT = OUT_DIR + "/autojs_test_result.json";
 // 设为 true 时，自测入口先用 Auto.js 截屏覆盖 TEST_IMAGE 再识别（游戏内一键识别可开启）。
 let CAPTURE_FROM_SCREEN = true;
+// S4：自测入口请求识别 APK 同时调用本地 Kotlin Solver；设为 false 时仅识别（旧行为）。
+let SOLVE_ENABLED = true;
 // 在 Auto.js 6 点击“运行”后留出切换到游戏画面的时间；设为 0 可关闭。
 let START_DELAY_MS = 3000;
 let screenCaptureReady = false;
@@ -97,6 +99,7 @@ function captureScreenTo(path) {
  *   - outputPath {string} 结果 JSON 路径，默认 /sdcard/Download/shuzhi/out/<requestId>.json
  *   - timeoutMs  {number} 超时毫秒，默认 15000
  *   - debugMode  {boolean} 是否输出中间字段，默认 true
+ *   - solve      {boolean} 是否请求 APK 同时调用本地 Solver，默认 false（旧行为）
  * @returns {object} APK 写入的结果 JSON 对象
  */
 function recognizeImage(imagePath, options) {
@@ -105,6 +108,7 @@ function recognizeImage(imagePath, options) {
   let outputPath = opts.outputPath || (OUT_DIR + "/" + requestId + ".json");
   let timeoutMs = opts.timeoutMs || 15000;
   let debugMode = opts.debugMode !== false;
+  let solve = opts.solve === true;
 
   if (!fileExists(imagePath)) {
     throw new Error("input image not found: " + imagePath);
@@ -122,7 +126,8 @@ function recognizeImage(imagePath, options) {
     request_id: requestId,
     image_path: imagePath,
     output_path: outputPath,
-    debug_mode: debugMode
+    debug_mode: debugMode,
+    solve: solve
   };
   writeText(requestPath, JSON.stringify(request));
 
@@ -201,7 +206,8 @@ try {
   let result = recognizeImage(TEST_IMAGE, {
     requestId: "ajs-" + new Date().getTime(),
     timeoutMs: 15000,
-    debugMode: true
+    debugMode: true,
+    solve: SOLVE_ENABLED
   });
   let clientElapsed = new Date().getTime() - clientStart;
   let clues = extractClues(result);
@@ -219,12 +225,14 @@ try {
     col_clues_text: result.col_clues_text,
     warnings: result.warnings,
     error: result.error,
+    solver: result.solver || null,
     apk_elapsed_ms: result.elapsed_ms,
     algorithm_version: result.algorithm_version,
     template_version: result.template_version
   };
   writeText(TEST_OUTPUT, JSON.stringify(summary));
-  toast("识别完成 N=" + result.board_size + " status=" + result.status);
+  toast("识别完成 N=" + result.board_size + " status=" + result.status +
+    " solver=" + (result.solver ? result.solver.status : "-"));
 } catch (e) {
   let err = String(e && e.message ? e.message : e);
   try {

@@ -1,0 +1,71 @@
+{
+  "request_id": "s4-163413-missingimg",
+  "debug_mode": true,
+  "algorithm_version": "android-0.5.0",
+  "request_path": "\/sdcard\/Download\/shuzhi\/requests\/s4-163413-missingimg.json",
+  "opencv_loaded": true,
+  "opencv_version": "5.1.0",
+  "template_version": "digits-117-f03ffb4",
+  "template_info": {
+    "expected": 117,
+    "loaded": 117,
+    "bad": 0,
+    "classes": {
+      "0": 1,
+      "1": 43,
+      "2": 16,
+      "3": 15,
+      "4": 12,
+      "5": 4,
+      "6": 7,
+      "7": 7,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 2,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "15": 1
+    }
+  },
+  "template_cache_hit": true,
+  "template_load_ms": 0,
+  "template_decode_ms": 0,
+  "template_load_count": 1,
+  "status": "error",
+  "error": "IllegalStateException: input image not found: \/sdcard\/Download\/shuzhi\/input\/does_not_exist_s4.png",
+  "solver": {
+    "status": "ERROR",
+    "rows": 0,
+    "cols": 0,
+    "solution": null,
+    "filled_cells": [],
+    "sample_solutions": [],
+    "validation": {
+      "checked": false,
+      "row_clues_match": null,
+      "col_clues_match": null,
+      "errors": [
+        "recognition status is 'error'; solver not invoked"
+      ]
+    },
+    "stats": {
+      "elapsed_ms": 0,
+      "nodes": 0,
+      "propagation_rounds": 0,
+      "solutions_found": 0,
+      "max_depth": 0,
+      "limit_reached": false
+    },
+    "error": {
+      "error_code": "recognition_not_success",
+      "error_message": "recognition status is 'error'; solver not invoked",
+      "error_path": "status"
+    }
+  },
+  "is_external_storage_manager": true,
+  "output_path": "\/sdcard\/Download\/shuzhi\/out\/s4-163413-missingimg.json",
+  "atomic_rename_ok": true,
+  "elapsed_ms": 9
+}

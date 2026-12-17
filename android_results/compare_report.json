@@ -7,119 +7,119 @@
    "case": "case_01",
    "file": "10MuMu-20261216-094514-750.png",
    "pass": true,
-   "elapsed_ms": 651,
+   "elapsed_ms": 519,
    "diffs": []
   },
   {
    "case": "case_02",
    "file": "10MuMu-20261216-094826-532.png",
    "pass": true,
-   "elapsed_ms": 295,
+   "elapsed_ms": 231,
    "diffs": []
   },
   {
    "case": "case_03",
    "file": "10MuMu-20261216-095133-758.png",
    "pass": true,
-   "elapsed_ms": 191,
+   "elapsed_ms": 206,
    "diffs": []
   },
   {
    "case": "case_04",
    "file": "10MuMu-20261217-002335-083.png",
    "pass": true,
-   "elapsed_ms": 260,
+   "elapsed_ms": 194,
    "diffs": []
   },
   {
    "case": "case_05",
    "file": "MuMu-20261216-083354-224.png",
    "pass": true,
-   "elapsed_ms": 263,
+   "elapsed_ms": 420,
    "diffs": []
   },
   {
    "case": "case_06",
    "file": "MuMu-20261216-095555-032.png",
    "pass": true,
-   "elapsed_ms": 297,
+   "elapsed_ms": 215,
    "diffs": []
   },
   {
    "case": "case_07",
    "file": "MuMu-20261216-141952-905.png",
    "pass": true,
-   "elapsed_ms": 231,
+   "elapsed_ms": 237,
    "diffs": []
   },
   {
    "case": "case_08",
    "file": "MuMu-20261216-205449-181.png",
    "pass": true,
-   "elapsed_ms": 333,
+   "elapsed_ms": 227,
    "diffs": []
   },
   {
    "case": "case_09",
    "file": "MuMu-20261216-210216-372.png",
    "pass": true,
-   "elapsed_ms": 293,
+   "elapsed_ms": 225,
    "diffs": []
   },
   {
    "case": "case_10",
    "file": "MuMu-20261216-212229-513.png",
    "pass": true,
-   "elapsed_ms": 280,
+   "elapsed_ms": 198,
    "diffs": []
   },
   {
    "case": "case_11",
    "file": "MuMu-20261216-231028-790 - 副本.png",
    "pass": true,
-   "elapsed_ms": 319,
+   "elapsed_ms": 235,
    "diffs": []
   },
   {
    "case": "case_12",
    "file": "MuMu-20261216-231028-790.png",
    "pass": true,
-   "elapsed_ms": 288,
+   "elapsed_ms": 255,
    "diffs": []
   },
   {
    "case": "case_13",
    "file": "MuMu-20261217-060025-494.png",
    "pass": true,
-   "elapsed_ms": 279,
+   "elapsed_ms": 203,
    "diffs": []
   },
   {
    "case": "case_14",
    "file": "MuMu-20261217-084800-271.png",
    "pass": true,
-   "elapsed_ms": 236,
+   "elapsed_ms": 195,
    "diffs": []
   },
   {
    "case": "case_15",
    "file": "MuMu-20261217-090246-819.png",
    "pass": true,
-   "elapsed_ms": 255,
+   "elapsed_ms": 208,
    "diffs": []
   },
   {
    "case": "case_16",
    "file": "MuMu-20261217-095107-517.png",
    "pass": true,
-   "elapsed_ms": 235,
+   "elapsed_ms": 222,
    "diffs": []
   },
   {
    "case": "case_17",
    "file": "repo_level18_crop.png",
    "pass": true,
-   "elapsed_ms": 241,
+   "elapsed_ms": 142,
    "diffs": []
   }
  ]

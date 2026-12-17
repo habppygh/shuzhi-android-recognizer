@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-17T08:32:22" hostname="PC-20250512EWYJ" time="0.067">
+  <properties/>
+  <testcase name="T06 all empty 2x2 returns unique empty board" classname="com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest" time="0.0"/>
+  <testcase name="T02 real 10x10 golden clues return unique expected solution" classname="com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest" time="0.003"/>
+  <testcase name="T08 non square 3x5 unique and extreme 1x20 unique" classname="com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest" time="0.004"/>
+  <testcase name="T01 3x4 example returns unique and validates clues" classname="com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest" time="0.001"/>
+  <testcase name="T07 all filled 2x2 returns unique full board" classname="com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest" time="0.0"/>
+  <testcase name="T13 repeated solving of real 15x15 is stable" classname="com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest" time="0.052"/>
+  <testcase name="T03 real 15x15 level 35 clues return unique expected solution" classname="com.habppygh.shuzhi.recognizer.solver.SolverUniqueAndRealGameTest" time="0.002"/>
+  <system-out><![CDATA[PERF T02 10x10 status=UNIQUE elapsedMs=0 nodes=1 rounds=3
+PERF T01 status=UNIQUE elapsedMs=0 nodes=1
+PERF T13 repeat=20 minMs=0 maxMs=3 avgMs=0.75 allMs=[1, 1, 2, 1, 0, 3, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0]
+PERF T03 15x15 status=UNIQUE elapsedMs=0 nodes=1 rounds=4
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

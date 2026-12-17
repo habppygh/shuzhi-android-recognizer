@@ -29,7 +29,7 @@
     }
   },
   "template_cache_hit": true,
-  "template_load_ms": 0,
+  "template_load_ms": 1,
   "template_decode_ms": 0,
   "template_load_count": 1,
   "image_path": "\/sdcard\/Download\/shuzhi\/input\/case_05.png",
@@ -5506,5 +5506,5 @@
   "is_external_storage_manager": true,
   "output_path": "\/sdcard\/Download\/shuzhi\/out\/case_05.json",
   "atomic_rename_ok": true,
-  "elapsed_ms": 263
+  "elapsed_ms": 420
 }

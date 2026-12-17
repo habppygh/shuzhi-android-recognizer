@@ -1,0 +1,163 @@
+{
+  "stage": "S4",
+  "generated_at": "2026-12-17T16:37:53+08:00",
+  "device": "emulator-5554",
+  "environment": "MuMu Android 12 API 32 x86_64 720x1280, Auto.js 6.8.1",
+  "apk": {
+    "path": "dist/shuzhi-recognizer-0.6.0-s4-x86_64-debug.apk",
+    "sha256": "9d43b023103de68b9694dd1846031626e04fca91d6bac6e8c2e8252add974ea2"
+  },
+  "key_results": {
+    "unit_tests": "30/30 PASS",
+    "golden_regression": "17/17 PASS, fail=0",
+    "file_ipc_solve_true_10x10": "UNIQUE, validated, expectedMatch=true, solver_ms=8, apk_ms=193",
+    "file_ipc_solve_true_15x15_level35": "UNIQUE, validated, expectedMatch=true, solver_ms=4, apk_ms=256",
+    "autojs_fixed_10x10": "UNIQUE, validated, expectedMatch=true, solver_ms=0, apk_ms=203, client_ms=461",
+    "autojs_fixed_15x15_level35": "UNIQUE, validated, expectedMatch=true, solver_ms=2, apk_ms=255, client_ms=360",
+    "autojs_live_screen_level35": "UNIQUE, validated, cluesMatch=true, expectedMatch=true, solver_ms=2, apk_ms=238, client_ms=1409",
+    "autojs_no_solve": "success N=10, request.solve=false, response hasSolver=false",
+    "recognition_error_solve_true": "top status=error preserved; solver ERROR recognition_not_success; no solution"
+  },
+  "files": [
+    {
+      "name": "autojs_10x10_full_request.json",
+      "bytes": 191,
+      "sha256": "c6db52b170f4ec04a9f1c052c3944acf3304b4a54d8c03b7308db286d751ed07"
+    },
+    {
+      "name": "autojs_10x10_full_response.json",
+      "bytes": 62436,
+      "sha256": "381edaf63c3f7d790a890afef8216dcc44da6bf0f2f68063143084e6d24baa61"
+    },
+    {
+      "name": "autojs_10x10_nosolve_full_request.json",
+      "bytes": 192,
+      "sha256": "63195a59420dea8d0f5e12194b30c10cf70f27cac54174ba4a9d6a4d9c1ac3f3"
+    },
+    {
+      "name": "autojs_10x10_nosolve_full_response.json",
+      "bytes": 58535,
+      "sha256": "bd962d1dfe53a504958b4feea184d17bb9ffb1ac2e38a287a0389b88a6f8fe55"
+    },
+    {
+      "name": "autojs_10x10_nosolve_summary.json",
+      "bytes": 656,
+      "sha256": "ac70925fe4a7350396af31fd4356991f7bded7f2b6c80801d49e8b0e865ccf34"
+    },
+    {
+      "name": "autojs_10x10_summary.json",
+      "bytes": 2204,
+      "sha256": "9eaa3052b9386bf7f014c82dfe63c1bf8ee796e8be8d49613b28374b49b8bfc4"
+    },
+    {
+      "name": "autojs_15x15_level35_full_request.json",
+      "bytes": 191,
+      "sha256": "fc7370a2c6b4fac5edd971dc658ecb31eea532f55eede4dc9e21059c5e8e32f9"
+    },
+    {
+      "name": "autojs_15x15_level35_full_response.json",
+      "bytes": 125332,
+      "sha256": "0d27e031935190a52cb0534a8f078e6953fef3c8dfd0b78959a200c99591e948"
+    },
+    {
+      "name": "autojs_15x15_level35_summary.json",
+      "bytes": 3641,
+      "sha256": "93a1b1e106afa8bdc8cace709a21fca638b93f8085661b5fa29ce7eebc99be4f"
+    },
+    {
+      "name": "autojs_summary.json",
+      "bytes": 2702,
+      "sha256": "944b40bd5c8131f2b1a1c72ccdcba959fee3c83e60f085832357d21c05337e01"
+    },
+    {
+      "name": "file_ipc_summary.json",
+      "bytes": 3482,
+      "sha256": "87ae7a3fd0659ad2a0d442b924e0475bfad19b23bd31eb4e1862cbd6031ee49c"
+    },
+    {
+      "name": "live_autojs_full_request.json",
+      "bytes": 191,
+      "sha256": "efa7c42e46ac461b1551b63b09a8b067003fd47be914efc2c21a03ac85c80f08"
+    },
+    {
+      "name": "live_autojs_full_response.json",
+      "bytes": 125332,
+      "sha256": "5ae558e68675cacc089d8572916088d85c49a53e92f3a3174902d15fd6d1f093"
+    },
+    {
+      "name": "live_autojs_screen.png",
+      "bytes": 391009,
+      "sha256": "f235854fdb9c1b32528007cd25e411258a905077110be74dfaaf48fbaa9779ab"
+    },
+    {
+      "name": "live_autojs_summary_meta.json",
+      "bytes": 1196,
+      "sha256": "a06af81e9f81138cd7cb5428bca5105cec1912b4e27903f716528c3931b049c7"
+    },
+    {
+      "name": "live_autojs_summary.json",
+      "bytes": 3642,
+      "sha256": "c8af5d49afa053191ffd6d6212d0c25b77812df9fd4d55d3b5192c262024856b"
+    },
+    {
+      "name": "request_old_missing_solve_s4-163413-missing.json",
+      "bytes": 177,
+      "sha256": "edc8e07b6723a97bdb87ede21c8ec33ae3304e2aa3202ecea25489400c322733"
+    },
+    {
+      "name": "request_recognition_error_bad_image_s4-badimg-163556.json",
+      "bytes": 183,
+      "sha256": "8255f1e9d1dc28a8c145ff799ba5743f6b2614d5f22306880a141e9debfb01d0"
+    },
+    {
+      "name": "request_recognition_error_solve_true_s4-163413-missingimg.json",
+      "bytes": 205,
+      "sha256": "bf62a6ff720d6af780eeaceeb91fe2676123d4205d918b8386ee69a46a636472"
+    },
+    {
+      "name": "request_solve_false_s4-163413-false.json",
+      "bytes": 187,
+      "sha256": "ed8d8b586c5266b58c0546a0c53446946a8d7b9942626a048f554dd952888294"
+    },
+    {
+      "name": "request_solve_true_10x10_s4-163413-10x10.json",
+      "bytes": 186,
+      "sha256": "0aaa388af4b917fead0f16328eb937fde8912d6012b526033343ac8894a0d9c2"
+    },
+    {
+      "name": "request_solve_true_15x15_level35_s4-163413-15x15.json",
+      "bytes": 194,
+      "sha256": "e63ff9be9864d177130beeefc08523c536681a6062384ef65fcf77447d870bb5"
+    },
+    {
+      "name": "response_old_missing_solve_s4-163413-missing.json",
+      "bytes": 58534,
+      "sha256": "85b74109052e6fe54f251d36e1854bb0dbb8783cf3f4ac48519e06558debf4f5"
+    },
+    {
+      "name": "response_recognition_error_bad_image_s4-badimg-163556.json",
+      "bytes": 3144,
+      "sha256": "ab822e540d1d0716b130c669989ccf69be3219c68325139d5d0478d6b97fc1b6"
+    },
+    {
+      "name": "response_recognition_error_solve_true_s4-163413-missingimg.json",
+      "bytes": 1727,
+      "sha256": "217168c12f9b8ef874633f957c306d7bc84f8cc152b68bf69b4d1dd9c58bd090"
+    },
+    {
+      "name": "response_solve_false_s4-163413-false.json",
+      "bytes": 58528,
+      "sha256": "a51953b4fe8e58fbd5851839749f9e6cd0cdf6e23c647892e15d173009929734"
+    },
+    {
+      "name": "response_solve_true_10x10_s4-163413-10x10.json",
+      "bytes": 62429,
+      "sha256": "582df9ce87346dbf8ad25cc97a7cb83ba81017ad06d3902d8c46f9a34f631714"
+    },
+    {
+      "name": "response_solve_true_15x15_level35_s4-163413-15x15.json",
+      "bytes": 125333,
+      "sha256": "fadf26750bb9646701b1f25ebdcaa4bf47d4dceed8796d2991db6e9a2fd8a5b0"
+    }
+  ]
+}

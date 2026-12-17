@@ -1,0 +1,38 @@
+1) install APK
+Success
+[1] case_01 10MuMu-20261216-094514-750.png status=success N=10 elapsed=519ms
+[2] case_02 10MuMu-20261216-094826-532.png status=success N=10 elapsed=231ms
+[3] case_03 10MuMu-20261216-095133-758.png status=success N=10 elapsed=206ms
+[4] case_04 10MuMu-20261217-002335-083.png status=success N=10 elapsed=194ms
+[5] case_05 MuMu-20261216-083354-224.png status=success N=15 elapsed=420ms
+[6] case_06 MuMu-20261216-095555-032.png status=success N=15 elapsed=215ms
+[7] case_07 MuMu-20261216-141952-905.png status=success N=15 elapsed=237ms
+[8] case_08 MuMu-20261216-205449-181.png status=success N=15 elapsed=227ms
+[9] case_09 MuMu-20261216-210216-372.png status=success N=15 elapsed=225ms
+[10] case_10 MuMu-20261216-212229-513.png status=success N=15 elapsed=198ms
+[11] case_11 MuMu-20261216-231028-790 - 副本.png status=success N=15 elapsed=235ms
+[12] case_12 MuMu-20261216-231028-790.png status=success N=15 elapsed=255ms
+[13] case_13 MuMu-20261217-060025-494.png status=success N=15 elapsed=203ms
+[14] case_14 MuMu-20261217-084800-271.png status=success N=15 elapsed=195ms
+[15] case_15 MuMu-20261217-090246-819.png status=success N=15 elapsed=208ms
+[16] case_16 MuMu-20261217-095107-517.png status=success N=15 elapsed=222ms
+[17] case_17 repo_level18_crop.png status=success N=15 elapsed=142ms
+[PASS] case_01 10MuMu-20261216-094514-750.png  N=10 row=10 col=10 elapsed_ms=519
+[PASS] case_02 10MuMu-20261216-094826-532.png  N=10 row=10 col=10 elapsed_ms=231
+[PASS] case_03 10MuMu-20261216-095133-758.png  N=10 row=10 col=10 elapsed_ms=206
+[PASS] case_04 10MuMu-20261217-002335-083.png  N=10 row=10 col=10 elapsed_ms=194
+[PASS] case_05 MuMu-20261216-083354-224.png  N=15 row=15 col=15 elapsed_ms=420
+[PASS] case_06 MuMu-20261216-095555-032.png  N=15 row=15 col=15 elapsed_ms=215
+[PASS] case_07 MuMu-20261216-141952-905.png  N=15 row=15 col=15 elapsed_ms=237
+[PASS] case_08 MuMu-20261216-205449-181.png  N=15 row=15 col=15 elapsed_ms=227
+[PASS] case_09 MuMu-20261216-210216-372.png  N=15 row=15 col=15 elapsed_ms=225
+[PASS] case_10 MuMu-20261216-212229-513.png  N=15 row=15 col=15 elapsed_ms=198
+[PASS] case_11 MuMu-20261216-231028-790 - 副本.png  N=15 row=15 col=15 elapsed_ms=235
+[PASS] case_12 MuMu-20261216-231028-790.png  N=15 row=15 col=15 elapsed_ms=255
+[PASS] case_13 MuMu-20261217-060025-494.png  N=15 row=15 col=15 elapsed_ms=203
+[PASS] case_14 MuMu-20261217-084800-271.png  N=15 row=15 col=15 elapsed_ms=195
+[PASS] case_15 MuMu-20261217-090246-819.png  N=15 row=15 col=15 elapsed_ms=208
+[PASS] case_16 MuMu-20261217-095107-517.png  N=15 row=15 col=15 elapsed_ms=222
+[PASS] case_17 repo_level18_crop.png  N=15 row=15 col=15 elapsed_ms=142
+SUMMARY: pass=17/17 fail=0
+saved: C:\Users\946955300\Doubao\chats\2026-12-16\new-chat-3\shuzhi-android-recognizer\android_results\compare_report.json

@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-17T16:34:53+08:00",
+  "device": "emulator-5554",
+  "auto_js_version": "6.8.1",
+  "tests": [
+    {
+      "name": "autojs_10x10",
+      "image": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\testdata\\screenshots\\10MuMu-20261216-094514-750.png",
+      "summary_file": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\autojs_10x10_summary.json",
+      "request_file": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\autojs_10x10_full_request.json",
+      "full_response_file": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\autojs_10x10_full_response.json",
+      "request_id": "ajs-1797496485678",
+      "top_status": "success",
+      "board_size": 10,
+      "solver_status": "UNIQUE",
+      "validation": {
+        "checked": true,
+        "row_clues_match": true,
+        "col_clues_match": true,
+        "errors": []
+      },
+      "summary_solution_matches_expected": true,
+      "full_response_solution_matches_expected": true,
+      "solver_elapsed_ms": 0,
+      "apk_elapsed_ms": 203,
+      "client_elapsed_ms": 461,
+      "filled_cells_count": 62,
+      "full_response_has_row_col_clues": true
+    },
+    {
+      "name": "autojs_15x15_level35",
+      "image": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\testdata\\screenshots\\level35_real_20261217_1509.png",
+      "summary_file": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\autojs_15x15_level35_summary.json",
+      "request_file": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\autojs_15x15_level35_full_request.json",
+      "full_response_file": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\autojs_15x15_level35_full_response.json",
+      "request_id": "ajs-1797496490721",
+      "top_status": "success",
+      "board_size": 15,
+      "solver_status": "UNIQUE",
+      "validation": {
+        "checked": true,
+        "row_clues_match": true,
+        "col_clues_match": true,
+        "errors": []
+      },
+      "summary_solution_matches_expected": true,
+      "full_response_solution_matches_expected": true,
+      "solver_elapsed_ms": 2,
+      "apk_elapsed_ms": 255,
+      "client_elapsed_ms": 360,
+      "filled_cells_count": 115,
+      "full_response_has_row_col_clues": true
+    }
+  ]
+}

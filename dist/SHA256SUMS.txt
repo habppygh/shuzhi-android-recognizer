@@ -1,1 +1,2 @@
 5900c80ec158876a50e196ee3d2b404592435e01bfbb36ba723568475a11c6ce  shuzhi-recognizer-0.5.0-x86_64-debug.apk
+9d43b023103de68b9694dd1846031626e04fca91d6bac6e8c2e8252add974ea2  shuzhi-recognizer-0.6.0-s4-x86_64-debug.apk

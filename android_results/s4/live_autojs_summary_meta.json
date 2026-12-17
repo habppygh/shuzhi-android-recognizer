@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-17T16:35:20+08:00",
+  "request_id": "ajs-1797496517113",
+  "screen_file": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\live_autojs_screen.png",
+  "request_file": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\live_autojs_full_request.json",
+  "response_file": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\live_autojs_full_response.json",
+  "summary_file": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat-3\\shuzhi-android-recognizer\\android_results\\s4\\live_autojs_summary.json",
+  "top_status": "success",
+  "board_size": 15,
+  "solver_status": "UNIQUE",
+  "validation": {
+    "checked": true,
+    "row_clues_match": true,
+    "col_clues_match": true,
+    "errors": []
+  },
+  "clues_match_level35": true,
+  "solution_matches_level35": true,
+  "solver_elapsed_ms": 2,
+  "apk_elapsed_ms": 238,
+  "client_elapsed_ms": 1409,
+  "filled_cells_count": 115,
+  "screen_sha256": "f235854fdb9c1b32528007cd25e411258a905077110be74dfaaf48fbaa9779ab"
+}

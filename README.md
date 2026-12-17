@@ -4,7 +4,7 @@
 
 - 原 Python 基准：`habppygh/shuzhi-hint-recognition-v2` @ `f03ffb4`（保持冻结，未修改）
 - 架构：Auto.js 6 截屏/请求 → 文件 IPC → Android 识别 APK（OpenCV 处理 + 模板 1-NN + 动态 N×N 布局）→ 原子写 JSON → Auto.js 6 读取
-- 当前阶段：**阶段 6 完成**（最终回归验收 + 交付文档 + 最终 zip）
+- 当前阶段：**S4 识别与求解集成完成**（在原有识别 APK 内可选调用纯 Kotlin Solver，旧接口完全兼容；尚未做坐标转换与点击）
 - 算法版本：`android-0.5.0`；模板版本：`digits-117-f03ffb4`
 - 离线回归：17 张截图（4 张 10×10 + 13 张 15×15）逐步骤对照 **17/17 PASS, fail=0**
 
@@ -12,11 +12,13 @@
 
 | 交付物 | 路径 |
 |---|---|
-| 可安装 APK（x86_64 debug，适配本机 MuMu） | `dist/shuzhi-recognizer-0.5.0-x86_64-debug.apk` |
+| 可安装 APK（x86_64 debug，适配本机 MuMu，含 S4 可选求解） | `dist/shuzhi-recognizer-0.6.0-s4-x86_64-debug.apk` |
+| 旧版识别 APK（阶段 6 交付，保留兼容） | `dist/shuzhi-recognizer-0.5.0-x86_64-debug.apk` |
 | Auto.js 6 调用示例（含截屏 + 文件 IPC） | `autojs6/recognize_client.js` |
 | 状态与文档索引 | `docs/00_STATUS.md` |
 | JSON/文件 IPC 接口文档 | `docs/05_autojs6_ipc_interface.md` |
 | 性能与鲁棒性报告 | `docs/06_performance_robustness.md` |
+| S4 识别与求解集成报告 | `docs/S4_SOLVER_INTEGRATION.md` |
 | 最终回归验收报告 | `docs/07_final_regression.md` |
 | 安装、MuMu 配置与模板更新说明 | `docs/08_install_and_template_update.md` |
 | 交付清单与校验 | `docs/09_delivery_manifest.md` |
@@ -27,7 +29,7 @@
 
 ```powershell
 # 1) 安装 APK 并授权（详见 docs/08）
-adb -s emulator-5554 install -r dist\shuzhi-recognizer-0.5.0-x86_64-debug.apk
+adb -s emulator-5554 install -r dist\shuzhi-recognizer-0.6.0-s4-x86_64-debug.apk
 
 # 2) 推送 Auto.js 6 示例脚本
 adb -s emulator-5554 push autojs6\recognize_client.js /sdcard/autojs6/recognize_client.js
@@ -42,11 +44,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_android_batch.ps
 Auto.js 6 游戏脚本内调用：
 
 ```javascript
-let res = recognizeImage("/sdcard/Download/shuzhi/input/shot.png", { timeoutMs: 15000 });
-// 或：let res = recognizeScreen({ timeoutMs: 15000 });
+let res = recognizeImage("/sdcard/Download/shuzhi/input/shot.png", { timeoutMs: 15000, solve: true });
+// 或：let res = recognizeScreen({ timeoutMs: 15000, solve: true });
 if (res.status === "success") {
   let clues = extractClues(res);
   // clues.rows 从上到下 N 条；clues.cols 从左到右 N 条；每条是数字数组
+  // solve:true 时 res.solver.status 为 UNIQUE / MULTIPLE / UNSOLVABLE / ERROR
+  // res.solver.solution 为答案矩阵；res.solver.filled_cells 为填黑格坐标（S4 不点击）
 }
 ```
 
@@ -62,5 +66,8 @@ if (res.status === "success") {
 - `docs/07_final_regression.md` — 阶段 6 最终回归验收
 - `docs/08_install_and_template_update.md` — 安装、MuMu 配置、模板更新
 - `docs/09_delivery_manifest.md` — 交付清单与校验
+- `docs/S4_SOLVER_INTEGRATION.md` — S4 识别与求解集成报告
+- `docs/S1_SOLVER_ALGORITHM_AUDIT.md` — S1 求解算法选型与源码审计
+- `docs/S2_S3_IMPLEMENTATION_TEST_REPORT.md` — S2/S3 独立 Kotlin 求解器实现与测试报告
 
 GitHub：https://github.com/habppygh/shuzhi-android-recognizer

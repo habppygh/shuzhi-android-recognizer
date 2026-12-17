@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.habppygh.shuzhi.recognizer.solver.SolverValidationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-17T08:32:22" hostname="PC-20250512EWYJ" time="0.036">
+  <properties/>
+  <testcase name="T10 invalid inputs return error with locatable path" classname="com.habppygh.shuzhi.recognizer.solver.SolverValidationTest" time="0.014"/>
+  <testcase name="T10 invalid budget returns error" classname="com.habppygh.shuzhi.recognizer.solver.SolverValidationTest" time="0.001"/>
+  <testcase name="T10 clue length formula uses clueCount not board dimension" classname="com.habppygh.shuzhi.recognizer.solver.SolverValidationTest" time="0.011"/>
+  <testcase name="T10 independent validator detects corrupted answer matrix" classname="com.habppygh.shuzhi.recognizer.solver.SolverValidationTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

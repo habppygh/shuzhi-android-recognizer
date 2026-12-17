@@ -13,11 +13,13 @@ import org.opencv.core.MatOfByte
 import org.opencv.imgcodecs.Imgcodecs
 import java.io.File
 import java.io.FileOutputStream
+import com.habppygh.shuzhi.recognizer.solver.SolverIntegration
 
 /**
  * 阶段 3 完整识别 Activity：ACTION_RECOGNIZE 文件 IPC 入口。
- * 输入 extras：request_id / image_path / output_path / debug_mode
+ * 输入 extras：request_id / image_path / output_path / debug_mode / solve（可选）
  * 输出：原子写 JSON（status / board_size / board_bbox / row_clues / col_clues / warnings / error 等）
+ * S4：仅当请求 solve=true 时，额外输出独立的 solver 字段；缺省/false 保持旧行为不变。
  */
 class MainActivity : Activity() {
     companion object {
@@ -64,6 +66,11 @@ class MainActivity : Activity() {
             intent.getBooleanExtra("debug_mode", false)
         } else {
             reqJson?.optBoolean("debug_mode", false) ?: false
+        }
+        val solveRequested = if (intent?.hasExtra("solve") == true) {
+            intent.getBooleanExtra("solve", false)
+        } else {
+            reqJson?.optBoolean("solve", false) ?: false
         }
 
         response.put("request_id", requestId)
@@ -125,6 +132,12 @@ class MainActivity : Activity() {
             Log.e(TAG, "recognize failed", t)
             response.put("status", "error")
             response.put("error", t.javaClass.simpleName + ": " + (t.message ?: ""))
+        }
+
+        if (solveRequested) {
+            // 求解结果写入独立 solver 字段；识别器的 status/error 保持原样，不被 Solver 覆盖。
+            SolverIntegration.attachIfRequested(response, true)
+            Log.i(TAG, "solver requested: status=" + response.optJSONObject("solver")?.optString("status"))
         }
 
         response.put("is_external_storage_manager",

@@ -60,6 +60,7 @@
 | `image_path` | string | 是 | 设备内截图绝对路径（PNG/JPG，OpenCV 可解码） |
 | `output_path` | string | 是 | 结果 JSON 的设备绝对路径；父目录不存在时 APK 会尝试创建 |
 | `debug_mode` | bool | 否 | 默认 `false`；为 `true` 时保留完整中间字段 |
+| `solve` | bool | 否 | 默认 `false`；为 `true` 且识别成功时，在响应中追加 `solver` 求解结果字段（S4 新增，向后兼容） |
 
 启动方式（Auto.js 6）：
 
@@ -151,7 +152,8 @@ $adb -s emulator-5554 shell "am start -W -a com.habppygh.shuzhi.recognizer.ACTIO
   - `options.requestId`：默认 `req-<时间戳>`；
   - `options.outputPath`：默认 `/sdcard/Download/shuzhi/out/<requestId>.json`；
   - `options.timeoutMs`：默认 `15000`；
-  - `options.debugMode`：默认 `true`。
+  - `options.debugMode`：默认 `true`；
+  - `options.solve`：默认 `false`；为 `true` 时请求 APK 在识别成功后调用 Kotlin Solver，并在响应中返回 `solver` 字段（S4 新增）。
 - `extractClues(result)`：返回 `{rows, cols}`；优先使用结构化 `row_clues` / `col_clues`，缺失时从 `*_clues_text` 解析。
 - `captureScreenTo(path)`：`requestScreenCapture(false)` + `captureScreen()` + `images.save(...)` 保存 PNG；首次调用可能要求系统录屏授权。当前部署版本已设 `CAPTURE_FROM_SCREEN = true`，自测入口会先截屏覆盖 `TEST_IMAGE` 再调用 APK；需要固定图片测试时可改回 `false`（`scripts/run_autojs6_ipc.ps1` 会自动生成开关为 `false` 的测试副本）。
 - 自测入口开头有 `START_DELAY_MS = 3000` 延迟：在 Auto.js 6 点“运行”后有 3 秒切换到游戏画面，再开始截屏；设为 `0` 可关闭延迟。
@@ -207,5 +209,28 @@ adb -s emulator-5554 shell "am start -W -a android.intent.action.VIEW -d file://
 
 - 第一版是“一次请求一个请求文件 + 一次结果文件”，没有常驻服务、队列或二维码；同一 `output_path` 不应并发写入（客户端用唯一 `request_id` 规避）。
 - 请求文件目前不会自动清理；后续可在 Auto.js 侧或 APK 侧按保留天数清理。
-- Auto.js 的录屏授权（`requestScreenCapture`）未在自测入口默认触发；阶段 5/6 游戏集成时再验证 Auto.js 直接截屏保存并送入 APK。
-- 下一步：阶段 5 性能与鲁棒性（模板一次性缓存、耗时/内存基准、异常截图）；阶段 6 全量回归与最终交付包（APK + Auto.js 示例 + 安装/模板更新说明 + 报告 + zip）。
+- 下一步：阶段 5 性能与鲁棒性（模板一次性缓存、耗时/内存基准、异常截图）；阶段 6 全量回归与最终交付包（APK + Auto.js 示例 + 安装/模板更新说明 + 报告 + zip）。S4 可选求解扩展见第 10 节。
+
+## 10. S4 可选求解扩展（`solve` / `solver`）
+
+S4 在保持旧接口完全兼容的前提下，增加可选的本地 Kotlin 求解流程：
+
+- 请求新增 `solve` 布尔字段（默认 `false`）；Intent extras 也支持 `--ez solve true`。
+- 仅当 `solve=true` 且图像识别顶层 `status == "success"` 时，APK 使用 `board_size` 作为 `rows=cols`，将结构化 `row_clues` / `col_clues` 交给 `NonogramSolveFacade.solve(...)`，并在响应顶层追加 `solver` 对象。
+- 原有 `status`、`board_size`、`board_bbox`、`row_clues`、`col_clues` 等字段名称、类型和语义不变；不传 `solve` 或 `solve=false` 时响应不包含 `solver` 字段。
+- `solver.status` 为 `UNIQUE` / `MULTIPLE` / `UNSOLVABLE` / `ERROR`；错误时包含 `error.error_code`、`error.error_message`、`error.error_path`，正常求解时省略 `error`。
+- 关键字段：
+
+| `solver` 子字段 | 类型 | 说明 |
+|---|---|---|
+| `status` | string | `UNIQUE` / `MULTIPLE` / `UNSOLVABLE` / `ERROR` |
+| `rows` / `cols` | int | 求解矩阵尺寸；当前由 `board_size` 映射 |
+| `solution` | string[] / null | `rows` 行，每行 `cols` 个字符，`'1'` 填黑、`'0'` 留白；错误时为 `null` |
+| `filled_cells` | `{row,col}[]` | 0 基坐标的填黑格列表，供后续坐标转换使用（S4 不转换坐标、不点击） |
+| `sample_solutions` | string[][] | 多解样本（`MULTIPLE` 时） |
+| `validation` | object | `checked` / `row_clues_match` / `col_clues_match` / `errors` |
+| `stats` | object | `elapsed_ms` / `nodes` / `propagation_rounds` / `solutions_found` / `max_depth` / `limit_reached` |
+| `error` | object / 省略 | `error_code` / `error_message` / `error_path`；仅错误时存在 |
+
+- 识别失败（`status=warning/error`）时即使 `solve=true` 也不调用 Solver：顶层识别字段保持原值，`solver.status=ERROR`，`error.error_code=recognition_not_success`，`error.error_path=status`。
+- 真机实测、完整请求/响应证据和耗时见 `docs/S4_SOLVER_INTEGRATION.md` 与 `android_results/s4/`。S4 未实现坐标转换或点击。
