@@ -1,0 +1,159 @@
+{
+ "count": 17,
+ "note": "含慢图浏览 16 张原始截图（其中 1 张带人工红/黑标注）+ 1 张 repo 裁剪样本",
+ "files": [
+  {
+   "file": "10MuMu-20261216-094514-750.png",
+   "bytes": 380324,
+   "sha256": "bf47eae14328a3f82b556624b3d69af94efa890748130d9cf6f345b57bd9f6f7",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "10MuMu-20261216-094826-532.png",
+   "bytes": 370775,
+   "sha256": "8196b22703abed8d5f5e30fc68e27eea3429866543580ae658cf87d73833361f",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "10MuMu-20261216-095133-758.png",
+   "bytes": 372325,
+   "sha256": "94779cfac9eda2b23f33e918b498196b0df5f42e04d46ab7548ba8750d1bba05",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "10MuMu-20261217-002335-083.png",
+   "bytes": 403256,
+   "sha256": "49ee2f4bc9205c927829c8fc28c90976481f6aab21fdbab3cd7d55f68d52654b",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "MuMu-20261216-083354-224.png",
+   "bytes": 411332,
+   "sha256": "f116af3508e658d1f73c1f1d6910feba3c542697f334b437f1fc815a3462a8af",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "MuMu-20261216-095555-032.png",
+   "bytes": 410805,
+   "sha256": "2d742f2c9e986a7289ef66fb38ad97403750c675dc220c0e31a9b31171a93faf",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "MuMu-20261216-141952-905.png",
+   "bytes": 407928,
+   "sha256": "f312ded1beb23c4fe3e489d3af7b5f47782f027d8220e310db18a138fe53d41c",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "MuMu-20261216-205449-181.png",
+   "bytes": 384769,
+   "sha256": "60372763650c5b45d52f7c7c9ea66ecd304a5ab309db5274c62ed60aec0a9572",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "MuMu-20261216-210216-372.png",
+   "bytes": 391109,
+   "sha256": "366842d9d879301247797ff7d66b9d81d0eeb54b5452fdf600ba6f9528cb8251",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "MuMu-20261216-212229-513.png",
+   "bytes": 393275,
+   "sha256": "78e9c52234dbc85378da2c19e6f0b73c5091926258e558e84952a6cae0cb740d",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "MuMu-20261216-231028-790 - 副本.png",
+   "bytes": 426165,
+   "sha256": "d64d32eda31b5a777dd185a21d796d5928a108c9555d8e7507c5bb497026a8db",
+   "width": 720,
+   "height": 1280,
+   "annotated": true,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "MuMu-20261216-231028-790.png",
+   "bytes": 390603,
+   "sha256": "2f9d913854db719b3e2a32bf7af17b3f664b46e25873a316abcbc9da624314cf",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "MuMu-20261217-060025-494.png",
+   "bytes": 390961,
+   "sha256": "55a4f89a787f8e0048e11432091035a91843973635cff9090e2aaddb36933495",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "MuMu-20261217-084800-271.png",
+   "bytes": 385904,
+   "sha256": "a470c23cf56ffce653b55e313cd6da25cc7195f35bcc28c24c3bd59c01fadac6",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "MuMu-20261217-090246-819.png",
+   "bytes": 377083,
+   "sha256": "1203909307d232a3f9eb4a6c263e08fbe15ac47acb8f88efc6e69b584810d61f",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "MuMu-20261217-095107-517.png",
+   "bytes": 397686,
+   "sha256": "42bb22e8f167fd0abf6b2d435aa7bb55140ff7a571794af47cffd0286a22acc0",
+   "width": 720,
+   "height": 1280,
+   "annotated": false,
+   "origin": "MuMu Shared Screenshots (慢图浏览)"
+  },
+  {
+   "file": "repo_level18_crop.png",
+   "bytes": 127991,
+   "sha256": "d8a5ae3c9442d45eaaa0d2c7f4662191e6fe36035e3d768f3ea74f24d8b4a772",
+   "width": 706,
+   "height": 726,
+   "annotated": false,
+   "origin": "python_repo samples (cropped)"
+  }
+ ]
+}

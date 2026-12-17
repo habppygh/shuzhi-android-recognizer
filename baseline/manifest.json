@@ -1,0 +1,32 @@
+{
+ "generated_utc": "2026-12-17T05:44:12.176922+00:00",
+ "python_repo": "C:\\Users\\946955300\\Doubao\\chats\\2026-12-16\\new-chat\\shuzhi-hint-recognition-v2",
+ "python_head": "f03ffb41d7e0642ca5160c33634a42df05ec9ee5",
+ "algorithm": "frozen src/ (layout, inkmask, char_bands, m3_templates) + tools/run_recognize_v2.py",
+ "template_count": 117,
+ "template_classes": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "template_index_sha256": "f7faa2371530e184c535eb2274c388f1fa39d802eee1b97bd7d7fde5155a8e90",
+ "scheme": "N1_h24_center",
+ "canvas": 32,
+ "target": 24,
+ "adv_merge_max": 16.0,
+ "screenshot_count": 17,
+ "glyph_recompute_mismatches": 0
+}
