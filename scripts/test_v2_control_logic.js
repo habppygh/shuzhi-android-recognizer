@@ -283,23 +283,23 @@ report = env.fn.clickSolution(resp15);
 assert(report.clicked === TOTAL15 && report.interval_ms === 0 && env.clicks[1].t === env.clicks[0].t, "start 50 -> 0 immediate");
 console.log("PASS start 50 -> 0: gap=" + (env.clicks[1].t - env.clicks[0].t));
 
-// 11) 默认 600ms ±100ms 随机间隔：每次间隔都在 [500,700] 内且确实有随机变化
-env = makeEnv(resp15, { interval: 600, intervalJitter: 100 });
+// 11) 默认 600ms ±150ms 随机间隔：每次间隔都在 [450,750] 内且确实有随机变化
+env = makeEnv(resp15, { interval: 600, intervalJitter: 150 });
 report = env.fn.clickSolution(resp15);
 assert(report.clicked === TOTAL15 && report.initial_interval_ms === 600 && report.interval_ms === 600, "jitter run default 600");
-assert(report.interval_jitter_ms === 100, "report interval_jitter_ms=100");
+assert(report.interval_jitter_ms === 150, "report interval_jitter_ms=150");
 let gaps = [];
 for (let i = 1; i < env.clicks.length; i++) gaps.push(env.clicks[i].t - env.clicks[i - 1].t);
-assert(gaps.every(function (g) { return g >= 500 && g <= 700; }), "all gaps within 500..700, min=" + Math.min(...gaps) + " max=" + Math.max(...gaps));
+assert(gaps.every(function (g) { return g >= 450 && g <= 750; }), "all gaps within 450..750, min=" + Math.min(...gaps) + " max=" + Math.max(...gaps));
 let distinctGaps = new Set(gaps);
 assert(gaps.some(function (g) { return g !== 600; }), "jitter varies around 600");
 assert(distinctGaps.size > 10, "jitter yields many distinct gaps, got " + distinctGaps.size);
-console.log("PASS base 600 ±100ms jitter: min=" + Math.min(...gaps) + " max=" + Math.max(...gaps) + " distinct=" + distinctGaps.size);
+console.log("PASS base 600 ±150ms jitter: min=" + Math.min(...gaps) + " max=" + Math.max(...gaps) + " distinct=" + distinctGaps.size);
 
-// 12) 快/慢步长 200：运行中把基准 600 调到 800，后续间隔应在 [700,900]
+// 12) 快/慢步长 200：运行中把基准 600 调到 800，后续间隔应在 [650,950]
 env = makeEnv(resp15, {
   interval: 600,
-  intervalJitter: 100,
+  intervalJitter: 150,
   hooks: {
     onPress: function (e, n) {
       if (n === 2) e.setControl({ interval_ms: 800 });
@@ -309,16 +309,22 @@ env = makeEnv(resp15, {
 report = env.fn.clickSolution(resp15);
 assert(report.clicked === TOTAL15 && report.initial_interval_ms === 600 && report.interval_ms === 800, "step +200 final interval 800");
 let gapAfterStep = env.clicks[2].t - env.clicks[1].t;
-assert(gapAfterStep >= 700 && gapAfterStep <= 900, "gap after +200 was " + gapAfterStep + " expected 700..900");
+assert(gapAfterStep >= 650 && gapAfterStep <= 950, "gap after +200 was " + gapAfterStep + " expected 650..950");
 console.log("PASS HUD +/-200 base step: gap(2->3)=" + gapAfterStep + " final=800");
 
-// 13) 静态核对脚本默认值：基准 600、随机 ±100、HUD 快慢 ±200
+// 13) 静态核对脚本默认值/面板项：基准 600、随机 ±150（面板 ±50）、前等待固定 200 且面板已删除
 assert(runnerSrc.indexOf("let CLICK_INTERVAL_MS = 600;") >= 0, "runner default CLICK_INTERVAL_MS=600");
-assert(runnerSrc.indexOf("let CLICK_INTERVAL_JITTER_MS = 100;") >= 0, "runner default CLICK_INTERVAL_JITTER_MS=100");
+assert(runnerSrc.indexOf("let CLICK_INTERVAL_JITTER_MS = 150;") >= 0, "runner default CLICK_INTERVAL_JITTER_MS=150");
+assert(runnerSrc.indexOf("let CLICK_START_DELAY_MS = 200;") >= 0, "runner fixed CLICK_START_DELAY_MS=200");
+assert(runnerSrc.indexOf("cfg.click_start_delay_ms") < 0, "runner no longer reads click_start_delay_ms from config");
 assert(ctrlSrc.indexOf("click_interval_ms: 600,") >= 0, "controller default click_interval_ms=600");
-assert(ctrlSrc.indexOf("click_interval_jitter_ms: 100,") >= 0, "controller default click_interval_jitter_ms=100");
+assert(ctrlSrc.indexOf("click_interval_jitter_ms: 150,") >= 0, "controller default click_interval_jitter_ms=150");
+assert(ctrlSrc.indexOf('text="随机延迟(ms)"') >= 0, "panel has 随机延迟 row");
+assert(ctrlSrc.indexOf('text="前等待(ms)"') < 0 && ctrlSrc.indexOf("click_start_delay_ms") < 0, "panel removed 前等待 row");
+assert(ctrlSrc.indexOf('bindStepper(w.randm50, w.randval, "click_interval_jitter_ms", -50);') >= 0, "panel jitter -50 stepper");
+assert(ctrlSrc.indexOf('bindStepper(w.randp50, w.randval, "click_interval_jitter_ms", 50);') >= 0, "panel jitter +50 stepper");
 assert(ctrlSrc.indexOf("let INTERVAL_STEP_MS = 200;") >= 0, "controller HUD step=200");
 assert(ctrlSrc.indexOf('text="快-200"') >= 0 && ctrlSrc.indexOf('text="慢+200"') >= 0, "HUD labels 快-200/慢+200");
-console.log("PASS static defaults: base=600 jitter=±100 HUD step=±200");
+console.log("PASS static defaults: base=600 jitter=±150 (panel step 50) pre-wait fixed 200 removed from panel HUD step=±200");
 
 console.log("ALL V2 CONTROL LOGIC TESTS PASSED");

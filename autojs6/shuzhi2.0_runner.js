@@ -3,7 +3,7 @@
  *
  * 独立副本：不修改 1.0 的 recognize_client.js / control_panel.js。
  * 由 shuzhi2.0.js 启动；点击阶段通过 shuzhi2_control.json 实时接收“暂停/继续、停止、间隔±200”。
- * 每次点击间隔 = 基准间隔（默认 600ms，可由快/慢按钮调整）+ 随机 [-100, +100]ms。
+ * 每次点击间隔 = 基准间隔（默认 600ms，可由快/慢按钮调整）+ 随机 ±150ms（可在面板调整）；首次点击前等待固定 200ms。
  * 运行进度写到 shuzhi2_status.json，结果写到 /sdcard/Download/shuzhi/out/shuzhi2_result.json。
  */
 
@@ -31,10 +31,10 @@ let CLICK_ENABLED = true;
 let CLICK_JITTER_PX = 3;
 // 每次点击之间的基准延迟（毫秒）：2.0 默认 600ms（控制台会以面板保存的值为准）。
 let CLICK_INTERVAL_MS = 600;
-// 每次点击间隔的随机幅度（毫秒）：每个间隔独立在 基准 ± 该值 内随机，默认 ±100ms。
-let CLICK_INTERVAL_JITTER_MS = 100;
-// 识别/求解完成到第一次点击前的等待（毫秒），留时间看清日志并松开屏幕。
-let CLICK_START_DELAY_MS = 1500;
+// 每次点击间隔的随机幅度（毫秒）：每个间隔独立在 基准 ± 该值 内随机，默认 ±150ms。
+let CLICK_INTERVAL_JITTER_MS = 150;
+// 识别/求解完成到第一次点击前的固定等待（毫秒）：固定 200ms，面板已移除该项。
+let CLICK_START_DELAY_MS = 200;
 // 每次点击的按住时长（毫秒）。
 let CLICK_PRESS_MS = 30;
 
@@ -125,7 +125,6 @@ if (LOAD_CONFIG_FILE) {
         CLICK_INTERVAL_MS = clampInt(cfg.click_interval_ms, 0, 10000, CLICK_INTERVAL_MS);
         currentIntervalMs = CLICK_INTERVAL_MS;
         CLICK_INTERVAL_JITTER_MS = clampInt(cfg.click_interval_jitter_ms, 0, 1000, CLICK_INTERVAL_JITTER_MS);
-        CLICK_START_DELAY_MS = clampInt(cfg.click_start_delay_ms, 0, 30000, CLICK_START_DELAY_MS);
         CLICK_PRESS_MS = clampInt(cfg.click_press_ms, 1, 2000, CLICK_PRESS_MS);
         clickConfigLoaded = true;
       }
@@ -515,7 +514,7 @@ function jitteredPoint(cell, maxJitter) {
 
 /**
  * 数织 2.0：按 UNIQUE 答案逐格点击填黑格，支持运行中暂停/继续/停止/间隔±200ms。
- * 每次点击间隔在基准间隔基础上独立随机 ±CLICK_INTERVAL_JITTER_MS（默认 ±100ms）。
+ * 每次点击间隔在基准间隔基础上独立随机 ±CLICK_INTERVAL_JITTER_MS（默认 ±150ms）；首次点击前固定等待 200ms。
  * 暂停和停止都在两次点击之间生效（当前一次点击完整结束后），不打断半次 press。
  * 任一点击返回 false 或抛异常会中止后续点击并在返回值中报告，不自动重试。
  */

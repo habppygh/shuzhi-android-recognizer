@@ -35,8 +35,7 @@ let DEFAULTS = {
   click_enabled: true,
   click_jitter_px: 3,
   click_interval_ms: 600,
-  click_interval_jitter_ms: 100,
-  click_start_delay_ms: 100,
+  click_interval_jitter_ms: 150,
   click_press_ms: 30
 };
 
@@ -44,7 +43,6 @@ let LIMITS = {
   click_jitter_px: [0, 50],
   click_interval_ms: [0, 10000],
   click_interval_jitter_ms: [0, 1000],
-  click_start_delay_ms: [0, 30000],
   click_press_ms: [5, 2000]
 };
 
@@ -106,7 +104,6 @@ function readConfig() {
     click_jitter_px: DEFAULTS.click_jitter_px,
     click_interval_ms: DEFAULTS.click_interval_ms,
     click_interval_jitter_ms: DEFAULTS.click_interval_jitter_ms,
-    click_start_delay_ms: DEFAULTS.click_start_delay_ms,
     click_press_ms: DEFAULTS.click_press_ms
   };
   try {
@@ -117,7 +114,6 @@ function readConfig() {
         cfg.click_jitter_px = toIntInRange(j.click_jitter_px, LIMITS.click_jitter_px[0], LIMITS.click_jitter_px[1], cfg.click_jitter_px);
         cfg.click_interval_ms = toIntInRange(j.click_interval_ms, LIMITS.click_interval_ms[0], LIMITS.click_interval_ms[1], cfg.click_interval_ms);
         cfg.click_interval_jitter_ms = toIntInRange(j.click_interval_jitter_ms, LIMITS.click_interval_jitter_ms[0], LIMITS.click_interval_jitter_ms[1], cfg.click_interval_jitter_ms);
-        cfg.click_start_delay_ms = toIntInRange(j.click_start_delay_ms, LIMITS.click_start_delay_ms[0], LIMITS.click_start_delay_ms[1], cfg.click_start_delay_ms);
         cfg.click_press_ms = toIntInRange(j.click_press_ms, LIMITS.click_press_ms[0], LIMITS.click_press_ms[1], cfg.click_press_ms);
       }
     }
@@ -201,14 +197,12 @@ function buildExpandedXml(cfg, statusText) {
   x += '<text id="intp50" clickable="true" text="+50" textColor="#FFFFFF" textSize="10sp" w="26" h="34" gravity="center" bg="#37474F" marginLeft="2"/>';
   x += '</horizontal>';
 
-  // 点击前等待：-100 -10 值 +10 +100
+  // 随机延迟：每次点击间隔在 基准 ± 该值 内随机；面板每次调整 ±50ms，默认 150ms。
   x += '<horizontal gravity="center_vertical" marginTop="2">';
-  x += '<text text="前等待(ms)" textColor="#FFFFFF" textSize="12sp" w="78" h="34" gravity="center_vertical"/>';
-  x += '<text id="delm100" clickable="true" text="-100" textColor="#FFFFFF" textSize="9sp" w="26" h="34" gravity="center" bg="#37474F" marginLeft="2"/>';
-  x += '<text id="delm10" clickable="true" text="-10" textColor="#FFFFFF" textSize="10sp" w="26" h="34" gravity="center" bg="#37474F" marginLeft="2"/>';
-  x += '<text id="delval" text="' + cfg.click_start_delay_ms + '" textColor="#FFD54F" textSize="14sp" w="40" h="34" gravity="center"/>';
-  x += '<text id="delp10" clickable="true" text="+10" textColor="#FFFFFF" textSize="10sp" w="26" h="34" gravity="center" bg="#37474F" marginLeft="2"/>';
-  x += '<text id="delp100" clickable="true" text="+100" textColor="#FFFFFF" textSize="9sp" w="26" h="34" gravity="center" bg="#37474F" marginLeft="2"/>';
+  x += '<text text="随机延迟(ms)" textColor="#FFFFFF" textSize="12sp" w="78" h="34" gravity="center_vertical"/>';
+  x += '<text id="randm50" clickable="true" text="-50" textColor="#FFFFFF" textSize="11sp" w="44" h="34" gravity="center" bg="#37474F" marginLeft="10"/>';
+  x += '<text id="randval" text="' + cfg.click_interval_jitter_ms + '" textColor="#FFD54F" textSize="14sp" w="54" h="34" gravity="center"/>';
+  x += '<text id="randp50" clickable="true" text="+50" textColor="#FFFFFF" textSize="11sp" w="44" h="34" gravity="center" bg="#37474F" marginLeft="6"/>';
   x += '</horizontal>';
 
   // 按住时长：-10 -5 值 +5 +10
@@ -450,10 +444,8 @@ function openExpanded() {
   bindStepper(w.intm10, w.intval, "click_interval_ms", -10);
   bindStepper(w.intp10, w.intval, "click_interval_ms", 10);
   bindStepper(w.intp50, w.intval, "click_interval_ms", 50);
-  bindStepper(w.delm100, w.delval, "click_start_delay_ms", -100);
-  bindStepper(w.delm10, w.delval, "click_start_delay_ms", -10);
-  bindStepper(w.delp10, w.delval, "click_start_delay_ms", 10);
-  bindStepper(w.delp100, w.delval, "click_start_delay_ms", 100);
+  bindStepper(w.randm50, w.randval, "click_interval_jitter_ms", -50);
+  bindStepper(w.randp50, w.randval, "click_interval_jitter_ms", 50);
   bindStepper(w.prem10, w.preval, "click_press_ms", -10);
   bindStepper(w.prem5, w.preval, "click_press_ms", -5);
   bindStepper(w.prep5, w.preval, "click_press_ms", 5);
@@ -492,7 +484,6 @@ function onStartClick(w) {
     click_jitter_px: state.cfg.click_jitter_px,
     click_interval_ms: state.cfg.click_interval_ms,
     click_interval_jitter_ms: state.cfg.click_interval_jitter_ms,
-    click_start_delay_ms: state.cfg.click_start_delay_ms,
     click_press_ms: state.cfg.click_press_ms
   };
   let runner = findRunnerPath();
