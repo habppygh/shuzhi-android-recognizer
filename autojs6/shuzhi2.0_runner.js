@@ -28,8 +28,8 @@ let CLICK_ENABLED = true;
 // 点击坐标随机偏移上限（像素）：x、y 各自独立在 [-CLICK_JITTER_PX, +CLICK_JITTER_PX] 内随机，默认 ±3。
 // 例如中心 (100,100) 且该值为 3，实际点击 x=100±3、y=100±3（两次独立随机）。
 let CLICK_JITTER_PX = 3;
-// 每次点击之间的延迟（毫秒）：默认 300ms，按游戏响应速度自行调整。
-let CLICK_INTERVAL_MS = 300;
+// 每次点击之间的延迟（毫秒）：2.0 默认 200ms（控制台会以面板保存的值为准）。
+let CLICK_INTERVAL_MS = 200;
 // 识别/求解完成到第一次点击前的等待（毫秒），留时间看清日志并松开屏幕。
 let CLICK_START_DELAY_MS = 1500;
 // 每次点击的按住时长（毫秒）。

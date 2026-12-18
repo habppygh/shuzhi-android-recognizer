@@ -9,7 +9,7 @@
  *   2. 出现“≡ 数织2.0”悬浮面板，可调参数；切到游戏关卡画面。
  *   3. 点“开始识别 / 执行点击”：面板先隐藏（避免挡住截屏），由 runner 完成识别→求解→坐标→点击。
  *   4. 进入点击阶段时自动出现小型点击控制条：
- *        暂停/继续、停止、快-50、慢+50
+ *        暂停/继续、停止、快-200、慢+200
  *      点击期间实时生效；速度/间隔调整会同步保存为 2.0 配置（不影响 1.0 配置）。
  *   5. 点击完成或停止后控制条消失，主面板自动回来显示结果。
  *
@@ -34,7 +34,7 @@ let RUNNER_CANDIDATES = [
 let DEFAULTS = {
   click_enabled: true,
   click_jitter_px: 3,
-  click_interval_ms: 100,
+  click_interval_ms: 200,
   click_start_delay_ms: 100,
   click_press_ms: 30
 };
@@ -46,7 +46,8 @@ let LIMITS = {
   click_press_ms: [5, 2000]
 };
 
-let INTERVAL_STEP_MS = 50;
+// 点击阶段小控制条“快/慢”每次调整 200ms（主面板的 -50/-10/+10/+50 仍用于精细微调）。
+let INTERVAL_STEP_MS = 200;
 
 let state = {
   cfg: null,
@@ -239,8 +240,8 @@ function buildHudXml() {
   x += '<horizontal gravity="center_vertical" marginTop="4">';
   x += '<text id="hudpause" clickable="true" text="暂停" textColor="#FFFFFF" textSize="11sp" w="44" h="34" gravity="center" bg="#37474F" marginLeft="0"/>';
   x += '<text id="hudstop" clickable="true" text="停止" textColor="#FFFFFF" textSize="11sp" w="40" h="34" gravity="center" bg="#B71C1C" marginLeft="4"/>';
-  x += '<text id="hudfast" clickable="true" text="快-50" textColor="#FFFFFF" textSize="11sp" w="50" h="34" gravity="center" bg="#2E7D32" marginLeft="4"/>';
-  x += '<text id="hudslow" clickable="true" text="慢+50" textColor="#FFFFFF" textSize="11sp" w="50" h="34" gravity="center" bg="#1565C0" marginLeft="4"/>';
+  x += '<text id="hudfast" clickable="true" text="快-200" textColor="#FFFFFF" textSize="11sp" w="50" h="34" gravity="center" bg="#2E7D32" marginLeft="4"/>';
+  x += '<text id="hudslow" clickable="true" text="慢+200" textColor="#FFFFFF" textSize="11sp" w="50" h="34" gravity="center" bg="#1565C0" marginLeft="4"/>';
   x += '</horizontal>';
   x += '</vertical>';
   return x;
