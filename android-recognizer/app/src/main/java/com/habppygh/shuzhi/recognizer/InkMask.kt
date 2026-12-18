@@ -12,6 +12,8 @@ object InkMask {
     const val STRIPE_MAX_THIN = 3
     const val STRIPE_MIN_SPAN = 0.5
     const val DEBRIS_MAX_AREA = 40
+    // 提示牌被背景粘连拉大后，ROI 边缘会出现整行/整列墨迹；裁边阈值留出正常数字竖笔余量。
+    const val EDGE_TRIM_RATIO = 0.96
 
     data class Residue(val box: Box, val why: String)
 
@@ -89,8 +91,71 @@ object InkMask {
         return out
     }
 
-    fun cleanMask(roi: Mat, threshold: Int = INK_THRESHOLD, removeStripes: Boolean = true): CleanResult {
-        val mask = rawMask(roi, threshold)
+    private fun rowInkCount(data: ByteArray, stride: Int, y: Int, x0: Int, len: Int): Int {
+        var c = 0
+        val off = y * stride
+        for (x in x0 until x0 + len) if (data[off + x].toInt() != 0) c++
+        return c
+    }
+
+    private fun colInkCount(data: ByteArray, stride: Int, x: Int, y0: Int, len: Int): Int {
+        var c = 0
+        for (y in y0 until y0 + len) if (data[y * stride + x].toInt() != 0) c++
+        return c
+    }
+
+    /** 裁掉四边墨迹占比 >= ratio 的满墨行/列（背景粘连产生的假墨迹）；有裁剪时返回新 mask 与 [left, top, right, bottom]，否则原样返回。 */
+    fun trimEdgeInk(mask: Mat, ratio: Double = EDGE_TRIM_RATIO): Pair<Mat, IntArray> {
+        val mw = mask.cols()
+        val mh = mask.rows()
+        if (mw <= 0 || mh <= 0) return Pair(mask, intArrayOf(0, 0, 0, 0))
+        val data = MatUtil.bytes(mask)
+        var left = 0
+        var top = 0
+        var right = 0
+        var bottom = 0
+        var changed = true
+        while (changed) {
+            changed = false
+            var w = mw - left - right
+            var h = mh - top - bottom
+            if (w <= 4 || h <= 4) break
+            if (rowInkCount(data, mw, top, left, w).toDouble() >= ratio * w) {
+                top++
+                changed = true
+            }
+            w = mw - left - right
+            h = mh - top - bottom
+            if (w > 4 && h > 4 && rowInkCount(data, mw, top + h - 1, left, w).toDouble() >= ratio * w) {
+                bottom++
+                changed = true
+            }
+            w = mw - left - right
+            h = mh - top - bottom
+            if (w > 4 && h > 4 && colInkCount(data, mw, left, top, h).toDouble() >= ratio * h) {
+                left++
+                changed = true
+            }
+            w = mw - left - right
+            h = mh - top - bottom
+            if (w > 4 && h > 4 && colInkCount(data, mw, left + w - 1, top, h).toDouble() >= ratio * h) {
+                right++
+                changed = true
+            }
+        }
+        val outW = mw - left - right
+        val outH = mh - top - bottom
+        if (outW <= 0 || outH <= 0 || (left == 0 && top == 0 && right == 0 && bottom == 0)) {
+            return Pair(mask, intArrayOf(0, 0, 0, 0))
+        }
+        val out = ByteArray(outW * outH)
+        for (y in 0 until outH) {
+            System.arraycopy(data, (top + y) * mw + left, out, y * outW, outW)
+        }
+        return Pair(MatUtil.matFromBytes(outW, outH, 1, out), intArrayOf(left, top, right, bottom))
+    }
+
+    fun cleanRawMask(mask: Mat, removeStripes: Boolean = true): CleanResult {
         val hits = ArrayList<Residue>()
         if (removeStripes) {
             hits.addAll(edgeStripes(mask))
@@ -115,7 +180,11 @@ object InkMask {
         return CleanResult(mask, hits, hits.sumOf { it.box.area })
     }
 
-    /** 取板 bbox 内缩 ROI 并清理残渣；调用方负责释放返回的 Mat。 */
+    fun cleanMask(roi: Mat, threshold: Int = INK_THRESHOLD, removeStripes: Boolean = true): CleanResult {
+        return cleanRawMask(rawMask(roi, threshold), removeStripes)
+    }
+
+    /** 取板 bbox 内缩 ROI，裁掉满墨边缘后清理残渣；调用方负责释放返回的 Mat。 */
     fun cleanPlate(img: Mat, plate: Box): Pair<CleanResult, IntArray> {
         val x0 = plate.x + INSET
         val y0 = plate.y + INSET
@@ -127,10 +196,32 @@ object InkMask {
             return Pair(CleanResult(Mat(0, 0, CvType.CV_8UC1), emptyList(), 0), intArrayOf(x0, y0))
         }
         val roi = img.submat(Rect(x0, y0, rw, rh))
-        try {
-            return Pair(cleanMask(roi), intArrayOf(x0, y0))
+        val raw = try {
+            rawMask(roi)
         } finally {
             roi.release()
+        }
+        // 先走原有残渣清理，正常牌保持原输出；清理后若仍有满墨边缘（背景粘连），再裁边并二次清理。
+        val first = cleanRawMask(raw)
+        val trimmed = trimEdgeInk(first.mask)
+        val tm = trimmed.first
+        val off = trimmed.second
+        val didTrim = off[0] != 0 || off[1] != 0 || off[2] != 0 || off[3] != 0
+        if (!didTrim) {
+            return Pair(first, intArrayOf(x0, y0))
+        }
+        try {
+            val second = cleanRawMask(tm)
+            val hits = ArrayList<Residue>(first.residue.size + second.residue.size)
+            hits.addAll(first.residue)
+            hits.addAll(second.residue)
+            val out = CleanResult(second.mask, hits, hits.sumOf { it.box.area })
+            return Pair(out, intArrayOf(x0 + off[0], y0 + off[1]))
+        } catch (t: Throwable) {
+            tm.release()
+            throw t
+        } finally {
+            raw.release()
         }
     }
 }

@@ -3,3 +3,4 @@
 629562f9a317af9e062f1a8fead77eb5884afa325e316a55134ef145a76769dc  shuzhi-recognizer-0.7.0-s5-x86_64-debug.apk
 e375ff7bf7cf3e63b5070933e146b8ac2a419561c092f5919df7656a8d507a6f  autojs6/recognize_client.js
 75b09ac2fea4108c63c2c157a33058573e2d332b45ab3755255c645efae54f79  autojs6/control_panel.js
+f0298fe5041477029fef53cdc82a7347dd6dab53ad0d66a02a7b858c52d4dfe4  shuzhi-recognizer-0.7.1-s7-edge-trim-x86_64-debug.apk

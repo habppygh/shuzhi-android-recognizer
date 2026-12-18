@@ -63,3 +63,8 @@
   - 点“开始”后面板先彻底关闭并延迟 450ms，再 `engines.execScriptFile("/sdcard/autojs6/recognize_client.js")`；识别脚本读取配置覆盖参数、看到 `from_panel.flag` 跳过 3 秒切屏等待、面板模式下不弹截屏前后 toast，结束后自动重开控制台显示上次结果。`LOAD_CONFIG_FILE=false` 供固定图回归测试禁用配置。
   - 验证：`node --check` 双脚本通过；`scripts/test_panel_config.js` 6 组配置逻辑全 PASS（日志 `reports/S7_PANEL/logs/panel_config_node.log`）；S6 点击逻辑全 PASS；固定 15×15 图 Auto.js 回归 `status=success N=15 solver=UNIQUE`；MuMu 真机悬浮窗渲染/步进/收起展开/拖动及“开始→隐藏面板→截屏无面板→配置生效→自动重开”链路全部实测通过（`click_enabled=false`，不点击；证据 `reports/S7_PANEL/`）。**未在真实游戏关卡内点“开始”执行真机点击**，等用户实测。
   - 最终版控制台已部署设备两处路径并在 MuMu 的 Auto.js 上打开（默认参数、干净状态）；设备控制台 SHA256 `75b09ac2fea4108c63c2c157a33058573e2d332b45ab3755255c645efae54f79`，识别客户端 SHA256 `e375ff7bf7cf3e63b5070933e146b8ac2a419561c092f5919df7656a8d507a6f`。
+- S7 识别修复（2026-12-18）：提示牌被背景装饰粘连拉大导致列线索误读（10:53 15×15 关卡）。
+  - 根因：`InkMask` 把粘连 bbox 边缘整行/整列背景算成墨迹，竖直切字把整列数字并成 `band_count=1` 大块并误判为 `1`；倒数第三列 C13 的 8 个 `1` 识别正常，不是问题来源。
+  - 修复：`InkMask.kt` 新增 `EDGE_TRIM_RATIO=0.96` 与 `trimEdgeInk()`；`cleanPlate()` 先执行原有残渣清理，若仍有满墨边缘则裁边并二次清理，返回偏移后的绝对左上角；正常牌输出保持原样。报告 `reports/S7_EDGE_TRIM/README.md`。
+  - 验证：17 张 Golden 真机回归 **17/17 PASS, fail=0**（`android_results/s7_edge_trim/compare_report.json`）；10:53 失败截图新 APK 直测 `status=success N=15 solver=UNIQUE validation=true/true coordinates=OK cells=225`，行列线索与唯一解矩阵恢复正确（`android_results/s7_edge_trim/case_1053_fail.json`）；旧请求不传 `solve` 无新增字段；JVM 单测 42/42 PASS。
+  - 新 APK：`dist/shuzhi-recognizer-0.7.1-s7-edge-trim-x86_64-debug.apk`（SHA256 `f0298fe5041477029fef53cdc82a7347dd6dab53ad0d66a02a7b858c52d4dfe4`）已安装到 MuMu `emulator-5554`（设备内 base.apk 哈希与 dist 一致）；Auto.js 两处脚本 SHA256 保持 `e375ff...` / `75b09a...` 未改动。真实关卡内 Auto.js 实时截屏待用户复测。
