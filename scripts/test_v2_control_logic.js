@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const repo = path.resolve(__dirname, "..");
 const runnerSrc = fs.readFileSync(path.join(repo, "autojs6", "shuzhi2.0_runner.js"), "utf8");
+const ctrlSrc = fs.readFileSync(path.join(repo, "autojs6", "shuzhi2.0.js"), "utf8");
 const resp15 = JSON.parse(fs.readFileSync(path.join(repo, "android_results", "s7_edge_trim", "case_1053_fail.json"), "utf8"));
 const resp10 = JSON.parse(fs.readFileSync(path.join(repo, "android_results", "s5_10x10_issue", "response_clean_sim.json"), "utf8"));
 const TOTAL15 = resp15.solver.filled_cells.length;
@@ -32,7 +33,7 @@ const body = [
 const factory = new Function(
   "device", "log", "toast", "press", "auto", "sleep", "fileExists", "readText", "writeText",
   "clampInt", "CONTROL_PATH", "STATUS_PATH", "runToken",
-  "CLICK_JITTER_PX", "CLICK_INTERVAL_MS", "CLICK_PRESS_MS", "CLICK_START_DELAY_MS",
+  "CLICK_JITTER_PX", "CLICK_INTERVAL_MS", "CLICK_INTERVAL_JITTER_MS", "CLICK_PRESS_MS", "CLICK_START_DELAY_MS",
   "launchedFromPanel", "Date", body
 );
 
@@ -87,7 +88,9 @@ function makeEnv(resp, opts) {
     { width: 720, height: 1280 }, function (m) { logs.push(String(m)); }, function () {}, press,
     { waitFor: function () {} }, sleep, fileExists, readText, writeText, clampInt,
     "/control.json", "/status.json", "tok",
-    3, o.interval === undefined ? 100 : o.interval, 30, o.startDelay === undefined ? 0 : o.startDelay,
+    3, o.interval === undefined ? 600 : o.interval,
+    o.intervalJitter === undefined ? 0 : o.intervalJitter,
+    30, o.startDelay === undefined ? 0 : o.startDelay,
     true, FakeDate
   );
   const env = {
@@ -97,7 +100,8 @@ function makeEnv(resp, opts) {
     logs: logs,
     statuses: statuses,
     hooks: hooks,
-    interval: o.interval === undefined ? 100 : o.interval,
+    interval: o.interval === undefined ? 600 : o.interval,
+    intervalJitter: o.intervalJitter === undefined ? 0 : o.intervalJitter,
     controlSeq: 0,
     setControl: setControl,
     clearControl: function () { controlText = null; },
@@ -109,17 +113,17 @@ function makeEnv(resp, opts) {
   return env;
 }
 
-// 1) 正常跑完 15x15：115 击，间隔 100，无暂停/停止，状态有 clicking 进度
+// 1) 正常跑完 15x15：115 击，默认基准间隔 600（此处关掉随机抖动验证纯控制逻辑）
 let env = makeEnv(resp15);
 let report = env.fn.clickSolution(resp15);
 assert(report.clicked === TOTAL15 && report.failed === 0 && report.total === TOTAL15 && report.aborted === null, "15x15 normal clicks report=" + JSON.stringify(report) + " presses=" + env.getPressCount());
 assert(env.getPressCount() === TOTAL15, "press called TOTAL15 times, got " + env.getPressCount());
-assert(report.interval_ms === 100 && report.initial_interval_ms === 100, "interval default 100");
+assert(report.interval_ms === 600 && report.initial_interval_ms === 600, "interval default 600");
 assert(env.clicks.every(function (c) { return c.ms === 30; }), "press duration 30ms");
 assert(env.clicks.every(function (c) { return Math.abs(c.x - Math.round(c.x)) === 0 && c.y >= 0; }), "coords numeric");
 assert(env.statuses.some(function (s) { return s.phase === "clicking"; }), "status clicking emitted");
 assert(env.statuses.some(function (s) { return s.phase === "clicking" && s.clicked === TOTAL15 && s.total === TOTAL15; }), "status progress TOTAL15/TOTAL15");
-assert(env.getNow() >= (TOTAL15 - 1) * 100, "normal run waited intervals");
+assert(env.getNow() >= (TOTAL15 - 1) * 600, "normal run waited intervals");
 console.log("PASS normal 15x15: clicked=" + TOTAL15 + " first_gap=" + (env.clicks[1].t - env.clicks[0].t) + "ms statuses=" + env.statuses.length);
 
 // 2) 10x10 正常跑完：62 击
@@ -140,7 +144,7 @@ env = makeEnv(resp15, {
 });
 report = env.fn.clickSolution(resp15);
 assert(report.clicked === TOTAL15, "dynamic interval completes TOTAL15");
-assert(report.initial_interval_ms === 100 && report.interval_ms === 0, "report initial=100 final=0, got " + report.initial_interval_ms + "/" + report.interval_ms);
+assert(report.initial_interval_ms === 600 && report.interval_ms === 0, "report initial=600 final=0, got " + report.initial_interval_ms + "/" + report.interval_ms);
 let gap23 = env.clicks[2].t - env.clicks[1].t;
 let gap34 = env.clicks[3].t - env.clicks[2].t;
 assert(gap23 >= 300 && gap23 <= 330, "gap after +200 interval was " + gap23 + " expected ~300");
@@ -278,5 +282,43 @@ env = makeEnv(resp15, { interval: 50, hooks: { onPress: function (e, n) { if (n 
 report = env.fn.clickSolution(resp15);
 assert(report.clicked === TOTAL15 && report.interval_ms === 0 && env.clicks[1].t === env.clicks[0].t, "start 50 -> 0 immediate");
 console.log("PASS start 50 -> 0: gap=" + (env.clicks[1].t - env.clicks[0].t));
+
+// 11) 默认 600ms ±100ms 随机间隔：每次间隔都在 [500,700] 内且确实有随机变化
+env = makeEnv(resp15, { interval: 600, intervalJitter: 100 });
+report = env.fn.clickSolution(resp15);
+assert(report.clicked === TOTAL15 && report.initial_interval_ms === 600 && report.interval_ms === 600, "jitter run default 600");
+assert(report.interval_jitter_ms === 100, "report interval_jitter_ms=100");
+let gaps = [];
+for (let i = 1; i < env.clicks.length; i++) gaps.push(env.clicks[i].t - env.clicks[i - 1].t);
+assert(gaps.every(function (g) { return g >= 500 && g <= 700; }), "all gaps within 500..700, min=" + Math.min(...gaps) + " max=" + Math.max(...gaps));
+let distinctGaps = new Set(gaps);
+assert(gaps.some(function (g) { return g !== 600; }), "jitter varies around 600");
+assert(distinctGaps.size > 10, "jitter yields many distinct gaps, got " + distinctGaps.size);
+console.log("PASS base 600 ±100ms jitter: min=" + Math.min(...gaps) + " max=" + Math.max(...gaps) + " distinct=" + distinctGaps.size);
+
+// 12) 快/慢步长 200：运行中把基准 600 调到 800，后续间隔应在 [700,900]
+env = makeEnv(resp15, {
+  interval: 600,
+  intervalJitter: 100,
+  hooks: {
+    onPress: function (e, n) {
+      if (n === 2) e.setControl({ interval_ms: 800 });
+    }
+  }
+});
+report = env.fn.clickSolution(resp15);
+assert(report.clicked === TOTAL15 && report.initial_interval_ms === 600 && report.interval_ms === 800, "step +200 final interval 800");
+let gapAfterStep = env.clicks[2].t - env.clicks[1].t;
+assert(gapAfterStep >= 700 && gapAfterStep <= 900, "gap after +200 was " + gapAfterStep + " expected 700..900");
+console.log("PASS HUD +/-200 base step: gap(2->3)=" + gapAfterStep + " final=800");
+
+// 13) 静态核对脚本默认值：基准 600、随机 ±100、HUD 快慢 ±200
+assert(runnerSrc.indexOf("let CLICK_INTERVAL_MS = 600;") >= 0, "runner default CLICK_INTERVAL_MS=600");
+assert(runnerSrc.indexOf("let CLICK_INTERVAL_JITTER_MS = 100;") >= 0, "runner default CLICK_INTERVAL_JITTER_MS=100");
+assert(ctrlSrc.indexOf("click_interval_ms: 600,") >= 0, "controller default click_interval_ms=600");
+assert(ctrlSrc.indexOf("click_interval_jitter_ms: 100,") >= 0, "controller default click_interval_jitter_ms=100");
+assert(ctrlSrc.indexOf("let INTERVAL_STEP_MS = 200;") >= 0, "controller HUD step=200");
+assert(ctrlSrc.indexOf('text="快-200"') >= 0 && ctrlSrc.indexOf('text="慢+200"') >= 0, "HUD labels 快-200/慢+200");
+console.log("PASS static defaults: base=600 jitter=±100 HUD step=±200");
 
 console.log("ALL V2 CONTROL LOGIC TESTS PASSED");

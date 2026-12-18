@@ -2,7 +2,8 @@
  * 数织 2.0 执行脚本（Auto.js 6）
  *
  * 独立副本：不修改 1.0 的 recognize_client.js / control_panel.js。
- * 由 shuzhi2.0.js 启动；点击阶段通过 shuzhi2_control.json 实时接收“暂停/继续、停止、间隔±50”。
+ * 由 shuzhi2.0.js 启动；点击阶段通过 shuzhi2_control.json 实时接收“暂停/继续、停止、间隔±200”。
+ * 每次点击间隔 = 基准间隔（默认 600ms，可由快/慢按钮调整）+ 随机 [-100, +100]ms。
  * 运行进度写到 shuzhi2_status.json，结果写到 /sdcard/Download/shuzhi/out/shuzhi2_result.json。
  */
 
@@ -28,8 +29,10 @@ let CLICK_ENABLED = true;
 // 点击坐标随机偏移上限（像素）：x、y 各自独立在 [-CLICK_JITTER_PX, +CLICK_JITTER_PX] 内随机，默认 ±3。
 // 例如中心 (100,100) 且该值为 3，实际点击 x=100±3、y=100±3（两次独立随机）。
 let CLICK_JITTER_PX = 3;
-// 每次点击之间的延迟（毫秒）：2.0 默认 200ms（控制台会以面板保存的值为准）。
-let CLICK_INTERVAL_MS = 200;
+// 每次点击之间的基准延迟（毫秒）：2.0 默认 600ms（控制台会以面板保存的值为准）。
+let CLICK_INTERVAL_MS = 600;
+// 每次点击间隔的随机幅度（毫秒）：每个间隔独立在 基准 ± 该值 内随机，默认 ±100ms。
+let CLICK_INTERVAL_JITTER_MS = 100;
 // 识别/求解完成到第一次点击前的等待（毫秒），留时间看清日志并松开屏幕。
 let CLICK_START_DELAY_MS = 1500;
 // 每次点击的按住时长（毫秒）。
@@ -121,6 +124,7 @@ if (LOAD_CONFIG_FILE) {
         CLICK_JITTER_PX = clampInt(cfg.click_jitter_px, 0, 50, CLICK_JITTER_PX);
         CLICK_INTERVAL_MS = clampInt(cfg.click_interval_ms, 0, 10000, CLICK_INTERVAL_MS);
         currentIntervalMs = CLICK_INTERVAL_MS;
+        CLICK_INTERVAL_JITTER_MS = clampInt(cfg.click_interval_jitter_ms, 0, 1000, CLICK_INTERVAL_JITTER_MS);
         CLICK_START_DELAY_MS = clampInt(cfg.click_start_delay_ms, 0, 30000, CLICK_START_DELAY_MS);
         CLICK_PRESS_MS = clampInt(cfg.click_press_ms, 1, 2000, CLICK_PRESS_MS);
         clickConfigLoaded = true;
@@ -137,6 +141,7 @@ if (LOAD_CONFIG_FILE) {
       click_enabled: CLICK_ENABLED,
       click_jitter_px: CLICK_JITTER_PX,
       click_interval_ms: CLICK_INTERVAL_MS,
+      click_interval_jitter_ms: CLICK_INTERVAL_JITTER_MS,
       click_start_delay_ms: CLICK_START_DELAY_MS,
       click_press_ms: CLICK_PRESS_MS,
       start_delay_ms: START_DELAY_MS
@@ -145,7 +150,7 @@ if (LOAD_CONFIG_FILE) {
   }
   if (clickConfigLoaded) {
     log("已加载悬浮窗配置: 点击=" + CLICK_ENABLED + " 偏移=±" + CLICK_JITTER_PX + "px 间隔=" +
-      CLICK_INTERVAL_MS + "ms 点击前等待=" + CLICK_START_DELAY_MS + "ms 按住=" + CLICK_PRESS_MS + "ms" +
+      CLICK_INTERVAL_MS + "±" + CLICK_INTERVAL_JITTER_MS + "ms 点击前等待=" + CLICK_START_DELAY_MS + "ms 按住=" + CLICK_PRESS_MS + "ms" +
       (launchedFromPanel ? " (悬浮窗启动)" : ""));
   }
 }
@@ -161,6 +166,7 @@ function writeRunStatus(phase, extra) {
     clicked: typeof e.clicked === "number" ? e.clicked : runClickedCount,
     total: typeof e.total === "number" ? e.total : runTotalTargets,
     interval_ms: currentIntervalMs,
+    interval_jitter_ms: CLICK_INTERVAL_JITTER_MS,
     paused: controlPaused === true,
     stop_requested: controlStop === true,
     message: e.message ? String(e.message) : "",
@@ -213,14 +219,23 @@ function waitIfPaused() {
   }
 }
 
+/** 返回 [min, max] 内的随机整数（含端点）。 */
+function randomIntInclusive(min, max) {
+  let lo = Math.ceil(Number(min));
+  let hi = Math.floor(Number(max));
+  if (!isFinite(lo) || !isFinite(hi) || hi <= lo) return lo;
+  return Math.floor(Math.random() * (hi - lo + 1)) + lo;
+}
+
 /**
  * 可中断等待：每 30ms 检查停止/暂停/间隔变化。
- * dynamicInterval=true 时以当前 currentIntervalMs 为目标（调快/调慢立即影响本次等待）；
+ * dynamicInterval=true 时以当前 currentIntervalMs + intervalJitter 为目标（调快/调慢立即影响本次等待）；
  * 否则等待固定 ms（用于点击前等待）。
  */
-function waitControlled(ms, dynamicInterval) {
+function waitControlled(ms, dynamicInterval, intervalJitter) {
   let start = new Date().getTime();
   let pausedAnnounced = false;
+  let jitter = Number(intervalJitter) || 0;
   while (true) {
     applyControlState();
     if (controlStop) return false;
@@ -234,7 +249,7 @@ function waitControlled(ms, dynamicInterval) {
       continue;
     }
     pausedAnnounced = false;
-    let target = dynamicInterval ? currentIntervalMs : ms;
+    let target = dynamicInterval ? Math.max(0, currentIntervalMs + jitter) : ms;
     let elapsed = new Date().getTime() - start;
     if (elapsed >= target) return true;
     let slice = target - elapsed;
@@ -499,7 +514,8 @@ function jitteredPoint(cell, maxJitter) {
 }
 
 /**
- * 数织 2.0：按 UNIQUE 答案逐格点击填黑格，支持运行中暂停/继续/停止/间隔±50ms。
+ * 数织 2.0：按 UNIQUE 答案逐格点击填黑格，支持运行中暂停/继续/停止/间隔±200ms。
+ * 每次点击间隔在基准间隔基础上独立随机 ±CLICK_INTERVAL_JITTER_MS（默认 ±100ms）。
  * 暂停和停止都在两次点击之间生效（当前一次点击完整结束后），不打断半次 press。
  * 任一点击返回 false 或抛异常会中止后续点击并在返回值中报告，不自动重试。
  */
@@ -520,6 +536,7 @@ function clickSolution(result) {
     jitter_px: CLICK_JITTER_PX,
     interval_ms: currentIntervalMs,
     initial_interval_ms: initialIntervalMs,
+    interval_jitter_ms: CLICK_INTERVAL_JITTER_MS,
     press_ms: CLICK_PRESS_MS,
     stopped_by_user: false,
     aborted: null
@@ -588,7 +605,9 @@ function clickSolution(result) {
       message: "运行中"
     });
     if (i < targets.length - 1) {
-      if (!waitControlled(0, true)) {
+      // 每个点击间隔独立随机：基准 interval ± CLICK_INTERVAL_JITTER_MS。
+      let gapJitterMs = randomIntInclusive(-CLICK_INTERVAL_JITTER_MS, CLICK_INTERVAL_JITTER_MS);
+      if (!waitControlled(0, true, gapJitterMs)) {
         report.aborted = "用户停止";
         report.stopped_by_user = true;
         log("点击停止: 用户停止（已点 " + report.clicked + "/" + targets.length + "）");
@@ -637,7 +656,7 @@ try {
     log("提示: CLICK_ENABLED=true，本次不请求悬浮层（请先设 CLICK_ENABLED=false 再开启 OVERLAY_ENABLED 验证坐标）");
   }
   if (CLICK_ENABLED && !launchedFromPanel) {
-    toast("识别+求解+坐标后执行点击：随机±" + CLICK_JITTER_PX + "px，间隔" + CLICK_INTERVAL_MS + "ms");
+    toast("识别+求解+坐标后执行点击：随机±" + CLICK_JITTER_PX + "px，间隔" + CLICK_INTERVAL_MS + "±" + CLICK_INTERVAL_JITTER_MS + "ms");
   }
   let result = recognizeImage(TEST_IMAGE, {
     requestId: "ajs-" + new Date().getTime(),

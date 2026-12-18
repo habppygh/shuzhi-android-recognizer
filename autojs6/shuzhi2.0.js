@@ -34,7 +34,8 @@ let RUNNER_CANDIDATES = [
 let DEFAULTS = {
   click_enabled: true,
   click_jitter_px: 3,
-  click_interval_ms: 200,
+  click_interval_ms: 600,
+  click_interval_jitter_ms: 100,
   click_start_delay_ms: 100,
   click_press_ms: 30
 };
@@ -42,11 +43,12 @@ let DEFAULTS = {
 let LIMITS = {
   click_jitter_px: [0, 50],
   click_interval_ms: [0, 10000],
+  click_interval_jitter_ms: [0, 1000],
   click_start_delay_ms: [0, 30000],
   click_press_ms: [5, 2000]
 };
 
-// 点击阶段小控制条“快/慢”每次调整 200ms（主面板的 -50/-10/+10/+50 仍用于精细微调）。
+// 点击阶段小控制条“快/慢”每次调整 200ms（控制 600ms 基准间隔；主面板 -50/-10/+10/+50 仍用于精细微调）。
 let INTERVAL_STEP_MS = 200;
 
 let state = {
@@ -62,6 +64,7 @@ let state = {
   stopRequested: false,
   stopPressedAt: 0,
   interval: DEFAULTS.click_interval_ms,
+  intervalJitter: DEFAULTS.click_interval_jitter_ms,
   lastStatus: null,
   lastResultText: ""
 };
@@ -102,6 +105,7 @@ function readConfig() {
     click_enabled: DEFAULTS.click_enabled,
     click_jitter_px: DEFAULTS.click_jitter_px,
     click_interval_ms: DEFAULTS.click_interval_ms,
+    click_interval_jitter_ms: DEFAULTS.click_interval_jitter_ms,
     click_start_delay_ms: DEFAULTS.click_start_delay_ms,
     click_press_ms: DEFAULTS.click_press_ms
   };
@@ -112,6 +116,7 @@ function readConfig() {
         if (typeof j.click_enabled === "boolean") cfg.click_enabled = j.click_enabled;
         cfg.click_jitter_px = toIntInRange(j.click_jitter_px, LIMITS.click_jitter_px[0], LIMITS.click_jitter_px[1], cfg.click_jitter_px);
         cfg.click_interval_ms = toIntInRange(j.click_interval_ms, LIMITS.click_interval_ms[0], LIMITS.click_interval_ms[1], cfg.click_interval_ms);
+        cfg.click_interval_jitter_ms = toIntInRange(j.click_interval_jitter_ms, LIMITS.click_interval_jitter_ms[0], LIMITS.click_interval_jitter_ms[1], cfg.click_interval_jitter_ms);
         cfg.click_start_delay_ms = toIntInRange(j.click_start_delay_ms, LIMITS.click_start_delay_ms[0], LIMITS.click_start_delay_ms[1], cfg.click_start_delay_ms);
         cfg.click_press_ms = toIntInRange(j.click_press_ms, LIMITS.click_press_ms[0], LIMITS.click_press_ms[1], cfg.click_press_ms);
       }
@@ -351,7 +356,7 @@ function updateHudViews() {
     let total = 0;
     if (typeof st.clicked === "number") clicked = st.clicked;
     if (typeof st.total === "number") total = st.total;
-    let prefix = "间隔 " + state.interval + "ms";
+    let prefix = "间隔 " + state.interval + (state.intervalJitter > 0 ? "±" + state.intervalJitter : "");
     if (state.stopRequested) {
       prefix = "正在停止…";
     } else if (state.paused) {
@@ -486,6 +491,7 @@ function onStartClick(w) {
     click_enabled: state.cfg.click_enabled,
     click_jitter_px: state.cfg.click_jitter_px,
     click_interval_ms: state.cfg.click_interval_ms,
+    click_interval_jitter_ms: state.cfg.click_interval_jitter_ms,
     click_start_delay_ms: state.cfg.click_start_delay_ms,
     click_press_ms: state.cfg.click_press_ms
   };
@@ -509,6 +515,7 @@ function onStartClick(w) {
   state.stopPressedAt = 0;
   state.controlSeq = 0;
   state.interval = cfg.click_interval_ms;
+  state.intervalJitter = cfg.click_interval_jitter_ms;
   state.lastStatus = null;
 
   try {
